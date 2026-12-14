@@ -27,7 +27,8 @@ Storybook se abre en http://localhost:6006. La página **Fundamentos** documenta
 
 - Color (primitivos y semánticos): igual que en Figma.
 - Tipografía (primitivos y estilos por rol): igual que en Figma.
-- Medidas (espaciado, radios, bordes): propuesta, pendiente de crear en Figma.
+- Espaciado: igual que en Figma (colección «Espaciado»).
+- Radios y grosores de borde: propuesta, pendiente de crear en Figma.
 
 ## Scripts
 

@@ -125,12 +125,20 @@ En código, cada estilo son cinco variables: `font-family`, `font-weight`, `font
 - **Espaciado de texto** (WCAG 1.4.12): no fijes la altura de los contenedores de texto; el contenido tiene que seguir leyéndose si el usuario aumenta el interlineado o el espaciado.
 - **Zoom** (WCAG 1.4.4): los tamaños están en px, como en Figma; los navegadores los escalan con el zoom, pero comprueba los componentes al 200 %.
 
+## {getCollection('spacing').title}
+
+<p>{getCollection('spacing').description}</p>
+
+Úsalo en márgenes, rellenos y separaciones (`gap`). En Figma está en la colección «Espaciado»,
+con el ámbito «Gap», así que aparece al editar la separación y el relleno de un auto layout.
+
+<MeasureScale group="space" />
+
 ## {getCollection('measures').title}
 
 <ProposalNote />
 
 <p>{getCollection('measures').description}</p>
 
-<MeasureScale group="space" />
 <MeasureScale group="radius" />
 <MeasureScale group="border-width" />

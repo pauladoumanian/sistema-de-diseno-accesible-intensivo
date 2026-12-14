@@ -180,7 +180,7 @@
   --typography-caption-strong-line-height: var(--font-line-height-12);
   --typography-caption-strong-letter-spacing: var(--font-letter-spacing-neg-450);
 
-  /* Medidas (propuesta) */
+  /* Espaciado */
   --space-0: 0px;
   --space-4: 4px;
   --space-8: 8px;
@@ -192,6 +192,8 @@
   --space-40: 40px;
   --space-48: 48px;
   --space-64: 64px;
+
+  /* Radios y bordes (propuesta) */
   --radius-0: 0px;
   --radius-4: 4px;
   --radius-8: 8px;

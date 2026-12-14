@@ -170,7 +170,9 @@ export type MeasureScaleProps = {
 
 /** Escala visual de una familia de medidas. */
 export const MeasureScale = ({ group }: MeasureScaleProps) => {
-  const g = getCollection('measures').groups.find((x) => x.name === group)
+  const g = ['spacing', 'measures']
+    .flatMap((id) => getCollection(id).groups)
+    .find((x) => x.name === group)
   if (!g) throw new Error(`No existe el grupo ${group}`)
   return (
     <section aria-labelledby={`fd-measure-${group}`}>
