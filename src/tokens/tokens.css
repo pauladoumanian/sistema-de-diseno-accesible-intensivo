@@ -1,0 +1,122 @@
+/* Archivo generado por scripts/build-tokens.mjs. No lo edites a mano:
+   cambia src/tokens/tokens.json y ejecuta `npm run tokens`. */
+
+:root {
+
+  /* Color · Primitivos */
+  --color-neutral-white: #FFFFFF;
+  --color-neutral-50: #F6F6F6;
+  --color-neutral-100: #F0F0F0;
+  --color-neutral-200: #DDDDDD;
+  --color-neutral-400: #999999;
+  --color-neutral-600: #666666;
+  --color-neutral-900: #222222;
+  --color-red-50: #FFE6EA;
+  --color-red-200: #FFB8C4;
+  --color-red-600: #E6002C;
+  --color-red-700: #D1002D;
+  --color-red-900: #B30030;
+  --color-blue-500: #0E78D5;
+  --color-blue-600: #0967C3;
+  --color-green-50: #DAF7E6;
+  --color-green-500: #00A15C;
+  --color-green-700: #027D49;
+  --color-yellow-400: #FCC905;
+  --color-purple-50: #E2DDFF;
+  --color-purple-700: #5631B7;
+  --color-slate-50: #E6E9EB;
+  --color-slate-100: #DDE7EE;
+  --color-slate-600: #545969;
+  --color-slate-700: #4A545A;
+  --color-orange-50: #FEEAD2;
+  --color-orange-700: #B74605;
+  --color-lime-50: #E9F5C1;
+  --color-lime-700: #517806;
+  --color-leaf-50: #DAF9D1;
+  --color-leaf-700: #027F00;
+  --color-coral-50: #FEE4E0;
+  --color-coral-700: #C91810;
+  --color-alpha-neutral-900-50: #22222280;
+  --color-alpha-neutral-900-70: #222222B2;
+
+  /* Color · Semánticos */
+  --color-text-primary: var(--color-neutral-900);
+  --color-text-secondary: var(--color-neutral-600);
+  --color-text-disabled: var(--color-neutral-400);
+  --color-text-inverse: var(--color-neutral-white);
+  --color-text-link: var(--color-blue-500);
+  --color-text-brand: var(--color-red-700);
+  --color-text-error: var(--color-red-700);
+  --color-text-success: var(--color-green-700);
+  --color-bg-page: var(--color-neutral-100);
+  --color-bg-surface: var(--color-neutral-white);
+  --color-bg-subtle: var(--color-neutral-50);
+  --color-bg-brand: var(--color-red-600);
+  --color-bg-brand-strong: var(--color-red-900);
+  --color-bg-selected: var(--color-blue-500);
+  --color-bg-inverse: var(--color-neutral-900);
+  --color-bg-overlay: var(--color-alpha-neutral-900-50);
+  --color-bg-overlay-strong: var(--color-alpha-neutral-900-70);
+  --color-bg-disabled: var(--color-neutral-100);
+  --color-bg-hover: var(--color-neutral-50);
+  --color-border-default: var(--color-neutral-200);
+  --color-border-strong: var(--color-neutral-600);
+  --color-border-selected: var(--color-blue-500);
+  --color-border-brand: var(--color-red-600);
+  --color-border-discount: var(--color-red-200);
+  --color-border-focus: var(--color-blue-500);
+  --color-border-error: var(--color-red-700);
+  --color-border-hover: var(--color-neutral-900);
+  --color-border-interactive: var(--color-blue-500);
+  --color-icon-primary: var(--color-neutral-900);
+  --color-icon-secondary: var(--color-neutral-600);
+  --color-icon-disabled: var(--color-neutral-400);
+  --color-icon-brand: var(--color-red-600);
+  --color-icon-positive: var(--color-green-500);
+  --color-icon-negative: var(--color-red-700);
+  --color-icon-interactive: var(--color-blue-500);
+  --color-action-primary-bg: var(--color-red-600);
+  --color-action-primary-text: var(--color-neutral-white);
+  --color-action-primary-bg-hover: var(--color-red-700);
+  --color-action-primary-bg-pressed: var(--color-red-900);
+  --color-badge-promo-bg: var(--color-yellow-400);
+  --color-badge-promo-text: var(--color-neutral-900);
+  --color-badge-top-sales-bg: var(--color-red-50);
+  --color-badge-top-sales-text: var(--color-red-700);
+  --color-badge-special-bg: var(--color-purple-50);
+  --color-badge-special-text: var(--color-purple-700);
+  --color-badge-neutral-bg: var(--color-slate-50);
+  --color-badge-neutral-text: var(--color-slate-600);
+  --color-avatar-bg: var(--color-slate-100);
+  --color-avatar-text: var(--color-slate-700);
+  --color-rating-bg: var(--color-green-50);
+  --color-rating-text: var(--color-green-700);
+  --color-score-excellent-fill: var(--color-leaf-700);
+  --color-score-excellent-track: var(--color-leaf-50);
+  --color-score-good-fill: var(--color-lime-700);
+  --color-score-good-track: var(--color-lime-50);
+  --color-score-fair-fill: var(--color-orange-700);
+  --color-score-fair-track: var(--color-orange-50);
+  --color-score-poor-fill: var(--color-coral-700);
+  --color-score-poor-track: var(--color-coral-50);
+
+  /* Medidas (propuesta) */
+  --space-0: 0px;
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --radius-0: 0px;
+  --radius-4: 4px;
+  --radius-8: 8px;
+  --radius-12: 12px;
+  --radius-full: 9999px;
+  --border-width-1: 1px;
+  --border-width-2: 2px;
+}

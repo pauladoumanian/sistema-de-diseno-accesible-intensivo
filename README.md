@@ -1,0 +1,40 @@
+# Sistema de Diseño Accesible Intensivo
+
+Librería de componentes en React con Storybook, construida durante el curso intensivo de diseño accesible de weAAAre.
+
+**Figma es la fuente de verdad.** Los tokens y componentes usan los mismos nombres que en Figma. Las reglas de trabajo están en [AGENTS.md](AGENTS.md).
+
+## Requisitos
+
+- Node.js 20 o superior
+
+## Empezar
+
+```bash
+npm install
+npm run storybook
+```
+
+Storybook se abre en http://localhost:6006. La página **Fundamentos** documenta los colores, el contraste y las medidas del sistema.
+
+## Tokens
+
+- Se definen en `src/tokens/tokens.json`, con los nombres de Figma.
+- `npm run tokens` genera `src/tokens/tokens.css` (se ejecuta solo al arrancar Storybook o la app).
+- En los componentes solo se usan tokens: nada de colores ni medidas escritas a mano.
+
+## Estado
+
+- Color (primitivos y semánticos): igual que en Figma.
+- Tipografía: pendiente de corregir dos variables en Figma.
+- Medidas (espaciado, radios, bordes): propuesta, pendiente de crear en Figma.
+
+## Scripts
+
+| Script | Qué hace |
+| --- | --- |
+| `npm run storybook` | Arranca Storybook |
+| `npm run build-storybook` | Genera Storybook estático |
+| `npm run tokens` | Genera el CSS de los tokens |
+| `npm run dev` | Arranca la app de Vite |
+| `npm run build` | Compila la app |

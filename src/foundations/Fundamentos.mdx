@@ -1,0 +1,111 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import {
+  ColorPrimitives,
+  SemanticColors,
+  FocusRingExample,
+  MeasureScale,
+  ProposalNote,
+} from './components/DocBlocks'
+import { getCollection } from './components/tokens'
+
+<Meta title="Fundamentos" />
+
+# Fundamentos
+
+Esta página refleja la página **Foundations** de Figma y amplía su documentación.
+**Figma es la fuente de verdad**: si algo de aquí no coincide con Figma, manda Figma
+([abrir el archivo](https://www.figma.com/design/iQsVtsnywiehO4ZO0g0xSk/Curso-intensivo-de-dise%C3%B1o-accesible---weAAAre--Copy-?node-id=2083-37415)).
+
+## Cómo funciona el sistema
+
+Los valores del sistema se organizan en tres capas:
+
+1. **Primitivos**: la paleta base (por ejemplo, `red/600`). Describen *qué* es un valor, no *para qué* sirve.
+2. **Semánticos**: tokens con intención de uso (por ejemplo, `action/primary/bg`). Cada uno apunta a un primitivo.
+3. **Componentes**: usan solo tokens semánticos.
+
+Así, si cambia el rojo de marca, se cambia un primitivo en Figma y todos los componentes se actualizan.
+
+### Reglas
+
+- **Mismos nombres que en Figma.** El token `text/primary` de Figma es la variable CSS `--color-text-primary`: es la sintaxis de código que Figma da a cada variable.
+- **Solo tokens.** Nada de colores ni medidas escritas a mano en los componentes.
+- **Los primitivos no se usan directamente** en los componentes. Si te falta un semántico, se crea primero en Figma.
+- **Si el código y Figma no coinciden, se pregunta** antes de cambiar nada.
+
+### Cómo usarlos en código
+
+```css
+.card {
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  border: var(--border-width-1) solid var(--color-border-default);
+}
+```
+
+Los tokens están en `src/tokens/tokens.json`. Al ejecutar `npm run tokens` se genera
+`src/tokens/tokens.css`, que se carga en la app y en Storybook.
+
+## {getCollection('color-primitives').title}
+
+<p>{getCollection('color-primitives').description}</p>
+
+<ColorPrimitives />
+
+## {getCollection('color-semantic').title}
+
+<p>{getCollection('color-semantic').description}</p>
+
+La columna **Contraste** calcula el ratio con las fórmulas de WCAG 2.2:
+
+- **Texto** (criterio 1.4.3): mínimo **4.5:1** para AA, o **3:1** si el texto es grande (24px, o 18,66px en negrita). **7:1** para AAA.
+- **Iconos, bordes de controles y gráficos** (criterio 1.4.11): mínimo **3:1** respecto a lo que tienen al lado.
+- Los textos de elementos deshabilitados (`text/disabled`) están exentos, pero no pueden contener información necesaria.
+
+<SemanticColors group="text" />
+<SemanticColors group="bg" />
+<SemanticColors group="border" />
+
+### Foco
+
+`border/focus` se usa como **anillo de 2px por fuera** del elemento, con un contraste de al menos 3:1
+con el fondo. Se muestra con `:focus-visible`, es decir, al navegar con teclado.
+
+<FocusRingExample />
+
+```css
+.control:focus-visible {
+  outline: var(--border-width-2) solid var(--color-border-focus);
+  outline-offset: var(--border-width-2);
+}
+```
+
+<SemanticColors group="icon" />
+<SemanticColors group="action" />
+<SemanticColors group="badge" />
+<SemanticColors group="avatar" />
+<SemanticColors group="rating" />
+<SemanticColors group="score" />
+
+Las barras de puntuación no deben depender solo del color: acompáñalas siempre del texto
+de la puntuación (por ejemplo, «Excelente · 9,2»).
+
+## Tipografía
+
+**Pendiente de Figma.** La tipografía está definida en Figma (Open Sans; estilos `heading/xl` a
+`caption-strong`), pero hay dos variables por corregir allí antes de pasarla a código:
+
+- El primitivo de espaciado entre letras −0,15 se llama `letter-spacing/150`, pero su variable es `--font-letter-spacing-neg-150`.
+- El estilo `heading/md` tiene su espaciado entre letras (−0,15px) escrito a mano, sin enlazar a una variable.
+
+En cuanto estén corregidas, esta sección mostrará los primitivos y los estilos por rol.
+
+## {getCollection('measures').title}
+
+<ProposalNote />
+
+<p>{getCollection('measures').description}</p>
+
+<MeasureScale group="space" />
+<MeasureScale group="radius" />
+<MeasureScale group="border-width" />

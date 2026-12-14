@@ -1,0 +1,9 @@
+@import './tokens/tokens.css';
+
+/* Estilos globales: solo tokens (ver AGENTS.md). La tipografía se añadirá
+   cuando sus variables estén corregidas en Figma. */
+body {
+  margin: var(--space-0);
+  color: var(--color-text-primary);
+  background: var(--color-bg-page);
+}
