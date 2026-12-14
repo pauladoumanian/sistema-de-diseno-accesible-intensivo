@@ -11,5 +11,16 @@ export default defineMain({
     "@storybook/addon-a11y",
     "@storybook/addon-docs"
   ],
-  "framework": "@storybook/react-vite"
+  "framework": "@storybook/react-vite",
+  // public/ aporta el favicon; static/ las dos fuentes Roboto de la interfaz de Storybook.
+  "staticDirs": ["../public", "./static"],
+  "core": {
+    // Sin avisos de novedades de Storybook.
+    "disableWhatsNewNotifications": true
+  },
+  "features": {
+    // Sin la guía de inicio («Get started») en la barra lateral ni en el menú.
+    "sidebarOnboardingChecklist": false,
+    "menuOnboardingChecklist": false
+  }
 });

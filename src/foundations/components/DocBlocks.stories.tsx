@@ -13,8 +13,10 @@ import {
 } from './DocBlocks'
 
 // Bloques con los que se construye la página «Fundamentos».
+// No se muestran en la barra lateral (`!dev`), pero sus tests se siguen ejecutando.
 const meta = preview.meta({
   component: Swatch,
+  tags: ['!dev'],
 })
 
 export const ColorSwatch = meta.story({

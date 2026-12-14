@@ -18,6 +18,10 @@ const docsTheme = create({
 export default definePreview({
   addons: [addonA11y(), addonDocs()],
   parameters: {
+    options: {
+      // Orden de la barra lateral: primero los fundamentos, después los componentes.
+      storySort: { order: ['Fundamentos', 'Componentes', '*'] },
+    },
     docs: {
       theme: docsTheme,
     },

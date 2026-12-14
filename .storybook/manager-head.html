@@ -1,0 +1,37 @@
+<!-- Roboto para la interfaz de Storybook (los archivos se sirven desde
+     .storybook/static, ver staticDirs en main.ts). -->
+<style>
+  @font-face {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('./fonts/roboto/roboto-latin-400-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url('./fonts/roboto/roboto-latin-500-normal.woff2') format('woff2');
+  }
+</style>
+
+<!-- Storybook escribe «⋅ Storybook» en el título de la pestaña y no se puede
+     configurar: lo sustituimos por el nombre del sistema. -->
+<script>
+  (function () {
+    var NAME = 'Sistema de Diseño Accesible';
+    function fix() {
+      var t = document.title;
+      if (t === 'Storybook') document.title = NAME;
+      else if (t.indexOf('⋅ Storybook') !== -1) document.title = t.replace('⋅ Storybook', '⋅ ' + NAME);
+    }
+    new MutationObserver(fix).observe(document.querySelector('title') || document.head, {
+      childList: true,
+      subtree: true,
+      characterData: true,
+    });
+    fix();
+  })();
+</script>
