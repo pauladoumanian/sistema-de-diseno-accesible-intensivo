@@ -1,6 +1,6 @@
 .app {
-  margin: var(--space-48) auto;
-  padding: var(--space-32);
+  margin: var(--space-9) auto;
+  padding: var(--space-7);
   max-inline-size: fit-content;
   background: var(--color-bg-surface);
   border: var(--border-width-1) solid var(--color-border-default);

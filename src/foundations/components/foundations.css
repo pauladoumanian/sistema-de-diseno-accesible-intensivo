@@ -4,11 +4,11 @@
 
 .fd-stack {
   display: grid;
-  gap: var(--space-32);
+  gap: var(--space-7);
 }
 
 .fd-group-title {
-  margin: var(--space-0) var(--space-0) var(--space-12);
+  margin: var(--space-0) var(--space-0) var(--space-3);
   color: var(--color-text-primary);
   text-align: start;
 }
@@ -20,8 +20,8 @@
 /* Muestras de color */
 .fd-swatches {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(calc(var(--space-64) * 2), 1fr));
-  gap: var(--space-16);
+  grid-template-columns: repeat(auto-fill, minmax(calc(var(--space-10) * 2), 1fr));
+  gap: var(--space-4);
 }
 
 .fd-swatch {
@@ -30,8 +30,8 @@
 
 .fd-swatch figcaption {
   display: grid;
-  gap: var(--space-4);
-  margin-block-start: var(--space-8);
+  gap: var(--space-1);
+  margin-block-start: var(--space-2);
   color: var(--color-text-secondary);
 }
 
@@ -48,22 +48,22 @@
   background:
     linear-gradient(var(--fd-chip), var(--fd-chip)),
     repeating-conic-gradient(var(--color-neutral-200) 0 25%, var(--color-neutral-white) 0 50%)
-      0 0 / var(--space-16) var(--space-16);
+      0 0 / var(--space-4) var(--space-4);
 }
 
 .fd-swatch__chip {
-  block-size: var(--space-64);
+  block-size: var(--space-10);
 }
 
 .fd-row-chip {
-  inline-size: var(--space-40);
-  block-size: var(--space-40);
+  inline-size: var(--space-8);
+  block-size: var(--space-8);
 }
 
 /* Tabla de semánticos */
 .fd-table-wrap {
   overflow-x: auto;
-  margin-block-end: var(--space-32);
+  margin-block-end: var(--space-7);
 }
 
 .fd-table {
@@ -77,7 +77,7 @@
 
 .fd-table th,
 .fd-table td {
-  padding: var(--space-12) var(--space-8);
+  padding: var(--space-3) var(--space-2);
   border-block-end: var(--border-width-1) solid var(--color-border-default);
   text-align: start;
   vertical-align: top;
@@ -95,7 +95,7 @@
 
 .fd-cell-stack {
   display: grid;
-  gap: var(--space-4);
+  gap: var(--space-1);
   justify-items: start;
 }
 
@@ -105,7 +105,7 @@
 
 .fd-checks {
   display: grid;
-  gap: var(--space-4);
+  gap: var(--space-1);
   margin: var(--space-0);
   padding: var(--space-0);
   list-style: none;
@@ -121,7 +121,7 @@
 /* Contraste */
 .fd-contrast {
   display: inline-block;
-  padding: var(--space-0) var(--space-8);
+  padding: var(--space-0) var(--space-2);
   border-radius: var(--radius-4);
   white-space: nowrap;
 }
@@ -150,15 +150,15 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-24);
-  padding: var(--space-24);
+  gap: var(--space-6);
+  padding: var(--space-6);
   background: var(--color-bg-surface);
   border-radius: var(--radius-8);
 }
 
 .fd-focus-demo__button,
 .fd-focus-demo__static {
-  padding: var(--space-12) var(--space-16);
+  padding: var(--space-3) var(--space-4);
   border: var(--border-width-1) solid var(--color-border-strong);
   border-radius: var(--radius-4);
   background: var(--color-bg-surface);
@@ -175,17 +175,17 @@
 /* Medidas */
 .fd-measures {
   display: grid;
-  gap: var(--space-12);
-  margin: var(--space-0) var(--space-0) var(--space-32);
+  gap: var(--space-3);
+  margin: var(--space-0) var(--space-0) var(--space-7);
   padding: var(--space-0);
   list-style: none;
 }
 
 .fd-measure {
   display: grid;
-  grid-template-columns: calc(var(--space-64) * 2) repeat(3, minmax(0, 1fr));
+  grid-template-columns: calc(var(--space-10) * 2) repeat(3, minmax(0, 1fr));
   align-items: center;
-  gap: var(--space-16);
+  gap: var(--space-4);
   color: var(--color-text-secondary);
 }
 
@@ -199,26 +199,26 @@
 
 .fd-measure__sample--space {
   inline-size: var(--fd-measure);
-  block-size: var(--space-16);
+  block-size: var(--space-4);
   background: var(--color-bg-selected);
 }
 
 .fd-measure__sample--radius {
-  inline-size: var(--space-48);
-  block-size: var(--space-48);
+  inline-size: var(--space-9);
+  block-size: var(--space-9);
   border: var(--border-width-2) solid var(--color-border-strong);
   border-radius: var(--fd-measure);
   background: var(--color-bg-subtle);
 }
 
 .fd-measure__sample--border-width {
-  inline-size: var(--space-48);
-  block-size: var(--space-48);
+  inline-size: var(--space-9);
+  block-size: var(--space-9);
   border: var(--fd-measure) solid var(--color-border-strong);
 }
 
 .fd-proposal {
-  padding: var(--space-12) var(--space-16);
+  padding: var(--space-3) var(--space-4);
   border-inline-start: var(--border-width-2) solid var(--color-badge-special-text);
   background: var(--color-badge-special-bg);
   color: var(--color-badge-special-text);
@@ -227,7 +227,7 @@
 /* Tipografía */
 .fd-type-primitives {
   display: grid;
-  gap: var(--space-12);
+  gap: var(--space-3);
   margin: var(--space-0);
   padding: var(--space-0);
   list-style: none;
@@ -237,7 +237,7 @@
   display: grid;
   grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
   align-items: center;
-  gap: var(--space-16);
+  gap: var(--space-4);
   margin: var(--space-0);
   color: var(--color-text-secondary);
   list-style: none;
