@@ -9,6 +9,15 @@ Archivo de Figma: https://www.figma.com/design/iQsVtsnywiehO4ZO0g0xSk/Curso-inte
 
 Los tokens se editan en `src/tokens/tokens.json`; `npm run tokens` genera `src/tokens/tokens.css` (no lo edites a mano).
 
+## Cómo se suben los cambios
+
+Cada cambio que llega a `main` se publica automáticamente en Vercel (Storybook público), así que `main` solo cambia a través de una PR que revisa Paula.
+
+- Nunca hagas commit ni push directamente a `main`.
+- Trabaja en una rama nueva por cada cambio, súbela y abre una PR en GitHub con un resumen de qué cambia y cómo se ha comprobado.
+- Vercel crea una versión de prueba de cada PR: incluye su enlace para revisarla.
+- No unas (merge) la PR: la une Paula cuando la ha revisado.
+
 <!-- BEGIN:storybook-skills -->
 <!-- Storybook updates this section on upgrade. Remove both markers to keep your own edits. -->
 
