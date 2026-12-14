@@ -4,6 +4,10 @@ Librería de componentes en React con Storybook, construida durante el curso int
 
 **Figma es la fuente de verdad.** Los tokens y componentes usan los mismos nombres que en Figma. Las reglas de trabajo están en [AGENTS.md](AGENTS.md).
 
+**Storybook publicado:** https://sistema-de-diseno-accesible-intensi-tawny.vercel.app
+
+Se vuelve a publicar solo en Vercel cada vez que se suben cambios a `main`.
+
 ## Requisitos
 
 - Node.js 20 o superior
