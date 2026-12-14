@@ -2,6 +2,8 @@ import { definePreview } from '@storybook/react-vite'
 import { create } from 'storybook/theming';
 import '@fontsource/roboto/400.css';
 import '@fontsource/roboto/500.css';
+import '@fontsource/open-sans/400.css';
+import '@fontsource/open-sans/600.css';
 import '../src/tokens/tokens.css';
 import addonA11y from '@storybook/addon-a11y';
 import addonDocs from '@storybook/addon-docs';

@@ -15,7 +15,7 @@ npm install
 npm run storybook
 ```
 
-Storybook se abre en http://localhost:6006. La página **Fundamentos** documenta los colores, el contraste y las medidas del sistema.
+Storybook se abre en http://localhost:6006. La página **Fundamentos** documenta los colores, el contraste, la tipografía y las medidas del sistema.
 
 ## Tokens
 
@@ -26,7 +26,7 @@ Storybook se abre en http://localhost:6006. La página **Fundamentos** documenta
 ## Estado
 
 - Color (primitivos y semánticos): igual que en Figma.
-- Tipografía: pendiente de corregir dos variables en Figma.
+- Tipografía (primitivos y estilos por rol): igual que en Figma.
 - Medidas (espaciado, radios, bordes): propuesta, pendiente de crear en Figma.
 
 ## Scripts

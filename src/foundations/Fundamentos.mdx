@@ -5,6 +5,8 @@ import {
   FocusRingExample,
   MeasureScale,
   ProposalNote,
+  TypePrimitives,
+  TypeStyles,
 } from './components/DocBlocks'
 import { getCollection } from './components/tokens'
 
@@ -90,15 +92,38 @@ con el fondo. Se muestra con `:focus-visible`, es decir, al navegar con teclado.
 Las barras de puntuación no deben depender solo del color: acompáñalas siempre del texto
 de la puntuación (por ejemplo, «Excelente · 9,2»).
 
-## Tipografía
+## {getCollection('typography-primitives').title}
 
-**Pendiente de Figma.** La tipografía está definida en Figma (Open Sans; estilos `heading/xl` a
-`caption-strong`), pero hay dos variables por corregir allí antes de pasarla a código:
+<p>{getCollection('typography-primitives').description}</p>
 
-- El primitivo de espaciado entre letras −0,15 se llama `letter-spacing/150`, pero su variable es `--font-letter-spacing-neg-150`.
-- El estilo `heading/md` tiene su espaciado entre letras (−0,15px) escrito a mano, sin enlazar a una variable.
+<TypePrimitives />
 
-En cuanto estén corregidas, esta sección mostrará los primitivos y los estilos por rol.
+## {getCollection('typography-semantic').title}
+
+<p>{getCollection('typography-semantic').description}</p>
+
+En código, cada estilo son cinco variables: `font-family`, `font-weight`, `font-size`,
+`line-height` y `letter-spacing`. Aplícalas siempre juntas:
+
+```css
+.card-title {
+  font-family: var(--typography-heading-sm-font-family);
+  font-weight: var(--typography-heading-sm-font-weight);
+  font-size: var(--typography-heading-sm-font-size);
+  line-height: var(--typography-heading-sm-line-height);
+  letter-spacing: var(--typography-heading-sm-letter-spacing);
+}
+```
+
+<TypeStyles />
+
+### Tipografía accesible
+
+- **El estilo no sustituye a la etiqueta HTML.** `heading/lg` es un aspecto visual; el nivel del título (`h1`, `h2`…) lo marca la estructura de la página, sin saltarse niveles.
+- **Texto grande** (WCAG 1.4.3): solo `heading/xl` y `heading/lg` cuentan como texto grande, así que solo con ellos basta un contraste de 3:1. El SemiBold (600) no cuenta como negrita para WCAG.
+- **`caption` y `caption-strong`** miden 10px y tienen espaciado negativo: úsalos poco y nunca para información imprescindible.
+- **Espaciado de texto** (WCAG 1.4.12): no fijes la altura de los contenedores de texto; el contenido tiene que seguir leyéndose si el usuario aumenta el interlineado o el espaciado.
+- **Zoom** (WCAG 1.4.4): los tamaños están en px, como en Figma; los navegadores los escalan con el zoom, pero comprueba los componentes al 200 %.
 
 ## {getCollection('measures').title}
 

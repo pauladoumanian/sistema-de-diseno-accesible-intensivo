@@ -88,9 +88,15 @@
   color: var(--color-text-secondary);
 }
 
-.fd-table tbody th {
+/* Storybook pone en negrita todas las celdas de cabecera de la documentación */
+.fd-table tbody tr th {
+  font-weight: var(--font-weight-regular);
+}
+
+.fd-cell-stack {
   display: grid;
   gap: var(--space-4);
+  justify-items: start;
 }
 
 .fd-note {
@@ -216,4 +222,42 @@
   border-inline-start: var(--border-width-2) solid var(--color-badge-special-text);
   background: var(--color-badge-special-bg);
   color: var(--color-badge-special-text);
+}
+
+/* Tipografía */
+.fd-type-primitives {
+  display: grid;
+  gap: var(--space-12);
+  margin: var(--space-0);
+  padding: var(--space-0);
+  list-style: none;
+}
+
+.fd-type-primitive {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: var(--space-16);
+  margin: var(--space-0);
+  color: var(--color-text-secondary);
+  list-style: none;
+}
+
+.fd-type-primitive strong {
+  grid-column: 2;
+  color: var(--color-text-primary);
+}
+
+.fd-type-primitive__sample {
+  grid-column: 1;
+  color: var(--color-text-primary);
+}
+
+.fd-type-style__meta {
+  inline-size: 40%;
+}
+
+.fd-type-style__sample {
+  display: block;
+  color: var(--color-text-primary);
 }

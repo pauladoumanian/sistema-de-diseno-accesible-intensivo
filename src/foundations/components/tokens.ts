@@ -14,6 +14,8 @@ export type TokenGroup = {
   name: string
   title: string
   description?: string
+  /** Texto de ejemplo, en los estilos de tipografía. */
+  sample?: string
   tokens: Token[]
 }
 
@@ -23,7 +25,7 @@ export type Collection = {
   description: string
   status?: string
   prefix: string
-  type: 'color' | 'dimension'
+  type: 'color' | 'dimension' | 'typography'
   groups: TokenGroup[]
 }
 

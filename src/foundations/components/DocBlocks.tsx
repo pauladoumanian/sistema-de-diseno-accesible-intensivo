@@ -4,6 +4,7 @@ import type { CSSProperties } from 'react'
 import './foundations.css'
 import {
   contrastChecksFor,
+  findToken,
   cssVar,
   getCollection,
   nonTextLevel,
@@ -92,8 +93,10 @@ const TokenRow = ({ token }: { token: Token }) => {
         <span className="fd-row-chip" style={{ '--fd-chip': varRef(token.name) } as CSSProperties} />
       </td>
       <th scope="row">
-        <strong>{token.name}</strong>
-        <code>{cssVar(token.name)}</code>
+        <span className="fd-cell-stack">
+          <strong>{token.name}</strong>
+          <code>{cssVar(token.name)}</code>
+        </span>
       </th>
       <td>
         {ref && <>→ {ref} · </>}
@@ -191,6 +194,128 @@ export const MeasureScale = ({ group }: MeasureScaleProps) => {
     </section>
   )
 }
+
+// --- Tipografía ---
+
+const TYPE_PROPS = ['font-family', 'font-weight', 'font-size', 'line-height', 'letter-spacing'] as const
+
+/** Estilo en línea que aplica las cinco variables de un estilo de texto. */
+const roleStyle = (role: string) =>
+  Object.fromEntries(
+    TYPE_PROPS.map((p) => [
+      p.replace(/-(\w)/g, (_, c: string) => c.toUpperCase()),
+      `var(--typography-${role.replace(/\//g, '-')}-${p})`,
+    ]),
+  ) as CSSProperties
+
+const WEIGHT_NAMES: Record<string, string> = {
+  'weight/regular': 'Regular',
+  'weight/semibold': 'SemiBold',
+}
+
+/** Resumen como en Figma: «Open Sans SemiBold · 28/36 · -0.2px». */
+const roleSpec = (role: string) => {
+  const t = (p: string) => findToken(`${role}/${p}`)
+  const family = resolveValue(t('font-family')).split(',')[0].replace(/'/g, '')
+  const weight = WEIGHT_NAMES[referenceOf(t('font-weight')) ?? ''] ?? resolveValue(t('font-weight'))
+  const px = (p: string) => parseFloat(resolveValue(t(p)))
+  return `${family} ${weight} · ${px('font-size')}/${px('line-height')} · ${px('letter-spacing')}px`
+}
+
+/**
+ * WCAG considera «texto grande» el de 24px o más, o el de 18,66px o más en negrita (700).
+ * Con texto grande basta un contraste de 3:1 en lugar de 4.5:1.
+ */
+const isLargeText = (role: string) => {
+  const size = parseFloat(resolveValue(findToken(`${role}/font-size`)))
+  const weight = Number(resolveValue(findToken(`${role}/font-weight`)))
+  return size >= 24 || (size >= 18.66 && weight >= 700)
+}
+
+/** Muestra de un primitivo de tipografía, aplicándolo a un texto de ejemplo. */
+const primitiveSample = (group: string, name: string): { text: string; style: CSSProperties } => {
+  const value = varRef(name)
+  const base: CSSProperties = { fontFamily: 'var(--font-family-sans)' }
+  switch (group) {
+    case 'family':
+      return { text: 'Aa Bb Cc 0123', style: { fontFamily: value } }
+    case 'weight':
+      return { text: 'Aa Bb Cc', style: { ...base, fontWeight: value } }
+    case 'size':
+      return { text: 'Aa', style: { ...base, fontSize: value } }
+    case 'letter-spacing':
+      return { text: 'Configura tu escapada', style: { ...base, letterSpacing: value } }
+    default:
+      return { text: '', style: base }
+  }
+}
+
+/** Primitivos de tipografía, en el mismo orden que en Figma. */
+export const TypePrimitives = () => (
+  <div className="fd-stack">
+    {getCollection('typography-primitives').groups.map((group) => (
+      <section key={group.name} aria-labelledby={`fd-type-${group.name}`}>
+        <h4 id={`fd-type-${group.name}`} className="fd-group-title">
+          {group.title}
+        </h4>
+        <ul className="fd-type-primitives">
+          {group.tokens.map((t) => {
+            const sample = primitiveSample(group.name, t.name)
+            return (
+              <li key={t.name} className="fd-type-primitive">
+                {sample.text && (
+                  <span className="fd-type-primitive__sample" style={sample.style}>
+                    {sample.text}
+                  </span>
+                )}
+                <strong>{t.name}</strong>
+                <span>{t.value}</span>
+                <code>{cssVar(t.name)}</code>
+              </li>
+            )
+          })}
+        </ul>
+      </section>
+    ))}
+  </div>
+)
+
+/** Estilos de texto por rol, con su muestra, sus valores y cuándo usarlos. */
+export const TypeStyles = () => (
+  <div className="fd-table-wrap">
+    <table className="fd-table">
+      <caption className="fd-group-title">Estilos de texto</caption>
+      <thead>
+        <tr>
+          <th scope="col">Estilo</th>
+          <th scope="col">Muestra</th>
+        </tr>
+      </thead>
+      <tbody>
+        {getCollection('typography-semantic').groups.map((g) => (
+          <tr key={g.name}>
+            <th scope="row" className="fd-type-style__meta">
+              <span className="fd-cell-stack">
+                <strong>{g.name}</strong>
+                <span>{roleSpec(g.name)}</span>
+                <code>{`--typography-${g.name.replace(/\//g, '-')}-*`}</code>
+                {g.description && <span className="fd-muted">{g.description}</span>}
+                {isLargeText(g.name) && (
+                  <span className="fd-contrast fd-contrast--pass">Texto grande (WCAG): basta 3:1</span>
+                )}
+              </span>
+            </th>
+            <td>
+              <span className="fd-type-style__sample" style={roleStyle(g.name)}>
+                {g.sample}
+              </span>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+)
 
 /** Etiqueta para lo que todavía no está en Figma. */
 export const ProposalNote = () => (

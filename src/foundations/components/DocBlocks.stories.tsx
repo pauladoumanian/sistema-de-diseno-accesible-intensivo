@@ -8,6 +8,8 @@ import {
   MeasureScale,
   SemanticColors,
   Swatch,
+  TypePrimitives,
+  TypeStyles,
 } from './DocBlocks'
 
 // Bloques con los que se construye la página «Fundamentos».
@@ -81,4 +83,19 @@ export const SpaceScale = meta.story({
 
 export const RadiusScale = meta.story({
   render: () => <MeasureScale group="radius" />,
+})
+
+export const TypographyPrimitives = meta.story({
+  render: () => <TypePrimitives />,
+  play: async ({ canvas }) => {
+    await expect(canvas.getByText('--font-letter-spacing-neg-150')).toBeVisible()
+  },
+})
+
+export const TypographyStyles = meta.story({
+  render: () => <TypeStyles />,
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('table', { name: 'Estilos de texto' })).toBeVisible()
+    await expect(canvas.getByText('Open Sans SemiBold · 20/28 · -0.15px')).toBeVisible()
+  },
 })

@@ -1,9 +1,22 @@
 @import './tokens/tokens.css';
 
-/* Estilos globales: solo tokens (ver AGENTS.md). La tipografía se añadirá
-   cuando sus variables estén corregidas en Figma. */
+/* Estilos globales: solo tokens (ver AGENTS.md). */
 body {
   margin: var(--space-0);
   color: var(--color-text-primary);
   background: var(--color-bg-page);
+  font-family: var(--typography-body-md-font-family);
+  font-weight: var(--typography-body-md-font-weight);
+  font-size: var(--typography-body-md-font-size);
+  line-height: var(--typography-body-md-line-height);
+  letter-spacing: var(--typography-body-md-letter-spacing);
+}
+
+h1 {
+  margin: var(--space-0) var(--space-0) var(--space-16);
+  font-family: var(--typography-heading-xl-font-family);
+  font-weight: var(--typography-heading-xl-font-weight);
+  font-size: var(--typography-heading-xl-font-size);
+  line-height: var(--typography-heading-xl-line-height);
+  letter-spacing: var(--typography-heading-xl-letter-spacing);
 }
