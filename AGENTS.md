@@ -6,6 +6,7 @@ Archivo de Figma: https://www.figma.com/design/iQsVtsnywiehO4ZO0g0xSk/Curso-inte
 - Usamos siempre los mismos nombres que en Figma, tanto en los tokens como en los componentes y en sus propiedades. En CSS, el nombre de cada token es la sintaxis de código de su variable en Figma (p. ej. `--color-text-primary`).
 - Solo se usan tokens: nada de valores en crudo ni medidas escritas a mano.
 - Si el código y Figma no coinciden, pregunta antes de cambiar nada.
+- Para crear un componente nuevo en Figma (maestros y ficha), usa la skill `/figma-component`.
 
 Los tokens se editan en `src/tokens/tokens.json`; `npm run tokens` genera `src/tokens/tokens.css` (no lo edites a mano).
 
