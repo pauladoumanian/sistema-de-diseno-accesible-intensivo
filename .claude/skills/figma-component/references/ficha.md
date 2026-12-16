@@ -64,6 +64,18 @@ Vertical, gap 24. Título «Anatomy» (`doc/section`).
   - explicación: `doc/caption`, `color/text/secondary`, ancho FILL. Dice qué es, la medida, el token o el estilo, y el motivo de accesibilidad. Ejemplo: «48 px de alto, así el touch target supera los 44 × 44 px. Fondo action/primary/bg, que cambia en Hover, Pressed y Disabled.»
 - Lo normal son entre 3 y 6 partes. El focus ring es una parte siempre que el componente recibe focus.
 
+**Cómo colocar los marcadores (probado con el Slider):**
+
+1. Guarda una `Línea`, una `Ellipse` y un `Marcador` del Lienzo como plantillas y borra el resto de hijos.
+2. Mete la instancia y céntrala en el Lienzo. Si un hijo de la instancia tiene que verse en otro estado (por ejemplo un thumb en Focus), cámbialo con `swapComponent`.
+3. Calcula cada punto de anclaje con `absoluteBoundingBox` del hijo, menos la posición absoluta del Lienzo (`absoluteTransform`).
+4. Para cada parte, clona las tres plantillas:
+   - la `Ellipse` va centrada en el anclaje;
+   - el `Marcador` va arriba (`y = 28`, el centro) o abajo (`y = alto − 28`);
+   - la `Línea` es vertical, de 1 px, entre el anclaje y el marcador.
+5. Pon arriba las partes de la mitad superior y abajo el resto. Ordena los números de izquierda a derecha y, dentro de cada fila, deja al menos 32 px entre marcadores.
+6. Borra las plantillas.
+
 ### 4. `Usage`
 
 Vertical, gap 24. Título «Usage» (`doc/section`).
@@ -108,8 +120,10 @@ Los paddings y gaps de la ficha se escriben a mano en la plantilla, pero todos l
 
 Se enlaza con `node.setBoundVariable('paddingTop', variable)`. Si aparece un valor que no está en la tabla, no lo cambies: avísalo en el resumen.
 
+Ya se sabe que el chip de cada tecla (el `Frame` dentro de `Tecla`, en Keyboard) tiene padding vertical 2, que no está en la escala. Se deja como está y se avisa, hasta que Paula decida.
+
 Los radios de la ficha (6 y 12) se escriben a mano, como en las fichas que ya existen.
 
 ## Colocación en el lienzo
 
-Cada componente ocupa una columna: la ficha (1600 de ancho) y, a su derecha (`ficha.x + 1700`), los maestros. Ejemplos: Button en x=0 con maestros en 1700; Drawer en 3118 con maestros en 4818; Occupancy selector en 6642 con maestros en 8342. La ficha nueva va en el primer hueco libre a la derecha del todo, con un margen de 400 o más.
+Cada componente ocupa una columna: la ficha (1600 de ancho) y, a su derecha (`ficha.x + 1700`), los maestros. Ejemplos: Button en x=0 con maestros en 1700; Drawer en 3118 con maestros en 4818; Occupancy selector en 6642 con maestros en 8342; Slider en 10200 con maestros en 11900. La ficha nueva va en el primer hueco libre a la derecha del todo, con un margen de 400 o más.

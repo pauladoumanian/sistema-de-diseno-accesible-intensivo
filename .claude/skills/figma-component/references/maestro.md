@@ -36,6 +36,14 @@ Nunca dejes `Property 1` ni nombres por defecto (`Frame 12`, `Rectangle`). Los n
 - Usa instancias de los maestros que ya existen: Drawer usa Icon button y Drawer slot; Occupancy selector usa Occupancy trigger y Occupancy panel, que a su vez usa Occupancy row → Stepper → Stepper button.
 - Si una pieza recibe contenido variable, crea un componente *slot* (`Drawer slot`: «Hueco para el contenido…») y exponlo con una propiedad instance swap `Content`.
 - Los textos editables se exponen como propiedades de texto, y las partes opcionales como booleanas.
+- Si una opción cambia la estructura (añade una pieza y mueve otras), es una **variante**, no una booleana. Ejemplo: `Range = False | True` en el Slider, que añade un segundo thumb y cambia el fill.
+- **Cuidado con las propiedades de texto.** Una propiedad de texto tiene un solo valor por defecto para todo el set: al enlazarla, todas las variantes muestran ese texto (el Slider con `Range=True` enseña «150 €», no «100 € – 300 €»). Elige un valor por defecto que sirva para todas las variantes, o sobrescríbelo en las instancias de la ficha con `setProperties`.
+
+### Detalles de la API que ya han fallado
+
+- **Marco del set con wrap**: después de `combineAsVariants`, copia del set `Stepper button` (`2099:47`) `layoutMode`, `layoutWrap`, paddings, gaps, strokes, `dashPattern` y `cornerRadius`. Para que salgan N columnas, fija el ancho en `64 + N × anchoVariante + (N − 1) × 24 + 2`. Sin esos 2 px de margen, el redondeo apila todas las variantes en una sola columna.
+- **Piezas colocadas a mano dentro de un componente** (track, fill y thumbs del Slider): van en un frame sin auto layout (`Track area`), con `constraints`: STRETCH en el track y SCALE en el fill y los thumbs. Ese frame va dentro del auto layout del componente, con ancho FILL.
+- **Anillo de focus**: `JSON.parse(JSON.stringify(focusSrc.effects))` conserva el enlace a las variables.
 
 ### Color
 
