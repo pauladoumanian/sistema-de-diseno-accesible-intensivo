@@ -123,7 +123,7 @@ export type ContrastCheck = {
 /**
  * Con qué fondos se comprueba el contraste de cada token semántico.
  * Los textos e iconos, sobre las superficies; los pares de un mismo componente
- * (badge, avatar, valoración, botón, puntuación), entre sí.
+ * (badge, botón), entre sí.
  */
 export const contrastChecksFor = (token: Token): ContrastCheck[] => {
   const [group, ...rest] = token.name.split('/')
@@ -147,7 +147,5 @@ export const contrastChecksFor = (token: Token): ContrastCheck[] => {
   if (group === 'action' && last === 'text')
     return ['bg', 'bg-hover', 'bg-pressed'].map((bg) => check(`${parent}/${bg}`, 'text'))
   if (last === 'text') return [check(`${parent}/bg`, 'text')]
-  if (group === 'score' && last === 'fill')
-    return [check(`${parent}/track`, 'non-text'), check('bg/surface', 'non-text')]
   return []
 }

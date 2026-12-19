@@ -122,7 +122,7 @@ const TokenRow = ({ token }: { token: Token }) => {
 }
 
 export type SemanticColorsProps = {
-  /** Grupo de Figma: text, bg, border, icon, feedback, action, badge, avatar, rating o score. */
+  /** Grupo de Figma: text, bg, border, icon, feedback, action o badge. */
   group: string
 }
 
