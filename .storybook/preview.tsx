@@ -7,6 +7,7 @@ import '@fontsource/open-sans/600.css';
 import '../src/tokens/tokens.css';
 import addonA11y from '@storybook/addon-a11y';
 import addonDocs from '@storybook/addon-docs';
+import addonPseudoStates from 'storybook-addon-pseudo-states';
 
 // La documentación de Storybook usa Roboto, igual que los estilos «doc/*» de Figma.
 // Los componentes del sistema usarán su propia tipografía (Open Sans) a través de los tokens.
@@ -16,8 +17,14 @@ const docsTheme = create({
 });
 
 export default definePreview({
-  addons: [addonA11y(), addonDocs()],
+  addons: [addonA11y(), addonDocs(), addonPseudoStates()],
   parameters: {
+    // Un fallo de accesibilidad (axe) hace fallar el test de la story, no solo avisa.
+    // Si una story necesita una excepción, se desactiva la regla concreta en esa story
+    // y se explica por qué; nunca se pone `test: 'todo'` o `'off'` para todo el componente.
+    a11y: {
+      test: 'error',
+    },
     options: {
       // Orden de la barra lateral: primero los fundamentos, después los componentes.
       storySort: { order: ['Fundamentos', 'Componentes', '*'] },

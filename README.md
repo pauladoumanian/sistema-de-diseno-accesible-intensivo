@@ -33,6 +33,7 @@ Storybook se abre en http://localhost:6006. La página **Fundamentos** documenta
 - Tipografía (primitivos y estilos por rol): igual que en Figma.
 - Espaciado: igual que en Figma (colección «Espaciado»).
 - Radios y grosores de borde: propuesta, pendiente de crear en Figma.
+- Componentes: ninguno todavía. Se crean con la skill `/storybook-component` (ver [AGENTS.md](AGENTS.md)).
 
 ## Scripts
 
@@ -41,5 +42,7 @@ Storybook se abre en http://localhost:6006. La página **Fundamentos** documenta
 | `npm run storybook` | Arranca Storybook |
 | `npm run build-storybook` | Genera Storybook estático |
 | `npm run tokens` | Genera el CSS de los tokens |
+| `npm run lint` | Comprueba tokens, CSS y contratos de accesibilidad |
+| `npx vitest run --project=storybook` | Ejecuta los tests de las stories, con axe |
 | `npm run dev` | Arranca la app de Vite |
 | `npm run build` | Compila la app |

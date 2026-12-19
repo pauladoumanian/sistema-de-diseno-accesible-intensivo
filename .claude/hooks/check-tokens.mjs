@@ -2,14 +2,23 @@
 // al fichero editado. Si encuentra colores o medidas a mano sale con código 2 y
 // Claude recibe el error para corregirlo en ese momento.
 import { execFileSync } from 'node:child_process'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 
 const input = JSON.parse(readFileSync(0, 'utf8') || '{}')
 const file = input.tool_input?.file_path
 if (!file) process.exit(0)
 
-const root = process.env.CLAUDE_PROJECT_DIR || input.cwd || process.cwd()
+// La raíz es el package.json más cercano al fichero, no CLAUDE_PROJECT_DIR: en un
+// worktree (.claude/worktrees/…) el fichero pertenece a su propia copia del proyecto,
+// con su propia configuración de lint.
+const projectDir = process.env.CLAUDE_PROJECT_DIR || input.cwd || process.cwd()
+const findRoot = (dir) => {
+  if (existsSync(path.join(dir, 'package.json'))) return dir
+  const parent = path.dirname(dir)
+  return parent === dir ? projectDir : findRoot(parent)
+}
+const root = findRoot(path.dirname(file))
 const rel = path.relative(root, file)
 if (rel.startsWith('..') || rel.includes('node_modules')) process.exit(0)
 
