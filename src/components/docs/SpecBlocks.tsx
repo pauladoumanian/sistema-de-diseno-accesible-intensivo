@@ -30,40 +30,62 @@ export type StateMatrixProps = {
   caption: string
   columns: MatrixColumn[]
   rows: MatrixRow[]
+  /**
+   * Columnas por tabla. Con más columnas, la matriz se parte en varias tablas seguidas,
+   * como en la ficha de Figma (Enabled/Hover/Pressed y Focus/Disabled), para que quepa.
+   */
+  maxColumns?: number
 }
 
 /** Matriz de variantes y estados, como la de la ficha de Figma. Una instancia por celda. */
-export const StateMatrix = ({ caption, columns, rows }: StateMatrixProps) => (
-  <div className="fd-table-wrap">
-    <table className="cd-matrix">
-      <caption className="cd-visually-hidden">{caption}</caption>
-      <thead>
-        <tr>
-          <td />
-          {columns.map((c) => (
-            <th key={c.key} scope="col">
-              {c.label}
-            </th>
-          ))}
-        </tr>
-      </thead>
-      <tbody>
-        {rows.map((row) => (
-          <tr key={row.label}>
-            <th scope="row">{row.label}</th>
-            {columns.map((c) => (
-              <td key={c.key}>
-                <div className="cd-matrix__cell" data-cell={c.key}>
-                  {row.render(c.key)}
-                </div>
-              </td>
-            ))}
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  </div>
-)
+export const StateMatrix = ({ caption, columns, rows, maxColumns = 3 }: StateMatrixProps) => {
+  const groups: MatrixColumn[][] = []
+  for (let i = 0; i < columns.length; i += maxColumns) groups.push(columns.slice(i, i + maxColumns))
+  return (
+    <div className="cd-matrix-group">
+      {groups.map((group, i) => (
+        <div key={group[0].key} className="fd-table-wrap">
+          <table className="cd-matrix">
+            <caption className="cd-visually-hidden">
+              {groups.length > 1 ? `${caption} (${i + 1} de ${groups.length})` : caption}
+            </caption>
+            <thead>
+              <tr>
+                <td />
+                {group.map((c) => (
+                  <th key={c.key} scope="col">
+                    {c.label}
+                  </th>
+                ))}
+                {/* Columnas vacías para que todas las tablas tengan el mismo ancho de celda. */}
+                {Array.from({ length: maxColumns - group.length }, (_, j) => (
+                  <td key={`vacia-${j}`} />
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((row) => (
+                <tr key={row.label}>
+                  <th scope="row">{row.label}</th>
+                  {group.map((c) => (
+                    <td key={c.key}>
+                      <div className="cd-matrix__cell" data-cell={c.key}>
+                        {row.render(c.key)}
+                      </div>
+                    </td>
+                  ))}
+                  {Array.from({ length: maxColumns - group.length }, (_, j) => (
+                    <td key={`vacia-${j}`} />
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ))}
+    </div>
+  )
+}
 
 // --- Anatomy ---
 

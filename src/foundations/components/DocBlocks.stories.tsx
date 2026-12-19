@@ -96,6 +96,13 @@ export const RadiusScale = meta.story({
   render: () => <MeasureScale group="radius" />,
 })
 
+export const SizeScale = meta.story({
+  render: () => <MeasureScale group="size" />,
+  play: async ({ canvas }) => {
+    await expect(canvas.getByText('--size-control-md')).toBeVisible()
+  },
+})
+
 export const TypographyPrimitives = meta.story({
   render: () => <TypePrimitives />,
   play: async ({ canvas }) => {

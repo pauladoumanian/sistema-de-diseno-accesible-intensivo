@@ -194,4 +194,9 @@
   --radius-full: 9999px;
   --border-width-1: 1px;
   --border-width-2: 2px;
+
+  /* Tamaños */
+  --size-control-md: 48px;
+  --size-control-lg: 56px;
+  --size-target-min: 44px;
 }

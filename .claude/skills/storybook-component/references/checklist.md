@@ -20,7 +20,7 @@ Pásala antes de abrir la PR. Si algo no se cumple, arréglalo o dilo en el resu
 - [ ] Ningún estado de interacción (Hover, Pressed, Focus) es una prop.
 - [ ] CSS solo con tokens. Si faltaba alguno, se ha preguntado.
 - [ ] `:focus-visible` con el anillo estándar en todo lo que recibe el focus.
-- [ ] Touch target de 44 × 44 px o más.
+- [ ] Touch target de 44 × 44 px o más, con `size/*` como mínimo y sin `height` fijo.
 - [ ] Sin alturas fijas en contenedores de texto; propiedades lógicas.
 - [ ] `prefers-reduced-motion` si hay animaciones, y `forced-colors` si un estado se ve solo con fondos o sombras.
 - [ ] Las piezas que ya existían se importan, no se rehacen.

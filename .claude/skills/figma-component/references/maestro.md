@@ -77,8 +77,17 @@ Es el anillo estándar del Button `State=Focus`: dos `DROP_SHADOW` sin desenfoqu
 
 ### Tamaño y touch target
 
-- Alto mínimo de un control: 44 px. Button mide 48, el trigger 56, y Icon button y Stepper button 44 × 44.
-- Si el elemento visible es más pequeño (el círculo de 32 px del stepper), va centrado dentro de un área de 44 × 44 sin fill.
+Los tamaños están en la colección **«Tamaños»** (ámbito WIDTH_HEIGHT), con los mismos nombres que en el código:
+
+| Variable | Valor | Uso |
+|---|---|---|
+| `size/control/md` | 48 | Alto mínimo de los controles medianos: Button. |
+| `size/control/lg` | 56 | Alto mínimo de los controles grandes: el trigger de los selectores. |
+| `size/target-min` | 44 | Touch target mínimo: Icon button, Stepper button y cualquier área táctil. |
+
+- El alto del control va en **hug** con `minHeight` enlazado a su `size/*`, nunca con alto fijo: así el componente crece si el texto lo necesita, igual que en código. El padding vertical tiene que caber dentro del mínimo: en el Button, `space/3` (12 + 20 de interlineado + 12 = 44 ≤ 48).
+- Si el elemento visible es más pequeño (el círculo de 32 px del stepper), va centrado dentro de un área sin fill con `minWidth` y `minHeight` en `size/target-min`.
+- Hoy solo el Button usa estos tokens. El trigger (56), el Icon button y el Stepper button (44) todavía tienen el tamaño a mano: al tocarlos, enlázalos.
 
 ### Radios y bordes
 

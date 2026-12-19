@@ -211,6 +211,13 @@
   background: var(--color-bg-subtle);
 }
 
+.fd-measure__sample--size {
+  inline-size: var(--space-9);
+  block-size: var(--fd-measure);
+  border-radius: var(--radius-4);
+  background: var(--color-bg-accent);
+}
+
 .fd-measure__sample--border-width {
   inline-size: var(--space-9);
   block-size: var(--space-9);

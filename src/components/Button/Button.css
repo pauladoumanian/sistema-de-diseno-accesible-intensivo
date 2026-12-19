@@ -1,0 +1,84 @@
+/* Button. Solo tokens (ver AGENTS.md). Clases de la tarjeta Code de la ficha de Figma. */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  /* Mínimos, no alto fijo: el button crece si el texto lo necesita (WCAG 1.4.4 y 1.4.12). */
+  min-block-size: var(--size-control-md);
+  min-inline-size: var(--size-target-min);
+  padding: var(--space-3) var(--space-6);
+  border: none;
+  border-radius: var(--radius-full);
+  font-family: var(--typography-body-md-strong-font-family);
+  font-weight: var(--typography-body-md-strong-font-weight);
+  font-size: var(--typography-body-md-strong-font-size);
+  line-height: var(--typography-body-md-strong-line-height);
+  letter-spacing: var(--typography-body-md-strong-letter-spacing);
+  text-align: center;
+  cursor: pointer;
+}
+
+/* Primary */
+.btn--primary {
+  background: var(--color-bg-action);
+  color: var(--color-text-inverse);
+}
+
+.btn--primary:hover:not(:disabled) {
+  background: var(--color-bg-action-hover);
+}
+
+.btn--primary:active:not(:disabled) {
+  background: var(--color-bg-action-pressed);
+}
+
+.btn--primary:disabled {
+  background: var(--color-bg-disabled);
+  color: var(--color-text-disabled);
+}
+
+/* Secondary */
+.btn--secondary {
+  border: var(--border-width-1) solid var(--color-border-action);
+  background: var(--color-bg-action-secondary);
+  color: var(--color-text-action);
+}
+
+.btn--secondary:hover:not(:disabled),
+.btn--secondary:active:not(:disabled) {
+  background: var(--color-bg-action-secondary-hover);
+}
+
+.btn--secondary:disabled {
+  border-color: var(--color-border-disabled);
+  color: var(--color-text-disabled);
+}
+
+/* Focus: el anillo estándar, solo con teclado. Con outline se ve también en forced-colors. */
+.btn:focus-visible {
+  outline: var(--border-width-2) solid var(--color-border-focus);
+  outline-offset: var(--border-width-2);
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+}
+
+/* En alto contraste desaparecen los fondos: el Primary necesita un borde para verse. */
+@media (forced-colors: active) {
+  .btn--primary {
+    border: var(--border-width-1) solid ButtonText;
+  }
+}
+
+/* Texto que amplía el nombre accesible sin verse. */
+.btn__hidden-text {
+  position: absolute;
+  inline-size: var(--border-width-1);
+  block-size: var(--border-width-1);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
