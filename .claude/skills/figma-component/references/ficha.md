@@ -122,7 +122,7 @@ Se enlaza con `node.setBoundVariable('paddingTop', variable)`. Si aparece un val
 
 Ya se sabe que el chip de cada tecla (el `Frame` dentro de `Tecla`, en Keyboard) tiene padding vertical 2, que no está en la escala. Se deja como está y se avisa, hasta que Paula decida.
 
-Los radios de la ficha (6 y 12) se escriben a mano, como en las fichas que ya existen.
+Los radios de la ficha son 6 y 12. El 12 se enlaza a `radius/12`; el 6 no está en la escala, así que se deja a mano, como en las fichas que ya existen, y se avisa.
 
 ## Colocación en el lienzo
 

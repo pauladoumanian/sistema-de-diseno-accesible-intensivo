@@ -1,6 +1,6 @@
 # Componente maestro
 
-Reglas sacadas de los maestros que ya existen en la página Componentes: Button, Icon button, Stepper button, Stepper, Occupancy row, Occupancy trigger, Occupancy panel, Occupancy selector, Drawer slot y Drawer.
+Reglas sacadas de los maestros que ya existen en la página Componentes: Button, Icon button, Stepper button, Stepper, Occupancy row, Occupancy trigger, Occupancy panel, Occupancy selector, Drawer slot, Drawer content, Drawer, Slider thumb y Slider.
 
 ## Dónde va
 
@@ -65,7 +65,7 @@ Leídos de los maestros de la página Componentes. Los nombres son los de la col
 
 Un «—» significa que ese maestro no tiene ese estado. Si los maestros cambian, manda Figma: vuelve a leerlos y actualiza esta tabla.
 
-Si necesitas un color que no está en «Color», **pregunta**. No uses primitivos (`Primitivos` está oculta a propósito).
+Si necesitas un color que no está en «Color», **pregunta**. No uses primitivos: la colección `Primitivos` no tiene ámbitos, así que no sale en los selectores de Figma, y es a propósito.
 
 ### Tipografía
 
@@ -80,13 +80,23 @@ Es el anillo estándar del Button `State=Focus`: dos `DROP_SHADOW` sin desenfoqu
 - Alto mínimo de un control: 44 px. Button mide 48, el trigger 56, y Icon button y Stepper button 44 × 44.
 - Si el elemento visible es más pequeño (el círculo de 32 px del stepper), va centrado dentro de un área de 44 × 44 sin fill.
 
-### Radios
+### Radios y bordes
 
-En el repo los radios todavía son «propuesta». En Figma hay dos variables, `border-radius/small` y `border-radius/medium` (scope CORNER_RADIUS), que vienen de la **librería externa «Tokens»**, no de este archivo.
+Están en la colección local **«Radios y bordes»**, con los mismos nombres y valores que en el código:
 
-1. Si el radio que necesitas coincide con el de una de esas variables, enlázalo. Para obtener la variable, busca un nodo que ya la tenga enlazada (por ejemplo `topLeftRadius` en las variantes de Occupancy trigger o en Drawer content), lee su `boundVariables` y usa `getVariableByIdAsync`.
-2. Pills y círculos (radio ≥ la mitad del alto: 100 en Button, 200 en Circle, 22 en Icon button) se escriben a mano. Así es como están.
-3. Cualquier otro valor se escribe a mano y **se avisa en el resumen final**.
+| Variable | Valor | Ámbito | Uso en los maestros |
+|---|---|---|---|
+| `radius/0` | 0 | CORNER_RADIUS | Esquinas rectas. |
+| `radius/4` | 4 | CORNER_RADIUS | — |
+| `radius/8` | 8 | CORNER_RADIUS | `Field box` de Drawer content. |
+| `radius/12` | 12 | CORNER_RADIUS | — |
+| `radius/full` | 9999 | CORNER_RADIUS | Pills y círculos: Button, Icon button, `Circle` del Stepper button y del panel. |
+| `border-width/1` | 1 | STROKE_FLOAT | Bordes de campos y controles. |
+| `border-width/2` | 2 | STROKE_FLOAT | Bordes gruesos. El anillo de focus no es un borde: son effects. |
+
+1. Enlaza el radio con `setBoundVariable('topLeftRadius', v)` (y las otras tres esquinas) y el grosor del trazo con `setBoundVariable('strokeWeight', v)` o los cuatro `stroke*Weight`.
+2. Pills y círculos van a `radius/full`, no a un número a mano.
+3. Si un radio o un grosor no está en la tabla, no lo inventes: escríbelo a mano y **avísalo en el resumen final**. Todavía quedan algunos sin enlazar: el Occupancy trigger (8, que es `radius/8`) y el track (2) y el handle (12) del Slider.
 
 ### Description
 

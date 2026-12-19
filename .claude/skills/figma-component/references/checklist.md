@@ -11,7 +11,7 @@ Pasa esta lista antes de dar el componente por terminado. Una lectura con `use_f
 - [ ] Fills y strokes enlazados a «Color» (ningún color suelto ni primitivo).
 - [ ] Los textos usan estilos de producto (no `doc/*`).
 - [ ] Paddings e `itemSpacing` enlazados a `space/*`, también los ceros (salvo el marco del component set).
-- [ ] Radios: enlazados a `border-radius/*` cuando coinciden; pills y círculos a mano; el resto, avisado.
+- [ ] Radios enlazados a `radius/*` (pills y círculos a `radius/full`) y grosores de borde a `border-width/*`; lo que no está en la escala, avisado.
 - [ ] El estado Focus tiene el anillo estándar y sus effects enlazados.
 - [ ] Touch target ≥ 44 × 44 px.
 - [ ] Las piezas que ya existían se usan como instancias, no se han redibujado.

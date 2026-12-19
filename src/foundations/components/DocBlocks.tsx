@@ -318,11 +318,3 @@ export const TypeStyles = () => (
     </table>
   </div>
 )
-
-/** Etiqueta para lo que todavía no está en Figma. */
-export const ProposalNote = () => (
-  <p className="fd-proposal">
-    <strong>Propuesta:</strong> pendiente de crear en Figma. Hasta entonces no es
-    fuente de verdad: si Figma acaba con otros valores o nombres, manda Figma.
-  </p>
-)

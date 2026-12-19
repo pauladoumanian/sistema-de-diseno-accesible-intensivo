@@ -79,7 +79,7 @@ export const Button = ({ variant = 'primary', label, type = 'button', className,
 - Un fichero `<Nombre>.css` importado por el componente. Las clases empiezan por `ds-` y siguen BEM: `ds-button`, `ds-button__icon`, `ds-button--primary`.
 - **Solo tokens** (`var(--color-…)`, `var(--space-…)`, `var(--radius-…)`, `var(--border-width-…)`, `var(--typography-…)`). Lo comprueban el hook al editar y `npm run lint`. Si no hay token para algo, **para y pregunta**: no escribas el valor.
   - Hoy no hay token de tamaño para el touch target de 44 px ni para alturas de control. Si el componente los necesita, pregunta antes de seguir.
-  - Los radios de Figma (`border-radius/small`, `border-radius/medium`) todavía no coinciden con los del código (`radius/*`, propuesta). Si no está claro cuál toca, pregunta.
+  - Radios y bordes: `var(--radius-*)` y `var(--border-width-*)`, los de la colección «Radios y bordes» de Figma. Pills y círculos, `var(--radius-full)`. Si el maestro tiene un radio sin enlazar a una variable, usa el token del mismo valor y avísalo; si no hay ninguno, pregunta.
 - Tipografía: las cinco variables del estilo de texto de Figma, siempre juntas (ver la página Fundamentos).
 - Estados con pseudoclases, en este orden: `:hover`, `:active` (Pressed), `:focus-visible`, `:disabled` (o `[aria-disabled='true']` si el contrato lo pide).
 - Focus: el anillo estándar de Fundamentos, con `outline`, que sigue viéndose en `forced-colors`. Nada de `outline: none` sin otro indicador.

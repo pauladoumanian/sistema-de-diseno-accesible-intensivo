@@ -24,7 +24,7 @@ Figma es la fuente de verdad. Lee antes `AGENTS.md`: mismos nombres que en Figma
 
 - **Directo a Figma.** No propongas un brief ni esperes confirmación: decide con las reglas de esta skill, construye y explica después qué has decidido. Pregunta solo si no sabes qué hace el componente, o si falta un token que hace falta.
 - **Solo Figma.** No escribas código ni stories. Al terminar, ofrece pasar a código y Storybook (ese flujo está en `AGENTS.md`).
-- **Nada en crudo.** Colores, tipografía, paddings y gaps van enlazados a variables o estilos. Los radios siguen la regla de [maestro.md](references/maestro.md#radios).
+- **Nada en crudo.** Colores, tipografía, paddings, gaps, radios y grosores de borde van enlazados a variables o estilos (ver [maestro.md](references/maestro.md#radios)).
 
 ## Pasos
 
@@ -39,9 +39,8 @@ Con una o dos llamadas de lectura a `use_figma`, en la página Componentes:
 
 - **Hueco libre**: el borde derecho del nodo más a la derecha de la página (`x + width`). La ficha nueva irá en `xLibre + 400`, redondeado a una cifra limpia.
 - **Maestros que se pueden reutilizar**: todos los `COMPONENT_SET` y `COMPONENT` de la página (Button, Icon button, Stepper, Drawer slot…). Si el componente nuevo necesita una pieza que ya existe, se usa una instancia y no se redibuja.
-- **Variables**: los nombres de las colecciones «Color» y «Espaciado» (solo nombres; nada de `valuesByMode` en masa).
+- **Variables**: los nombres de las colecciones «Color», «Espaciado» y «Radios y bordes» (solo nombres; nada de `valuesByMode` en masa).
 - **Estilos de texto**: los `doc/*` (para la ficha) y los de producto (`heading/*`, `body/*`, `caption*`) para el componente.
-- **Radios de la librería**: localiza una instancia con `border-radius/small` o `border-radius/medium` enlazado (las variantes de Button y Occupancy trigger los usan) y guarda esas variables con `getVariableByIdAsync`. Vienen de la librería externa «Tokens».
 - **Requisitos**: lee en la matriz de requisitos las filas que afectan a este componente.
 
 Si al componente le falta un color o un estilo, **para y pregunta**. No crees variables nuevas por tu cuenta.
@@ -85,6 +84,6 @@ Pasa [checklist.md](references/checklist.md): una captura de la ficha y otra de 
 ### 7. Cierra
 
 - Da el enlace al nodo de la ficha: `https://www.figma.com/design/iQsVtsnywiehO4ZO0g0xSk/?node-id=<id con guion>`.
-- Resume las piezas creadas, sus propiedades y las decisiones que has tomado (nombres, estados, valores que no estaban en la escala, radios a mano). Así Paula puede corregir.
+- Resume las piezas creadas, sus propiedades y las decisiones que has tomado (nombres, estados, valores que no estaban en la escala, radios o bordes sin variable). Así Paula puede corregir.
 - Ofrece el siguiente paso: pasar el componente a código y Storybook.
 - Si tuviste que sortear algo de la herramienta de Figma, llama a `send_feedback`.
