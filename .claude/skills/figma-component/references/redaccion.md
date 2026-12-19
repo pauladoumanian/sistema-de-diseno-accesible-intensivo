@@ -10,7 +10,7 @@ Cómo se escriben los textos de la ficha y de las `description`. Los ejemplos so
   - «Lleva el focus al button.»
   - «Buttons de 32 px dentro de un touch target de 44 × 44 px.»
 - Los nombres de propiedades y estados se escriben tal cual están en Figma, con mayúscula: Type, State, Label, Enabled, Hover, Open.
-- Los tokens y estilos se citan con su nombre de Figma sin el prefijo `color/`: «Fondo action/primary/bg», «Estilo body/md-strong», «2 px de border/focus».
+- Los tokens y estilos se citan con su nombre de Figma sin el prefijo `color/`: «Fondo bg/action», «Estilo body/md-strong», «2 px de border/focus».
 
 ## Tipografía del texto
 

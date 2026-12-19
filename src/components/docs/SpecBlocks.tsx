@@ -295,9 +295,9 @@ export const ContractList = ({ contract, list }: ContractListProps) => {
 export type ContrastRow = {
   /** Parte y estado: «Label · Enabled». */
   part: string
-  /** Token del texto o del elemento, con el nombre de Figma: «action/primary/text». */
+  /** Token del texto o del elemento, con el nombre de Figma: «text/inverse». */
   foreground: string
-  /** Token del fondo: «action/primary/bg». */
+  /** Token del fondo: «bg/action». */
   background: string
   /** Texto (4.5:1) o elemento gráfico, borde o focus (3:1). */
   kind: 'text' | 'non-text'

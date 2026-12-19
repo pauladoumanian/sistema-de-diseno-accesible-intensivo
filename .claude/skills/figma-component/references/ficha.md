@@ -19,7 +19,7 @@ Vertical, gap 16.
 
 | Capa | Contenido | Estilo | Color |
 |---|---|---|---|
-| `Componente` (texto) | «Componente» | `doc/body` | `color/text/brand` |
+| `Componente` (texto) | «Componente» | `doc/body` | `color/text/primary` |
 | `Título` (horizontal, gap 16) | texto con el nombre del componente | `doc/title` | `color/text/primary` |
 | └ `Estado` (badge, **oculto**) | «Borrador · 0.1» · padding 4/8 · radio 6 | `doc/caption` | fill `color/badge/neutral/bg`, texto `color/badge/neutral/text` |
 | descripción (texto) | una frase: para qué sirve y, si hace falta, cuándo usar otro componente | `doc/body-lg` | `color/text/secondary` |
@@ -61,7 +61,7 @@ Vertical, gap 24. Título «Anatomy» (`doc/section`).
 - `Leyenda`: vertical, gap 20, FILL. Una `Parte N` por marcador:
   - horizontal, gap 16: `Marcador N` + `Frame` (vertical, gap 4, FILL);
   - nombre de la parte: `doc/body-strong`, `color/text/primary` (Label, Container, Focus ring, Trigger, Chevron, Panel, Scrim…);
-  - explicación: `doc/caption`, `color/text/secondary`, ancho FILL. Dice qué es, la medida, el token o el estilo, y el motivo de accesibilidad. Ejemplo: «48 px de alto, así el touch target supera los 44 × 44 px. Fondo action/primary/bg, que cambia en Hover, Pressed y Disabled.»
+  - explicación: `doc/caption`, `color/text/secondary`, ancho FILL. Dice qué es, la medida, el token o el estilo, y el motivo de accesibilidad. Ejemplo: «48 px de alto, así el touch target supera los 44 × 44 px. Fondo bg/action, que cambia en Hover, Pressed y Disabled.»
 - Lo normal son entre 3 y 6 partes. El focus ring es una parte siempre que el componente recibe focus.
 
 **Cómo colocar los marcadores (probado con el Slider):**
@@ -85,7 +85,7 @@ Vertical, gap 24. Título «Usage» (`doc/section`).
 - La tarjeta es vertical, sin padding, radio 12, borde 1 px `color/border/default`, FILL × FILL.
 - `Escenario`: horizontal, padding 48/24, gap 12, alto fijo de 200, fill `color/bg/subtle`, contenido centrado. Dentro, instancias del componente en una situación realista. En Don't, el escenario **muestra el error**: el label en mayúsculas, el trigger sin label…
 - `Texto`: vertical, padding 16/24/24/24, gap 8.
-  - «Do» en `color/text/success` o «Don't» en `color/text/error`, con `doc/body-strong`;
+  - «Do» en `color/feedback/success/content` o «Don't» en `color/feedback/error/content`, con `doc/body-strong`;
   - la regla en `doc/body`, `color/text/primary`, ancho FILL.
 
 ### 5. `Accessibility & code`
