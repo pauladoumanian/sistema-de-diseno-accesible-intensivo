@@ -200,7 +200,7 @@
 .fd-measure__sample--space {
   inline-size: var(--fd-measure);
   block-size: var(--space-4);
-  background: var(--color-bg-selected);
+  background: var(--color-bg-accent);
 }
 
 .fd-measure__sample--radius {

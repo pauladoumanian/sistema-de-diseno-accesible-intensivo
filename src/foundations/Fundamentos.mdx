@@ -23,7 +23,7 @@ Esta página refleja la página **Foundations** de Figma y amplía su documentac
 Los valores del sistema se organizan en tres capas:
 
 1. **Primitivos**: la paleta base (por ejemplo, `red/600`). Describen *qué* es un valor, no *para qué* sirve.
-2. **Semánticos**: tokens con intención de uso (por ejemplo, `action/primary/bg`). Cada uno apunta a un primitivo.
+2. **Semánticos**: tokens con intención de uso (por ejemplo, `bg/action`). Cada uno apunta a un primitivo.
 3. **Componentes**: usan solo tokens semánticos.
 
 Así, si cambia el rojo de marca, se cambia un primitivo en Figma y todos los componentes se actualizan.
@@ -86,17 +86,14 @@ con el fondo. Se muestra con `:focus-visible`, es decir, al navegar con teclado.
 
 ### Feedback
 
-Cuatro estados (`success`, `info`, `warning` y `error`), cada uno con tres tokens:
-`content` para el texto y los iconos, `bg` para el fondo y `border` para el borde.
+Cuatro estados (`success`, `info`, `warning` y `error`), cada uno con dos tokens:
+`content` para el texto y los iconos, y `bg` para el fondo.
 
-- **`border` es el color fuerte**, no uno pastel: también marca los campos de formulario en ese
-  estado, y ahí necesita un contraste de al menos 3:1 (criterio 1.4.11).
 - **El color nunca va solo** (criterio 1.4.1): acompáñalo siempre de un icono y de un texto que
   digan qué ha pasado.
 
 <SemanticColors group="feedback" />
 
-<SemanticColors group="action" />
 Los badges se definen **por color, no por función**: cada color es una variante del componente
 (`Color = Neutral | Red | Purple | Yellow`) con su pareja `bg` y `text`. Qué color lleva
 cada mensaje («Top ventas», «Promo»…) se decide al diseñar la pantalla.

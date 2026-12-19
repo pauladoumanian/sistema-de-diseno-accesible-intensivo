@@ -123,7 +123,7 @@ export type ContrastCheck = {
 /**
  * Con qué fondos se comprueba el contraste de cada token semántico.
  * Los textos e iconos, sobre las superficies; los pares de un mismo componente
- * (badge, botón), entre sí.
+ * (badge), entre sí.
  */
 export const contrastChecksFor = (token: Token): ContrastCheck[] => {
   const [group, ...rest] = token.name.split('/')
@@ -136,16 +136,18 @@ export const contrastChecksFor = (token: Token): ContrastCheck[] => {
   })
 
   if (group === 'text') {
-    if (last === 'inverse') return [check('bg/inverse', 'text'), check('bg/brand', 'text')]
+    if (last === 'inverse')
+      return ['bg/inverse', 'bg/action', 'bg/action-hover', 'bg/action-pressed', 'bg/accent'].map(
+        (bg) => check(bg, 'text'),
+      )
+    if (last === 'action')
+      return [check('bg/action-secondary', 'text'), check('bg/action-secondary-hover', 'text')]
     return [check('bg/surface', 'text'), check('bg/page', 'text')]
   }
   if (group === 'icon') return [check('bg/surface', 'non-text'), check('bg/page', 'non-text')]
   if (group === 'border') return [check('bg/surface', 'non-text')]
   if (group === 'feedback' && last === 'content')
     return [check(`${parent}/bg`, 'text'), check('bg/surface', 'text')]
-  if (group === 'feedback' && last === 'border') return [check('bg/surface', 'non-text')]
-  if (group === 'action' && last === 'text')
-    return ['bg', 'bg-hover', 'bg-pressed'].map((bg) => check(`${parent}/${bg}`, 'text'))
   if (last === 'text') return [check(`${parent}/bg`, 'text')]
   return []
 }
