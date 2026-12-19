@@ -3,7 +3,7 @@ import './Button.css'
 
 export type ButtonProps = Omit<ComponentPropsWithRef<'button'>, 'children'> & {
   /**
-   * Variante (`Type` en Figma). `primary`: la acción principal, una por vista.
+   * Variante (`Variant` en Figma). `primary`: la acción principal, una por vista.
    * `secondary`: acciones alternativas al lado de la principal.
    */
   variant?: 'primary' | 'secondary'

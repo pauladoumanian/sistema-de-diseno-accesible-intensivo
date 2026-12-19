@@ -28,7 +28,7 @@ Cada propiedad de Figma pasa a código en camelCase. Los estados de interacción
 | Texto: `Label`, `Title`, `Value`, `Step title` | `label`, `title`, `value`, `stepTitle` | El mismo nombre, en camelCase. |
 | Booleana: `Show close`, `Show label` | `showClose`, `showLabel` | El mismo nombre, en camelCase. |
 | Instance swap: `Content` | `children` | En React, el contenido de un hueco va en `children`. Si hay más de un hueco, el nombre de Figma en camelCase. |
-| Variante `Type` | `variant` | `type` es un atributo de `<button>`. Pide que en Figma se llame `Variant`. |
+| Variante visual `Variant` | `variant` | El mismo nombre, en minúscula. Si un maestro antiguo la llama `Type`, pide que en Figma se renombre a `Variant`: `type` es un atributo de `<button>`. |
 | `State = Hover / Pressed / Focus` | ninguna | Los da el navegador: `:hover`, `:active`, `:focus-visible`. Se ven en Storybook con el addon pseudo-states. |
 | `State = Disabled` | `disabled` | El atributo nativo. |
 | `State = Open / Closed` (compuesto) | `open`, `defaultOpen`, `onOpenChange` | Estado de la interfaz que se puede controlar desde fuera o dejar que lo lleve el componente. |
@@ -47,7 +47,7 @@ import type { ComponentPropsWithRef } from 'react'
 import './Button.css'
 
 export type ButtonProps = ComponentPropsWithRef<'button'> & {
-  /** Variante de Figma (`Type`). */
+  /** Variante de Figma (`Variant`). */
   variant?: 'primary'
   /** Texto del button (`Label` en Figma). Di la acción con un verbo: «Continuar». */
   label: string

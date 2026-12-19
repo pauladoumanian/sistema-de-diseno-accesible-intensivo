@@ -13,7 +13,7 @@ Reglas sacadas de los maestros que ya existen en la página Componentes: Button,
 | Qué | Regla | Ejemplos reales |
 |---|---|---|
 | Componente / set | Inglés, Sentence case | `Button`, `Stepper button`, `Occupancy trigger`, `Drawer slot` |
-| Propiedad de variante | Inglés, Title case, una palabra si se puede | `Type`, `State`, `Limit`, `Icon`, `Back` |
+| Propiedad de variante | Inglés, Title case, una palabra si se puede | `Variant`, `State`, `Limit`, `Icon`, `Back` |
 | Valores de variante | Inglés, Title case | `Primary`; `Enabled`, `Hover`, `Pressed`, `Focus`, `Disabled`; `Open`, `Closed`; `Subtract`, `Add`; `None`, `Min`, `Max`; `True`, `False` |
 | Propiedad de texto | Lo que contiene | `Label`, `Value`, `Title`, `Step title`, `Description` |
 | Propiedad booleana | `Show …` | `Show label`, `Show close` |
@@ -27,7 +27,7 @@ Nunca dejes `Property 1` ni nombres por defecto (`Frame 12`, `Rectangle`). Los n
 - **Interactivo y simple** (como un button): `State = Enabled | Hover | Pressed | Focus | Disabled`. Quita `Pressed` si no cambia nada respecto a Hover (Icon button y Stepper button no lo tienen).
 - **Disclosure / desplegable**: `State = Enabled | Open | Disabled` en el trigger (el Occupancy trigger no tiene Hover), y `State = Closed | Open` en el compuesto. `Open` = expanded y con focus.
 - **Con límites**: una propiedad de variante aparte (`Limit = None | Min | Max`). En el límite, el control correspondiente queda `Disabled`.
-- **Con tipos**: `Type` delante de `State` (`Type=Primary, State=Hover`; el Button tiene `Type = Primary | Secondary`).
+- **Con variantes visuales**: `Variant` delante de `State` (`Variant=Primary, State=Hover`; el Button tiene `Variant = Primary | Secondary`). Se llama `Variant` y no `Type` porque en código `type` es un atributo de `<button>`: así la propiedad tiene el mismo nombre en Figma y en código (`variant`). Una propiedad que no es visual sino de función puede tener otro nombre, como `Type = Subtract | Add` en el Stepper button.
 - Las variantes se nombran `Propiedad=Valor, Propiedad=Valor`, en el orden en que se declaran las propiedades.
 
 ## Construcción
@@ -73,7 +73,7 @@ Usa los estilos de texto de producto (`heading/xl…sm`, `body/lg`, `body/md`, `
 
 ### Focus
 
-Es el anillo estándar del Button `State=Focus`: dos `DROP_SHADOW` sin desenfoque ni desplazamiento, una con spread 2 en `color/bg/surface` (la separación) y otra con spread 4 en `color/border/focus` (el anillo). El resultado es un anillo de 2 px separado 2 px. Lo más seguro es copiar los `effects` de la variante `Type=Primary, State=Focus` (`2094:37297`) y conservar el enlace a las variables. Se aplica al elemento que recibe el focus (en el stepper, al `Circle`).
+Es el anillo estándar del Button `State=Focus`: dos `DROP_SHADOW` sin desenfoque ni desplazamiento, una con spread 2 en `color/bg/surface` (la separación) y otra con spread 4 en `color/border/focus` (el anillo). El resultado es un anillo de 2 px separado 2 px. Lo más seguro es copiar los `effects` de la variante `Variant=Primary, State=Focus` (`2094:37297`) y conservar el enlace a las variables. Se aplica al elemento que recibe el focus (en el stepper, al `Circle`).
 
 ### Tamaño y touch target
 

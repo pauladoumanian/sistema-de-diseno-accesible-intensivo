@@ -8,7 +8,7 @@ const meta = preview.meta({
   args: { label: 'Continuar', onClick: fn() },
 })
 
-// --- Una story por celda de la matriz de Figma (Type × State) ---
+// --- Una story por celda de la matriz de Figma (Variant × State) ---
 
 export const Primary = meta.story({ args: { variant: 'primary' } })
 export const PrimaryHover = meta.story({ args: { variant: 'primary' }, parameters: { pseudo: { hover: true } } })

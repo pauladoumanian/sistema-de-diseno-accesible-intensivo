@@ -31,7 +31,7 @@ Vertical, gap 24.
 
 1. Título «Variants»: `doc/section`, `color/text/primary`.
 2. Texto: cuántas variantes y estados tiene, y la lista de propiedades. `doc/body-lg`, `color/text/secondary`.
-   - «Una variante, Primary, en cinco estados. Propiedades: Type, State y Label (texto del label).»
+   - «Una variante, Primary, en cinco estados. Propiedades: Variant, State y Label (texto del label).»
    - «Dos variantes: primer paso y paso siguiente, que añade el button de volver. Propiedades: Back, Title, Step title, Show close y Content (el contenido de cada paso).»
 3. `Matriz`: vertical, gap 16, FILL.
    - `Columnas`: horizontal, gap 16. Primero `espacio` (frame vacío de 140 × 1) y después un texto por columna (estado o valor), con ancho FILL, `doc/caption` y `color/text/secondary`.
