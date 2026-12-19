@@ -141,6 +141,9 @@ export const contrastChecksFor = (token: Token): ContrastCheck[] => {
   }
   if (group === 'icon') return [check('bg/surface', 'non-text'), check('bg/page', 'non-text')]
   if (group === 'border') return [check('bg/surface', 'non-text')]
+  if (group === 'feedback' && last === 'content')
+    return [check(`${parent}/bg`, 'text'), check('bg/surface', 'text')]
+  if (group === 'feedback' && last === 'border') return [check('bg/surface', 'non-text')]
   if (group === 'action' && last === 'text')
     return ['bg', 'bg-hover', 'bg-pressed'].map((bg) => check(`${parent}/${bg}`, 'text'))
   if (last === 'text') return [check(`${parent}/bg`, 'text')]
