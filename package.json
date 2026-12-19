@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "lint": "oxlint",
+    "lint": "npm run lint:js && npm run lint:css",
     "preview": "vite preview",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
@@ -14,7 +14,9 @@
     "prestorybook": "npm run tokens",
     "prebuild-storybook": "npm run tokens",
     "prebuild": "npm run tokens",
-    "predev": "npm run tokens"
+    "predev": "npm run tokens",
+    "lint:js": "oxlint",
+    "lint:css": "stylelint \"**/*.css\""
   },
   "dependencies": {
     "react": "^19.3.1",
@@ -36,8 +38,10 @@
     "@vitest/coverage-v8": "latest",
     "oxlint": "^1.94.0",
     "playwright": "latest",
+    "postcss-value-parser": "^4.2.0",
     "react-docgen": "^8.0.2",
     "storybook": "^11.0.5",
+    "stylelint": "^18.2.0",
     "typescript": "~7.0.2",
     "vite": "^8.4.0",
     "vitest": "latest"
