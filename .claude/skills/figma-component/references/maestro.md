@@ -88,15 +88,15 @@ Están en la colección local **«Radios y bordes»**, con los mismos nombres y 
 |---|---|---|---|
 | `radius/0` | 0 | CORNER_RADIUS | Esquinas rectas. |
 | `radius/4` | 4 | CORNER_RADIUS | — |
-| `radius/8` | 8 | CORNER_RADIUS | `Field box` de Drawer content. |
+| `radius/8` | 8 | CORNER_RADIUS | Occupancy trigger y `Field box` de Drawer content. |
 | `radius/12` | 12 | CORNER_RADIUS | — |
-| `radius/full` | 9999 | CORNER_RADIUS | Pills y círculos: Button, Icon button, `Circle` del Stepper button y del panel. |
+| `radius/full` | 9999 | CORNER_RADIUS | Pills y círculos: Button, Icon button, `Circle` del Stepper button y del panel, `Handle` del Slider thumb. |
 | `border-width/1` | 1 | STROKE_FLOAT | Bordes de campos y controles. |
 | `border-width/2` | 2 | STROKE_FLOAT | Bordes gruesos. El anillo de focus no es un borde: son effects. |
 
 1. Enlaza el radio con `setBoundVariable('topLeftRadius', v)` (y las otras tres esquinas) y el grosor del trazo con `setBoundVariable('strokeWeight', v)` o los cuatro `stroke*Weight`.
 2. Pills y círculos van a `radius/full`, no a un número a mano.
-3. Si un radio o un grosor no está en la tabla, no lo inventes: escríbelo a mano y **avísalo en el resumen final**. Todavía quedan algunos sin enlazar: el Occupancy trigger (8, que es `radius/8`) y el track (2) y el handle (12) del Slider.
+3. Si un radio o un grosor no está en la tabla, no lo inventes: escríbelo a mano y **avísalo en el resumen final**. Hoy solo quedan sin enlazar el `Track` y el `Fill` del Slider (2 px, que no está en la escala).
 
 ### Description
 
