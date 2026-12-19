@@ -11,9 +11,9 @@ const meta = preview.meta({
 // --- Una story por celda de la matriz de Figma (Variant × State) ---
 
 export const Primary = meta.story({ args: { variant: 'primary' } })
-export const PrimaryHover = meta.story({ args: { variant: 'primary' }, parameters: { pseudo: { hover: true } } })
-export const PrimaryPressed = meta.story({ args: { variant: 'primary' }, parameters: { pseudo: { active: true } } })
-export const PrimaryFocus = meta.story({ args: { variant: 'primary' }, parameters: { pseudo: { focusVisible: true } } })
+export const PrimaryHover = meta.story({ args: { variant: 'primary' }, globals: { pseudo: { hover: true } } })
+export const PrimaryPressed = meta.story({ args: { variant: 'primary' }, globals: { pseudo: { active: true } } })
+export const PrimaryFocus = meta.story({ args: { variant: 'primary' }, globals: { pseudo: { focusVisible: true } } })
 
 export const PrimaryDisabled = meta.story({
   args: { variant: 'primary', disabled: true },
@@ -27,9 +27,9 @@ export const PrimaryDisabled = meta.story({
 })
 
 export const Secondary = meta.story({ args: { variant: 'secondary' } })
-export const SecondaryHover = meta.story({ args: { variant: 'secondary' }, parameters: { pseudo: { hover: true } } })
-export const SecondaryPressed = meta.story({ args: { variant: 'secondary' }, parameters: { pseudo: { active: true } } })
-export const SecondaryFocus = meta.story({ args: { variant: 'secondary' }, parameters: { pseudo: { focusVisible: true } } })
+export const SecondaryHover = meta.story({ args: { variant: 'secondary' }, globals: { pseudo: { hover: true } } })
+export const SecondaryPressed = meta.story({ args: { variant: 'secondary' }, globals: { pseudo: { active: true } } })
+export const SecondaryFocus = meta.story({ args: { variant: 'secondary' }, globals: { pseudo: { focusVisible: true } } })
 
 export const SecondaryDisabled = meta.story({
   args: { variant: 'secondary', disabled: true },
@@ -60,7 +60,7 @@ export const Matrix = meta.story({
       }))}
     />
   ),
-  parameters: {
+  globals: {
     pseudo: {
       hover: '[data-cell="hover"] button',
       active: '[data-cell="pressed"] button',

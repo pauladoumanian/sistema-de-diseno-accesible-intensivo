@@ -28,7 +28,7 @@ Pásala antes de abrir la PR. Si algo no se cumple, arréglalo o dilo en el resu
 ## Stories
 
 - [ ] Una story por variante y por cada celda de la matriz de Figma.
-- [ ] Hover, Pressed y Focus con `parameters.pseudo`.
+- [ ] Hover, Pressed y Focus con `globals.pseudo`.
 - [ ] `Matrix` con la matriz completa.
 - [ ] Una story con `play` por cada tecla del contrato, solo con teclado, que comprueba el resultado.
 - [ ] `AccessibleName` busca por rol y nombre.

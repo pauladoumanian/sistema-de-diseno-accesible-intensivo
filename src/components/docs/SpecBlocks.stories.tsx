@@ -130,7 +130,7 @@ export const Matrix = meta.story({
       rows={[{ label: 'Primary', render: () => <DemoButton /> }]}
     />
   ),
-  parameters: { pseudo: { hover: '[data-cell="hover"] button', focusVisible: '[data-cell="focus"] button' } },
+  globals: { pseudo: { hover: '[data-cell="hover"] button', focusVisible: '[data-cell="focus"] button' } },
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('table', { name: 'Ejemplo: variantes y estados' })).toBeVisible()
     await expect(canvas.getByRole('columnheader', { name: 'Hover' })).toBeVisible()

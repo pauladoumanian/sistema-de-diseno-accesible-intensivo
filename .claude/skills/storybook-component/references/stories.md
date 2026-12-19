@@ -7,7 +7,7 @@ Las reglas generales de este Storybook salen de `npx storybook skills write-stor
 | Story | Para qué | Cómo |
 |---|---|---|
 | Una por variante (`Primary`…) | Ver cada valor de la variante de Figma | `args`. El nombre exportado es el valor de Figma. |
-| Una por estado de la matriz (`Hover`, `Pressed`, `Focus`, `Disabled`, `Open`…) | Ver cada celda de la matriz de Figma y que axe la revise | Hover, Pressed y Focus con `parameters.pseudo`; Disabled, Open y el resto con `args`. |
+| Una por estado de la matriz (`Hover`, `Pressed`, `Focus`, `Disabled`, `Open`…) | Ver cada celda de la matriz de Figma y que axe la revise | Hover, Pressed y Focus con `globals.pseudo`; Disabled, Open y el resto con `args`. |
 | `Matrix` | La matriz completa para la documentación (sección Variants) | `render` con todas las combinaciones de variante y estado, como en la ficha. `tags: ['!dev']`. |
 | Una por fila de `keyboard` del contrato | Probar cada tecla | `play` que usa solo el teclado. El nombre exportado es el de `story` en el contrato. |
 | `AccessibleName` | Probar el nombre accesible | `play` que busca el elemento por su rol y su nombre. |
@@ -23,14 +23,19 @@ Los nombres exportados van en inglés y en PascalCase (`KeyboardEnter`). Pon `na
 El addon `storybook-addon-pseudo-states` fuerza las pseudoclases del CSS, así una story enseña el Hover sin pasar el ratón y axe revisa el contraste de ese estado.
 
 ```tsx
-export const Hover = meta.story({ parameters: { pseudo: { hover: true } } })
-export const Pressed = meta.story({ parameters: { pseudo: { active: true } } })
-export const Focus = meta.story({ parameters: { pseudo: { focusVisible: true } } })
+export const Hover = meta.story({ globals: { pseudo: { hover: true } } })
+export const Pressed = meta.story({ globals: { pseudo: { active: true } } })
+export const Focus = meta.story({ globals: { pseudo: { focusVisible: true } } })
 ```
 
-En `Matrix`, cada celda lleva un atributo y el parámetro apunta a él: `parameters: { pseudo: { hover: '[data-cell="hover"]', active: '[data-cell="pressed"]', focusVisible: '[data-cell="focus"]' } }`.
+**Siempre en `globals`, nunca en `parameters`.** Con `parameters.pseudo` el addon copia el estado a los globals compartidos y se queda pegado al cambiar de story (el anillo de Focus aparecía en todas, también en Disabled). Los `globals` de una story solo valen para ella.
 
-Si el componente se pinta fuera de `#storybook-root` (un `<dialog>` o un portal), añade `rootSelector: 'body'`.
+```tsx
+```
+
+En `Matrix`, cada celda lleva un atributo y el global apunta a él: `globals: { pseudo: { hover: '[data-cell="hover"]', active: '[data-cell="pressed"]', focusVisible: '[data-cell="focus"]' } }`.
+
+Si el componente se pinta fuera de `#storybook-root` (un `<dialog>` o un portal), añade `rootSelector: 'body'` dentro de `pseudo`.
 
 La story `Focus` solo enseña el anillo: que el focus llega de verdad con el teclado lo prueba la story de Tab.
 

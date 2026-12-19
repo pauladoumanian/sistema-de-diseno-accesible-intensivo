@@ -12,7 +12,7 @@ import './spec.css'
 // --- Variants ---
 
 export type MatrixColumn = {
-  /** Valor de `data-cell` de cada celda, para apuntar a ella con `parameters.pseudo`. */
+  /** Valor de `data-cell` de cada celda, para apuntar a ella con `globals.pseudo`. */
   key: string
   /** Estado o valor, como en Figma: «Enabled», «Hover»… */
   label: string
