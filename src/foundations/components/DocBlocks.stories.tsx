@@ -67,6 +67,15 @@ export const TextTokens = meta.story({
   },
 })
 
+export const FeedbackTokens = meta.story({
+  render: () => <SemanticColors group="feedback" />,
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('table', { name: 'Feedback' })).toBeVisible()
+    await expect(canvas.getByText('--color-feedback-info-bg')).toBeVisible()
+    await expect(canvas.queryAllByText(/No cumple/)).toHaveLength(0)
+  },
+})
+
 export const BadgeTokens = meta.story({
   render: () => <SemanticColors group="badge" />,
 })

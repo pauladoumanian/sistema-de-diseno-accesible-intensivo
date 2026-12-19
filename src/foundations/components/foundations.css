@@ -127,18 +127,18 @@
 }
 
 .fd-contrast--pass {
-  background: var(--color-rating-bg);
-  color: var(--color-rating-text);
+  background: var(--color-feedback-success-bg);
+  color: var(--color-feedback-success-content);
 }
 
 .fd-contrast--warn {
-  background: var(--color-badge-promo-bg);
-  color: var(--color-badge-promo-text);
+  background: var(--color-feedback-warning-bg);
+  color: var(--color-feedback-warning-content);
 }
 
 .fd-contrast--fail {
-  background: var(--color-badge-top-sales-bg);
-  color: var(--color-badge-top-sales-text);
+  background: var(--color-feedback-error-bg);
+  color: var(--color-feedback-error-content);
 }
 
 .fd-contrast__against {
@@ -200,7 +200,7 @@
 .fd-measure__sample--space {
   inline-size: var(--fd-measure);
   block-size: var(--space-4);
-  background: var(--color-bg-selected);
+  background: var(--color-bg-accent);
 }
 
 .fd-measure__sample--radius {
@@ -219,9 +219,9 @@
 
 .fd-proposal {
   padding: var(--space-3) var(--space-4);
-  border-inline-start: var(--border-width-2) solid var(--color-badge-special-text);
-  background: var(--color-badge-special-bg);
-  color: var(--color-badge-special-text);
+  border-inline-start: var(--border-width-2) solid var(--color-badge-purple-text);
+  background: var(--color-badge-purple-bg);
+  color: var(--color-badge-purple-text);
 }
 
 /* Tipografía */
