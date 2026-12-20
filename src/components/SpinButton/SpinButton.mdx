@@ -76,7 +76,7 @@ partes hay un hueco de space/1 (4 px) y el valor ocupa como mínimo 24 px (space
 
 - **Incremento y decremento:** cada interacción con un button cambia el valor un paso (por defecto, 1), siempre dentro del mínimo y el máximo.
 - **Límites:** al llegar al mínimo o al máximo el componente no sigue bajando o subiendo, y el button correspondiente pasa a Disabled. El valor no da la vuelta.
-- **Edición directa (opcional):** si el valor es editable, se valida. Un número válido se aplica al escribirlo. Si queda fuera de rango, el campo se marca como no válido y, al salir de él, se corrige al límite más cercano. Con `error` se muestra además un mensaje.
+- **Edición directa (opcional):** si el valor es editable, se valida. Un número válido se aplica al escribirlo. Si queda fuera de rango, el campo se marca como no válido y, al salir de él, se corrige al límite más cercano, sin mensaje.
 - **Anuncio del cambio:** al pulsar − o +, el valor nuevo se anuncia a los lectores de pantalla sin mover el focus (la APG mantiene el focus en el campo).
 - **Pasos:** `step` es lo que suman los buttons y Arrow Up / Down. `largeStep` es lo que suman Page Up / Down (por defecto, cinco pasos).
 
@@ -103,7 +103,7 @@ Con los límites del rango, el estado de los buttons cambia.
 - **Focus-visible:** anillo de border/focus de 2 px alrededor de todo el componente cuando el campo tiene el focus con teclado.
 - **Hover / Pressed:** el fondo del círculo pasa a bg/subtle mientras se mantiene el cursor o el clic.
 - **Disabled:** buttons y campo desactivados, sin respuesta a ratón ni teclado y fuera del orden del focus.
-- **Error:** valor no válido o fuera de rango. Anillo de feedback/error/content de 2 px y un mensaje explicativo debajo, enlazado con `aria-errormessage`.
+- **Error:** lo marca quien usa el componente con `error` cuando una regla externa invalida el valor, por ejemplo un máximo de 9 viajeros en total aunque cada campo llegue a 8. Escribir fuera de rango no lo activa con mensaje: se corrige solo al salir del campo. Anillo de feedback/error/content de 2 px y un mensaje explicativo debajo, enlazado con `aria-errormessage`.
 
 ## Usage
 

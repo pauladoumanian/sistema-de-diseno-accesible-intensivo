@@ -31,7 +31,11 @@ export type SpinButtonProps = Omit<
   decreaseLabel?: string
   /** Nombre del button de sumar. Por defecto, «Aumentar» y el label. */
   increaseLabel?: string
-  /** Mensaje de error (Error en Figma). Pone el campo en aria-invalid y lo enlaza con aria-errormessage. */
+  /**
+   * Mensaje de error (Error en Figma), solo para una regla externa que el componente no conoce («Máximo 9 viajeros
+   * en total»). Pone el campo en aria-invalid y lo enlaza con aria-errormessage. Un número escrito fuera de rango
+   * no lo necesita: se corrige al salir del campo.
+   */
   error?: string
 }
 

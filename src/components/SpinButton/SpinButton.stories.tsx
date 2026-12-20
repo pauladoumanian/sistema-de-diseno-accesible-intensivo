@@ -198,11 +198,11 @@ export const TypedValue = meta.story({
 export const ErrorState = meta.story({
   name: 'Error',
   tags: ['!dev'],
-  args: { error: 'Elige entre 0 y 8 adultos.' },
+  args: { error: 'Máximo 9 viajeros en total.' },
   play: async ({ canvas }) => {
     const field = canvas.getByRole('spinbutton', { name: 'Adultos' })
     await expect(field).toHaveAttribute('aria-invalid', 'true')
-    await expect(field).toHaveAttribute('aria-errormessage', canvas.getByText('Elige entre 0 y 8 adultos.').id)
+    await expect(field).toHaveAttribute('aria-errormessage', canvas.getByText('Máximo 9 viajeros en total.').id)
   },
 })
 
@@ -277,7 +277,7 @@ export const States = meta.story({
         <Demo label="Adultos" value={2} min={0} max={8} state="focus" />
       </Row>
       <Row label="Error">
-        <Demo label="Adultos" value={2} min={0} max={8} error="Elige entre 0 y 8 adultos." />
+        <Demo label="Adultos" value={2} min={0} max={8} error="Máximo 9 viajeros en total." />
       </Row>
       <Row label="Disabled">
         <Demo label="Adultos" value={2} min={0} max={8} disabled />

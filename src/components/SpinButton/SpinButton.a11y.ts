@@ -38,7 +38,7 @@ export const contract: A11yContract = {
     { attribute: 'aria-valuemax', element: 'campo', value: 'El máximo (prop max). Solo si hay máximo.' },
     { attribute: 'aria-valuetext', element: 'campo', value: 'El valor con su unidad (prop valueText), solo si el número no se entiende solo: «2 adultos».' },
     { attribute: 'aria-labelledby / aria-label', element: 'campo', value: 'aria-labelledby con el id del label visible; si no hay label visible, aria-label con la prop label.' },
-    { attribute: 'aria-invalid', element: 'campo', value: 'true si el valor escrito está fuera de rango o si hay un error (prop error).' },
+    { attribute: 'aria-invalid', element: 'campo', value: 'true mientras el número escrito está fuera de rango (se corrige al salir del campo) o cuando quien usa el componente pasa error por una regla externa.' },
     { attribute: 'aria-errormessage', element: 'campo', value: 'El id del mensaje de error, solo con la prop error. El mensaje lleva role="alert" para que se anuncie al aparecer (axe lo exige).' },
     { attribute: 'readonly / disabled', element: 'campo', value: 'En solo lectura el campo no se edita pero sigue recibiendo el focus y responde a las teclas; Disabled lo saca del orden del focus.' },
     { attribute: 'aria-label', element: 'button − y +', value: 'La acción y el objeto: «Disminuir Adultos», «Aumentar Adultos».' },
