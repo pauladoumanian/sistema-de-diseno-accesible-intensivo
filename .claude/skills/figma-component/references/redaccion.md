@@ -4,9 +4,9 @@ Cómo se escriben los textos de la ficha y de las `description`. Los ejemplos so
 
 ## Idioma
 
-- **Títulos de sección y de tarjeta en inglés**: Variants, Anatomy, Usage, Accessibility & code, Accessible name, Keyboard, States, Code, Do, Don't. Las subsecciones también: «Trigger», «Stepper button y stepper».
+- **Títulos de sección y de tarjeta en inglés**: Variants, Anatomy, Usage, Accessibility & code, Accessible name, Keyboard, States, Code, Do, Don't. Las subsecciones también: «Trigger», «Spin button/button y spin button».
 - **Todo lo demás en español**: descripciones, explicaciones, reglas y nombres de capa.
-- **Los términos de interfaz van en inglés y en minúscula dentro del texto**, porque coinciden con los nombres de Figma y de código: button, focus, label, value, trigger, stepper, drawer, dialog, title, subtract, add, expanded, disclosure, touch target.
+- **Los términos de interfaz van en inglés y en minúscula dentro del texto**, porque coinciden con los nombres de Figma y de código: button, focus, label, value, trigger, spin button, drawer, dialog, title, subtract, add, expanded, disclosure, touch target.
   - «Lleva el focus al button.»
   - «Buttons de 32 px dentro de un touch target de 44 × 44 px.»
 - Los nombres de propiedades y estados se escriben tal cual están en Figma, con mayúscula: Variant, State, Label, Enabled, Hover, Open.

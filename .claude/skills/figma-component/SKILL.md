@@ -38,7 +38,7 @@ Figma es la fuente de verdad. Lee antes `AGENTS.md`: mismos nombres que en Figma
 Con una o dos llamadas de lectura a `use_figma`, en la página Componentes:
 
 - **Hueco libre**: el borde derecho del nodo más a la derecha de la página (`x + width`). La ficha nueva irá en `xLibre + 400`, redondeado a una cifra limpia.
-- **Maestros que se pueden reutilizar**: todos los `COMPONENT_SET` y `COMPONENT` de la página (Button, Icon button, Stepper, Drawer slot…). Si el componente nuevo necesita una pieza que ya existe, se usa una instancia y no se redibuja.
+- **Maestros que se pueden reutilizar**: todos los `COMPONENT_SET` y `COMPONENT` de la página (Button, Icon button, Spin button, Drawer slot…). Si el componente nuevo necesita una pieza que ya existe, se usa una instancia y no se redibuja.
 - **Variables**: los nombres de las colecciones «Color», «Espaciado» y «Radios y bordes» (solo nombres; nada de `valuesByMode` en masa).
 - **Estilos de texto**: los `doc/*` (para la ficha) y los de producto (`heading/*`, `body/*`, `caption*`) para el componente.
 - **Requisitos**: lee en la matriz de requisitos las filas que afectan a este componente.

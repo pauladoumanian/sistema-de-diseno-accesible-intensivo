@@ -43,7 +43,7 @@ Vertical, gap 24.
 
 Una por pieza, entre `Variants` y `Anatomy`. La capa va en español (`Disparador`, `Botón de paso y contador`) y es vertical con gap 24.
 
-- Título visible en inglés con el nombre de la pieza: «Trigger», «Stepper button y stepper». Estilo `doc/subsection`, `color/text/primary`.
+- Título visible en inglés con el nombre de la pieza: «Trigger», «Spin button/button y spin button». Estilo `doc/subsection`, `color/text/primary`.
 - Texto: qué es la pieza, qué estados tiene, qué propiedades y alguna medida clave. `doc/body-lg`, `color/text/secondary`.
 - Una o varias `Matriz` con la misma estructura que en Variants.
 
