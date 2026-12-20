@@ -235,6 +235,10 @@ const MeasureRows = ({ tokens }: { tokens: TokenUse[] }) => {
   )
 }
 
+/** Para qué se usa un token de forma o borde, en palabras. */
+const usage = (property: string) =>
+  property.startsWith('outline') ? 'anillo de focus' : property.startsWith('border-radius') ? 'esquinas' : property.startsWith('border') ? 'borde' : property
+
 const ShapeCards = ({ tokens }: { tokens: TokenUse[] }) => {
   const shapes = tokens.filter((t) => /^--(radius|border-width)-/.test(t.variable))
   if (shapes.length === 0) return null
@@ -251,6 +255,7 @@ const ShapeCards = ({ tokens }: { tokens: TokenUse[] }) => {
             )}
             <Chip>{t.figma ?? t.variable}</Chip>
             <Chip>{t.value === '9999px' ? 'full' : t.value}</Chip>
+            <Chip>{[...new Set(t.properties.map(usage))].join(', ')}</Chip>
           </Card>
         ))}
       </Cards>

@@ -17,10 +17,17 @@ for (const c of collections) for (const g of c.groups) for (const t of g.tokens)
 /** Quita las pseudoclases y pseudoelementos para que `.btn:hover` cuente aunque no esté en Hover. */
 const withoutPseudo = (selector: string) => selector.replace(/::?[\w-]+(\([^)]*\))?/g, '')
 
+// Los bloques para modos del usuario que no están activos (alto contraste, etc.) no cuentan:
+// si no, el Primary parecería tener un borde que solo existe en forced-colors.
 const rulesOf = (rules: CSSRuleList): CSSStyleRule[] =>
-  Array.from(rules).flatMap((rule) =>
-    'selectorText' in rule ? [rule as CSSStyleRule] : 'cssRules' in rule ? rulesOf((rule as CSSGroupingRule).cssRules) : [],
-  )
+  Array.from(rules).flatMap((rule) => {
+    if ('selectorText' in rule) return [rule as CSSStyleRule]
+    if ('cssRules' in rule) {
+      if (rule instanceof CSSMediaRule && !window.matchMedia(rule.conditionText).matches) return []
+      return rulesOf((rule as CSSGroupingRule).cssRules)
+    }
+    return []
+  })
 
 const collectTokens = (): TokenUse[] => {
   const root = getRoot()
