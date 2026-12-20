@@ -74,7 +74,7 @@ export const contract: A11yContract = {
   ],
   manualChecks: [
     'VoiceOver (macOS e iOS) y NVDA anuncian «Disponibilidad, dialog» al abrir, y no leen lo de detrás.',
-    'Al cerrar, el lector vuelve a anunciar el button que lo abrió («Ver disponibilidad, button»).',
+    'Al cerrar, el lector vuelve a anunciar el button que lo abrió («Abrir drawer, button»).',
     'Con zoom al 200 % y al 400 % el drawer ocupa todo el ancho, el title no se corta y el contenido hace scroll dentro.',
     'En Windows con alto contraste (forced-colors) se ven el borde del drawer, el icono de cerrar y el anillo de focus.',
     'Con «Reducir movimiento» activado en el sistema, el drawer aparece con un fundido corto y sin desplazarse.',

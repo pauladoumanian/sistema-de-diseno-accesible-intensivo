@@ -6,7 +6,7 @@ import { Drawer, type DrawerProps } from './Drawer'
 
 // El drawer se abre desde un button, como en producto: así se ve la animación de entrada y de
 // salida cada vez que se invoca, y se prueba que el focus vuelve a ese button al cerrar.
-const TRIGGER = 'Ver disponibilidad'
+const TRIGGER = 'Abrir drawer'
 
 type DemoProps = DrawerProps & { triggerLabel?: string }
 
@@ -58,7 +58,7 @@ const meta = preview.meta({
 })
 
 // --- Visibles en la barra lateral: el drawer con controles y el teclado ---
-// Pulsa «Ver disponibilidad» para abrirlo y ver cómo entra; ciérralo para ver cómo sale.
+// Pulsa «Abrir drawer» para abrirlo y ver cómo entra; ciérralo para ver cómo sale.
 
 export const Default = meta.story({})
 
