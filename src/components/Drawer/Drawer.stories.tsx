@@ -58,6 +58,8 @@ const meta = preview.meta({
   } as object,
   parameters: {
     layout: 'centered',
+    // Panel «Tokens»: solo los del Drawer, no los del Button que lo abre.
+    tokens: { scope: '.drawer' },
     controls: { include: ['size', 'title', 'stepTitle', 'showClose'] },
   },
   render: (args) => <DrawerDemo {...args} />,

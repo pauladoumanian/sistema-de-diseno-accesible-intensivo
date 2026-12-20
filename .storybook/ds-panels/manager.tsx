@@ -152,6 +152,22 @@ const ColorCards = ({ tokens }: { tokens: TokenUse[] }) => {
     colors.find((t) => kind(t) === role && stateOf(t.variable) === 'enabled' && !t.variable.includes('focus'))
   const other = colors.filter((t) => t.variable.includes('focus'))
   if (colors.length === 0) return null
+  // Sin variantes de estado (hover, pressed, disabled) no hay tarjetas por estado: un color por fila.
+  if (!colors.some((t) => stateOf(t.variable) !== 'enabled')) {
+    return (
+      <Section>
+        <h3>Color</h3>
+        {colors.map((t) => (
+          <Row key={t.variable}>
+            <Chip><Dot color={t.value} />{t.figma ?? t.variable}</Chip>
+            <span />
+            <code>{t.value}</code>
+            <span>{t.properties.join(', ')}</span>
+          </Row>
+        ))}
+      </Section>
+    )
+  }
   return (
     <Section>
       <h3>Color, por estado</h3>
