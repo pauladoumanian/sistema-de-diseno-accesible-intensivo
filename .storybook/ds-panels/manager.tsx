@@ -329,8 +329,7 @@ const SpeechPanel = ({ active }: { active: boolean }) => {
       <Body>
         <p>
           Lo que anunciaría un lector de pantalla en esta historia. Lo calcula el lector virtual de Guidepup a partir del
-          DOM y de las especificaciones de W3C: los roles y estados salen en inglés («button», «selected») y la forma de
-          hablar no es la de VoiceOver ni la de NVDA. No sustituye a probar con un lector real.
+          DOM y de las especificaciones de W3C, y aquí se traduce al español los roles y estados («botón», «seleccionado»): la forma de hablar no es la de VoiceOver ni la de NVDA. No sustituye a probar con un lector real.
         </p>
         {plan ? (
           <>

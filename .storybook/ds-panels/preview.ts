@@ -3,6 +3,7 @@
 import { addons } from 'storybook/preview-api'
 import { virtual } from '@guidepup/virtual-screen-reader'
 import { collections, cssVar } from '../../src/foundations/components/tokens'
+import { toSpanish } from './spanish'
 
 const channel = addons.getChannel()
 const getRoot = () => document.getElementById('storybook-root')
@@ -89,7 +90,7 @@ const fullWalk = async (): Promise<SpeechStep[]> => {
       phrases.push(await virtual.lastSpokenPhrase())
     }
     const log = phrases
-    return log.filter(Boolean).map((phrase, i) => ({ label: i === 0 ? 'Inicio' : 'Siguiente', phrase }))
+    return log.filter(Boolean).map((phrase, i) => ({ label: i === 0 ? 'Inicio' : 'Siguiente', phrase: toSpanish(phrase) }))
   } finally {
     await virtual.stop()
   }
@@ -106,7 +107,7 @@ const runPlan = async (plan: SpeechPlan): Promise<SpeechStep[]> => {
     for (const step of plan.steps) {
       if (step.command === 'next') await virtual.next()
       else if (step.command === 'act') await virtual.act()
-      out.push({ label: step.label, phrase: (await virtual.lastSpokenPhrase()) || '' })
+      out.push({ label: step.label, phrase: toSpanish((await virtual.lastSpokenPhrase()) || '') })
     }
     return out
   } finally {
