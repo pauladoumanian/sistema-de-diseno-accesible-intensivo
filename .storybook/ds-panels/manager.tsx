@@ -38,12 +38,13 @@ const Swatch = styled.span<{ color: string }>(({ theme, color }) => ({
 }))
 
 const Action = styled.button(({ theme }) => ({
-  padding: `${theme.layoutMargin}px ${theme.layoutMargin * 2}px`,
+  padding: `${theme.layoutMargin / 2}px ${theme.layoutMargin * 1.5}px`,
+  fontSize: theme.typography.size.s1,
   border: `1px solid ${theme.input.border}`,
   borderRadius: theme.input.borderRadius,
   background: theme.background.content,
   color: theme.color.defaultText,
-  font: 'inherit',
+  fontFamily: 'inherit',
   fontWeight: theme.typography.weight.bold,
   cursor: 'pointer',
 }))

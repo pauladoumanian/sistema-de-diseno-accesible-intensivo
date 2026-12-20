@@ -16,7 +16,11 @@ const meta = preview.meta({
     state: { control: 'radio', options: ['enabled', 'hover', 'pressed', 'focus'] },
     disabled: { control: 'boolean' },
   } as object,
-  parameters: { controls: { include: ['variant', 'size', 'state', 'label', 'hiddenText', 'disabled'] } },
+  parameters: {
+    // El componente, centrado en el espacio blanco de su página.
+    layout: 'centered',
+    controls: { include: ['variant', 'size', 'state', 'label', 'hiddenText', 'disabled'] },
+  },
   render: (args) => {
     const { state, className, ...props } = args as ButtonProps & { state?: State }
     const forced = state && state !== 'enabled' ? stateClass[state] : undefined
