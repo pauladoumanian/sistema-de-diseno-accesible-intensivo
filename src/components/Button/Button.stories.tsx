@@ -1,21 +1,53 @@
 import preview from '../../../.storybook/preview'
 import { expect, fn } from 'storybook/test'
-import { StateMatrix } from '../docs/SpecBlocks'
-import { Button } from './Button'
+import { Button, type ButtonProps } from './Button'
+
+// Estado forzado desde los controles. State no es una prop de Button (los estados los da el
+// navegador): el addon pseudo-states reescribe el CSS y estas clases activan Hover, Pressed y Focus.
+const stateClass = { hover: 'pseudo-hover', pressed: 'pseudo-active', focus: 'pseudo-focus-visible' } as const
+type State = 'enabled' | keyof typeof stateClass
 
 const meta = preview.meta({
   component: Button,
   args: { label: 'Continuar', onClick: fn() },
+  argTypes: {
+    variant: { control: 'radio', options: ['primary', 'secondary'] },
+    size: { control: 'radio', options: ['large', 'medium', 'small'] },
+    state: { control: 'radio', options: ['enabled', 'hover', 'pressed', 'focus'] },
+    disabled: { control: 'boolean' },
+  } as object,
+  parameters: {
+    // El componente, centrado en el espacio blanco de su página.
+    layout: 'centered',
+    controls: { include: ['variant', 'size', 'state', 'label', 'hiddenText', 'disabled'] },
+  },
+  render: (args) => {
+    const { state, className, ...props } = args as ButtonProps & { state?: State }
+    const forced = state && state !== 'enabled' ? stateClass[state] : undefined
+    return <Button {...props} className={[className, forced].filter(Boolean).join(' ')} />
+  },
 })
 
-// --- Una story por celda de la matriz de Figma (Variant × State) ---
+// --- Visibles en la barra lateral: una story por variante (con controles) y el teclado ---
+// Los controles (variant, state, label, disabled…) permiten jugar con las propiedades de Figma.
 
-export const Primary = meta.story({ args: { variant: 'primary' } })
-export const PrimaryHover = meta.story({ args: { variant: 'primary' }, globals: { pseudo: { hover: true } } })
-export const PrimaryPressed = meta.story({ args: { variant: 'primary' }, globals: { pseudo: { active: true } } })
-export const PrimaryFocus = meta.story({ args: { variant: 'primary' }, globals: { pseudo: { focusVisible: true } } })
+export const Primary = meta.story({
+  args: { variant: 'primary' },
+})
 
-export const PrimaryDisabled = meta.story({
+export const Secondary = meta.story({
+  args: { variant: 'secondary' },
+})
+
+// Ilustraciones fijas para la documentación: no comparten args con Primary, así que los
+// controles de la tabla de props de arriba no las cambian.
+export const VariantPrimary = meta.story({ tags: ['!dev'], args: { variant: 'primary' } })
+export const VariantSecondary = meta.story({ tags: ['!dev'], args: { variant: 'secondary' } })
+
+// Disabled no recibe el focus ni el click: se comprueba, no se muestra aparte.
+// Los demás estados se ven en la sección Estados de la documentación.
+export const Disabled = meta.story({
+  tags: ['!dev'],
   args: { variant: 'primary', disabled: true },
   play: async ({ canvas, userEvent }) => {
     const button = canvas.getByRole('button', { name: 'Continuar' })
@@ -26,32 +58,65 @@ export const PrimaryDisabled = meta.story({
   },
 })
 
-export const Secondary = meta.story({ args: { variant: 'secondary' } })
-export const SecondaryHover = meta.story({ args: { variant: 'secondary' }, globals: { pseudo: { hover: true } } })
-export const SecondaryPressed = meta.story({ args: { variant: 'secondary' }, globals: { pseudo: { active: true } } })
-export const SecondaryFocus = meta.story({ args: { variant: 'secondary' }, globals: { pseudo: { focusVisible: true } } })
+// --- Estados, para la sección Estados de la documentación (sin matriz: una fila por variante) ---
 
-export const SecondaryDisabled = meta.story({
-  args: { variant: 'secondary', disabled: true },
-  play: async ({ canvas }) => {
-    await expect(canvas.getByRole('button', { name: 'Continuar' })).toBeDisabled()
-  },
+// Etiquetas de las filas de la documentación: tipografía del sistema (body/md), no la serifa por defecto.
+const labelStyle = {
+  fontFamily: 'var(--typography-body-md-font-family)',
+  fontSize: 'var(--typography-body-md-font-size)',
+  fontWeight: 'var(--typography-body-md-font-weight)',
+  lineHeight: 'var(--typography-body-md-line-height)',
+} as const
+
+const stateItems: { state: State; label: string }[] = [
+  { state: 'enabled', label: 'Enabled' },
+  { state: 'hover', label: 'Hover' },
+  { state: 'pressed', label: 'Pressed' },
+  { state: 'focus', label: 'Focus' },
+]
+
+const StatesRow = ({ variant, label }: { variant: 'primary' | 'secondary'; label: string }) => (
+  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-6)', alignItems: 'flex-end' }}>
+    {[...stateItems, { state: 'disabled' as const, label: 'Disabled' }].map((item) => (
+      <div key={item.state} style={{ display: 'grid', gap: 'var(--space-2)', justifyItems: 'start' }}>
+        <span style={labelStyle}>{item.label}</span>
+        <Button
+          label={label}
+          variant={variant}
+          disabled={item.state === 'disabled'}
+          className={item.state === 'enabled' || item.state === 'disabled' ? undefined : stateClass[item.state]}
+        />
+      </div>
+    ))}
+  </div>
+)
+
+export const StatesPrimary = meta.story({
+  tags: ['!dev'],
+  render: () => <StatesRow variant="primary" label="Continuar" />,
 })
 
-// --- Size: una story por tamaño y variante (Large es Primary y Secondary de arriba) ---
+export const StatesSecondary = meta.story({
+  tags: ['!dev'],
+  render: () => <StatesRow variant="secondary" label="Continuar" />,
+})
 
-export const PrimaryMedium = meta.story({ args: { variant: 'primary', size: 'medium' } })
-export const PrimarySmall = meta.story({ args: { variant: 'primary', size: 'small' } })
-export const SecondaryMedium = meta.story({ args: { variant: 'secondary', size: 'medium' } })
-export const SecondarySmall = meta.story({ args: { variant: 'secondary', size: 'small' } })
+// --- Tamaños, para la sección Tamaños de la documentación: Primary, los tres tamaños en una fila ---
 
-export const SmallFocus = meta.story({
-  args: { variant: 'primary', size: 'small' },
-  globals: { pseudo: { focusVisible: true } },
+export const Sizes = meta.story({
+  tags: ['!dev'],
+  render: () => (
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-6)', alignItems: 'flex-end' }}>
+      {(['large', 'medium', 'small'] as const).map((size) => (
+        <Button key={size} label={size[0].toUpperCase() + size.slice(1)} variant="primary" size={size} />
+      ))}
+    </div>
+  ),
 })
 
 // Alto visible de cada tamaño, igual que en Figma (size/control/*).
 export const SizeHeights = meta.story({
+  tags: ['!dev'],
   render: (args) => (
     <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-4)' }}>
       <Button {...args} size="large" label="Large" />
@@ -69,6 +134,7 @@ export const SizeHeights = meta.story({
 
 // Small se ve de 32 px, pero su área táctil mide 44 px de alto.
 export const TargetSizeSmall = meta.story({
+  tags: ['!dev'],
   args: { size: 'small' },
   play: async ({ args, canvas, userEvent }) => {
     const button = canvas.getByRole('button', { name: 'Continuar' })
@@ -81,86 +147,40 @@ export const TargetSizeSmall = meta.story({
   },
 })
 
-// --- Matriz completa, para la documentación ---
+// --- Teclado: una sola story con todas las filas del contrato (Button.a11y.ts) ---
 
-const states = [
-  { key: 'enabled', label: 'Enabled' },
-  { key: 'hover', label: 'Hover' },
-  { key: 'pressed', label: 'Pressed' },
-  { key: 'focus', label: 'Focus' },
-  { key: 'disabled', label: 'Disabled' },
-]
-
-export const Matrix = meta.story({
-  tags: ['!dev'],
-  render: (args) => (
-    <StateMatrix
-      caption="Button: variantes y estados"
-      columns={states}
-      rows={(['primary', 'secondary'] as const).map((variant) => ({
-        label: variant === 'primary' ? 'Primary' : 'Secondary',
-        render: (state) => <Button {...args} variant={variant} disabled={state === 'disabled'} />,
-      }))}
-    />
-  ),
-  globals: {
-    pseudo: {
-      hover: '[data-cell="hover"] button',
-      active: '[data-cell="pressed"] button',
-      focusVisible: '[data-cell="focus"] button',
-    },
-  },
-})
-
-const sizes = [
-  { key: 'large', label: 'Large' },
-  { key: 'medium', label: 'Medium' },
-  { key: 'small', label: 'Small' },
-] as const
-
-export const SizeMatrix = meta.story({
-  tags: ['!dev'],
-  render: (args) => (
-    <StateMatrix
-      caption="Button: tamaños"
-      columns={[...sizes]}
-      rows={(['primary', 'secondary'] as const).map((variant) => ({
-        label: variant === 'primary' ? 'Primary' : 'Secondary',
-        render: (size) => <Button {...args} variant={variant} size={size as (typeof sizes)[number]['key']} />,
-      }))}
-    />
-  ),
-})
-
-// --- Teclado: una story por fila del contrato (Button.a11y.ts) ---
-
-export const KeyboardTab = meta.story({
-  play: async ({ canvas, userEvent }) => {
-    await userEvent.tab()
-    await expect(canvas.getByRole('button', { name: 'Continuar' })).toHaveFocus()
-  },
-})
-
-export const KeyboardShiftTab = meta.story({
+export const Teclado = meta.story({
+  name: 'Teclado',
   render: (args) => (
     <div style={{ display: 'flex', gap: 'var(--space-4)' }}>
       <Button variant="secondary" label="Volver" />
       <Button {...args} />
     </div>
   ),
-  play: async ({ canvas, userEvent }) => {
-    await userEvent.tab()
-    await userEvent.tab()
-    await expect(canvas.getByRole('button', { name: 'Continuar' })).toHaveFocus()
-    await userEvent.tab({ shift: true })
-    await expect(canvas.getByRole('button', { name: 'Volver' })).toHaveFocus()
+  // Panel «Lector de pantalla»: pasos que se pueden ejecutar para oír lo que anuncia.
+  parameters: {
+    screenReader: {
+      steps: [
+        { label: 'Inicio', command: 'start' },
+        { label: 'Siguiente', command: 'next' },
+        { label: 'Activar', command: 'act' },
+      ],
+    },
   },
-})
-
-export const KeyboardEnterSpace = meta.story({
   play: async ({ args, canvas, userEvent }) => {
+    const back = canvas.getByRole('button', { name: 'Volver' })
+    const next = canvas.getByRole('button', { name: 'Continuar' })
+    // Tab: lleva el focus al button.
     await userEvent.tab()
-    await expect(canvas.getByRole('button', { name: 'Continuar' })).toHaveFocus()
+    await expect(back).toHaveFocus()
+    await userEvent.tab()
+    await expect(next).toHaveFocus()
+    // Shift + Tab: vuelve al elemento anterior.
+    await userEvent.tab({ shift: true })
+    await expect(back).toHaveFocus()
+    await userEvent.tab()
+    await expect(next).toHaveFocus()
+    // Enter y Space lo activan.
     await userEvent.keyboard('{Enter}')
     await expect(args.onClick).toHaveBeenCalledTimes(1)
     await userEvent.keyboard('[Space]')
@@ -171,12 +191,14 @@ export const KeyboardEnterSpace = meta.story({
 // --- Nombre accesible ---
 
 export const AccessibleName = meta.story({
+  tags: ['!dev'],
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('button', { name: 'Continuar' })).toBeVisible()
   },
 })
 
 export const HiddenText = meta.story({
+  tags: ['!dev'],
   args: { hiddenText: 'con la reserva' },
   play: async ({ canvas }) => {
     // El texto oculto amplía el nombre, que sigue empezando por el label visible (WCAG 2.5.3).
@@ -187,6 +209,7 @@ export const HiddenText = meta.story({
 // --- Contenido ---
 
 export const LongLabel = meta.story({
+  tags: ['!dev'],
   args: { label: 'Ver fechas disponibles para todas las habitaciones' },
 })
 

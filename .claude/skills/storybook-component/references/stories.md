@@ -4,65 +4,128 @@ Las reglas generales de este Storybook salen de `npx storybook skills write-stor
 
 ## Qué stories hay que escribir
 
-| Story | Para qué | Cómo |
-|---|---|---|
-| Una por variante (`Primary`…) | Ver cada valor de la variante de Figma | `args`. El nombre exportado es el valor de Figma. |
-| Una por estado de la matriz (`Hover`, `Pressed`, `Focus`, `Disabled`, `Open`…) | Ver cada celda de la matriz de Figma y que axe la revise | Hover, Pressed y Focus con `globals.pseudo`; Disabled, Open y el resto con `args`. |
-| `Matrix` | La matriz completa para la documentación (sección Variants) | `render` con todas las combinaciones de variante y estado, como en la ficha. `tags: ['!dev']`. |
-| Una por fila de `keyboard` del contrato | Probar cada tecla | `play` que usa solo el teclado. El nombre exportado es el de `story` en el contrato. |
-| `AccessibleName` | Probar el nombre accesible | `play` que busca el elemento por su rol y su nombre. |
-| Casos de contenido (`LongLabel`…) | Texto largo, sin texto opcional, valores en el límite | `args`. Solo los que tengan sentido para el componente. |
-| Ejemplos de Usage (`UsageDo…`, `UsageDont…`) | Los escenarios Do y Don't de la documentación | `render` con el escenario. `tags: ['!dev']`. |
+**Pocas stories visibles.** La barra lateral enseña, por componente: una story por cada valor de `Variant` (`Primary`, `Secondary`… y más adelante `Link`) y una sola `Teclado`. No hagas una story por estado ni por tamaño (`PrimaryHover`, `SecondaryDisabled`, `PrimaryMedium`…): se ven con los controles y en la documentación.
+
+| Story | Visible | Para qué | Cómo |
+|---|---|---|---|
+| Una por valor de `Variant` (`Primary`, `Secondary`…) | Sí | Jugar con las props de esa variante | `args: { variant }` y los controles del `meta` (ver abajo). El nombre exportado es el valor de Figma. |
+| `Teclado` | Sí | Probar todas las filas de `keyboard` del contrato | Un solo `play` con solo teclado (ver «Tests de teclado») y los pasos del panel «Lector de pantalla». |
+| `Disabled`, `AccessibleName` | No (`tags: ['!dev']`) | Probar el estado desactivado y el nombre accesible | `play` que busca el elemento por rol y nombre. |
+| Casos de contenido (`LongLabel`, `HiddenText`…) | No | Texto largo, sin texto opcional, valores en el límite | `args`. Solo los que tengan sentido para el componente. |
+| Medidas y área táctil (`SizeHeights`, `TargetSize…`) | No | Comprobar que cada tamaño mide lo que dice Figma | `play` con `getBoundingClientRect()` y `getComputedStyle(…, '::before')`. |
+| Ilustraciones de la documentación (`VariantPrimary`, `Sizes`, `StatesPrimary`…) | No | Lo que enseñan las secciones Variantes, Tamaños y Estados | `render` con valores **fijos** (ver «Ilustraciones fijas»). |
+| Ejemplos de Usage (`UsageDo…`, `UsageDont…`) | No | Los escenarios Do y Don't de la documentación | `render` con el escenario. |
+
+Con `tags: ['!dev']` la story sale de la barra lateral pero el CI sigue ejecutándola y la documentación puede mostrarla con `<Canvas of={...} />`.
 
 `npm run lint` comprueba que existe un `export const` para cada `story` del contrato.
 
-Los nombres exportados van en inglés y en PascalCase (`KeyboardEnter`). Pon `name` en español solo si el nombre no se entiende: `name: 'Teclado: Enter'`.
+Los nombres exportados van en inglés y en PascalCase. Excepción: `Teclado`, que lleva el nombre de la sección de la ficha.
+
+## Controles: jugar con las propiedades de Figma
+
+El `meta` define los controles una vez y todas las stories visibles los comparten. Salen en el panel de abajo, en una sola lista y sin apartados, con los nombres de las propiedades de Figma:
+
+```tsx
+// State no es una prop (los estados los da el navegador): el control añade la clase que
+// el addon pseudo-states usa para forzar Hover, Pressed y Focus.
+const stateClass = { hover: 'pseudo-hover', pressed: 'pseudo-active', focus: 'pseudo-focus-visible' } as const
+
+const meta = preview.meta({
+  component: Button,
+  args: { label: 'Continuar', onClick: fn() },
+  argTypes: {
+    variant: { control: 'radio', options: ['primary', 'secondary'] },
+    size: { control: 'radio', options: ['large', 'medium', 'small'] },
+    state: { control: 'radio', options: ['enabled', 'hover', 'pressed', 'focus'] },
+    disabled: { control: 'boolean' },
+  } as object,
+  parameters: {
+    layout: 'centered', // el componente, centrado en el espacio blanco de su página
+    controls: { include: ['variant', 'size', 'state', 'label', 'hiddenText', 'disabled'] },
+  },
+  render: (args) => {
+    const { state, className, ...props } = args as ButtonProps & { state?: keyof typeof stateClass | 'enabled' }
+    const forced = state && state !== 'enabled' ? stateClass[state] : undefined
+    return <Button {...props} className={[className, forced].filter(Boolean).join(' ')} />
+  },
+})
+
+export const Primary = meta.story({ args: { variant: 'primary' } })
+export const Secondary = meta.story({ args: { variant: 'secondary' } })
+```
+
+- Un control por cada propiedad de Figma que sea una prop, más `state` si el componente tiene estados de interacción. No pongas controles de props que no están en Figma (`onClick`, `type`…): `controls.include` los deja fuera.
+- Cada story visible fija solo `variant`; el resto lo cambia quien juega.
+
+## Ilustraciones fijas para la documentación
+
+La página de Docs tiene arriba un botón con la tabla de props (los controles), y debajo secciones que ilustran. Esas secciones **no deben cambiar** cuando alguien toca un control. Por eso:
+
+- No reutilices `Primary` ni `Secondary` en ellas: comparten `args` con la tabla. Escribe stories propias (`VariantPrimary`, `VariantSecondary`), ocultas.
+- Los valores van fijos en el `render`: el label no sale de `args` (`label="Continuar"`, o el nombre del tamaño en la sección Tamaños).
+- **Variantes**: una story por variante. **Tamaños**: una sola fila con la variante Primary y los tres tamaños uno al lado de otro, cada botón con su nombre (`Large`, `Medium`, `Small`). **Estados**: una fila por variante con Enabled, Hover, Pressed, Focus y Disabled, forzados con las clases de `stateClass`. No hay matriz variantes × estados.
+- Las etiquetas de texto que lleven (nombres de estado) usan los tokens de tipografía `body/md`, no la serifa por defecto del navegador.
 
 ## Estados visuales con pseudo-states
 
 El addon `storybook-addon-pseudo-states` fuerza las pseudoclases del CSS, así una story enseña el Hover sin pasar el ratón y axe revisa el contraste de ese estado.
 
+En el control `state` y en las filas de Estados de la documentación se fuerzan añadiendo la clase del addon (`pseudo-hover`, `pseudo-active`, `pseudo-focus-visible`), como en el `meta` de arriba. Si un componente tiene un solo estado que necesita su propia story (un `Open` con `play`, por ejemplo), se fuerza con `globals`:
+
 ```tsx
 export const Hover = meta.story({ globals: { pseudo: { hover: true } } })
-export const Pressed = meta.story({ globals: { pseudo: { active: true } } })
-export const Focus = meta.story({ globals: { pseudo: { focusVisible: true } } })
 ```
 
 **Siempre en `globals`, nunca en `parameters`.** Con `parameters.pseudo` el addon copia el estado a los globals compartidos y se queda pegado al cambiar de story (el anillo de Focus aparecía en todas, también en Disabled). Los `globals` de una story solo valen para ella.
 
-```tsx
-```
-
-En `Matrix`, cada celda lleva un atributo y el global apunta a él: `globals: { pseudo: { hover: '[data-cell="hover"]', active: '[data-cell="pressed"]', focusVisible: '[data-cell="focus"]' } }`.
-
 Si el componente se pinta fuera de `#storybook-root` (un `<dialog>` o un portal), añade `rootSelector: 'body'` dentro de `pseudo`.
 
-La story `Focus` solo enseña el anillo: que el focus llega de verdad con el teclado lo prueba la story de Tab.
+Forzar Focus solo enseña el anillo: que el focus llega de verdad con el teclado lo prueba `Teclado`.
 
-## Tests de teclado
+## Tests de teclado: una sola story, `Teclado`
 
-Cada fila de `keyboard` del contrato es una story con `play` que:
+Todas las filas de `keyboard` del contrato apuntan a `story: 'Teclado'`. Su `play`:
 
 1. llega al componente con `userEvent.tab()`, nunca con un clic (si la tecla es Tab, ese es el test);
-2. pulsa la tecla con `userEvent.keyboard(...)`: `'{Enter}'`, `'[Space]'`, `'{Escape}'`, `'{ArrowDown}'`, `'{Home}'`, `'{Shift>}{Tab}{/Shift}'`;
-3. comprueba el resultado que dice el contrato: que se llamó al callback (`fn()`), que cambió un `aria-*`, a dónde fue el focus (`toHaveFocus()`), el valor nuevo…
+2. pulsa cada tecla con `userEvent.keyboard(...)`: `'{Enter}'`, `'[Space]'`, `'{Escape}'`, `'{ArrowDown}'`, `'{Home}'`, `userEvent.tab({ shift: true })`;
+3. comprueba, fila por fila, el resultado que dice el contrato: que se llamó al callback (`fn()`), que cambió un `aria-*`, a dónde fue el focus (`toHaveFocus()`), el valor nuevo…
+
+Si hace falta otro elemento para probar una tecla (un botón anterior para Shift + Tab), el `render` de la story lo añade.
 
 ```tsx
-import preview from '../../../.storybook/preview'
-import { expect, fn } from 'storybook/test'
-import { Button } from './Button'
-
-const meta = preview.meta({
-  component: Button,
-  args: { label: 'Continuar', onClick: fn() },
-})
-
-export const KeyboardEnter = meta.story({
+export const Teclado = meta.story({
+  name: 'Teclado',
+  render: (args) => (
+    <div style={{ display: 'flex', gap: 'var(--space-4)' }}>
+      <Button variant="secondary" label="Volver" />
+      <Button {...args} />
+    </div>
+  ),
+  // Panel «Lector de pantalla»: pasos que se ejecutan con «Ejecutar la prueba».
+  parameters: {
+    screenReader: {
+      steps: [
+        { label: 'Inicio', command: 'start' },
+        { label: 'Siguiente', command: 'next' },
+        { label: 'Activar', command: 'act' },
+      ],
+    },
+  },
   play: async ({ args, canvas, userEvent }) => {
+    const back = canvas.getByRole('button', { name: 'Volver' })
+    const next = canvas.getByRole('button', { name: 'Continuar' })
+    await userEvent.tab() // Tab
+    await expect(back).toHaveFocus()
     await userEvent.tab()
-    await expect(canvas.getByRole('button', { name: 'Continuar' })).toHaveFocus()
-    await userEvent.keyboard('{Enter}')
-    await expect(args.onClick).toHaveBeenCalledOnce()
+    await expect(next).toHaveFocus()
+    await userEvent.tab({ shift: true }) // Shift + Tab
+    await expect(back).toHaveFocus()
+    await userEvent.tab()
+    await userEvent.keyboard('{Enter}') // Enter y Space
+    await expect(args.onClick).toHaveBeenCalledTimes(1)
+    await userEvent.keyboard('[Space]')
+    await expect(args.onClick).toHaveBeenCalledTimes(2)
   },
 })
 ```
@@ -70,6 +133,14 @@ export const KeyboardEnter = meta.story({
 - En componentes con estado (Open, un valor), prueba también la vuelta: Esc cierra **y** el focus vuelve al trigger.
 - En los modales, prueba que Tab y Shift + Tab no salen del diálogo.
 - En Disabled, comprueba `toBeDisabled()` y que Tab se lo salta; no hagas clic.
+
+## Paneles de abajo: Tokens y Lector de pantalla
+
+Los dos están en `.storybook/ds-panels/` y funcionan con cualquier story, sin escribir nada más salvo los pasos del lector:
+
+- **Tokens**: lee el CSS de lo que se ve y lo dibuja: colores por estado con su contraste, tipografía, medidas y forma y borde. Cambia con los controles. No cuenta los bloques `@media` que no están activos (`forced-colors`…).
+- **Lector de pantalla**: usa el lector virtual de Guidepup. «Recorrido completo» lista lo que anuncia de principio a fin; «Ejecutar la prueba» ejecuta los `parameters.screenReader.steps` de la story (`start`, `next`, `act`) y enseña lo que anuncia en cada paso. Solo aparece la prueba en las stories que declaran pasos (`Teclado`). No sustituye a probar con un lector real.
+- Son parte del manager de Storybook: tras tocar `.storybook/ds-panels/` hay que reiniciar Storybook.
 
 ## Nombre accesible
 

@@ -12,9 +12,9 @@ export const contract: A11yContract = {
   accessibleName:
     'Es el texto visible: «Continuar». Si necesita contexto (por ejemplo, varios buttons iguales en una lista), amplíalo con texto oculto dentro del button: «Continuar con la reserva». No uses aria-label para sustituir el texto visible: el nombre tiene que contenerlo.',
   keyboard: [
-    { keys: 'Tab', action: 'Lleva el focus al button.', story: 'KeyboardTab' },
-    { keys: 'Shift + Tab', action: 'Vuelve al elemento anterior.', story: 'KeyboardShiftTab' },
-    { keys: 'Enter / Space', action: 'Lo activa.', story: 'KeyboardEnterSpace' },
+    { keys: 'Tab', action: 'Lleva el focus al button.', story: 'Teclado' },
+    { keys: 'Shift + Tab', action: 'Vuelve al elemento anterior.', story: 'Teclado' },
+    { keys: 'Enter / Space', action: 'Lo activa.', story: 'Teclado' },
   ],
   aria: [
     { attribute: 'role', element: 'button', value: 'button, implícito en <button>: no se escribe.' },

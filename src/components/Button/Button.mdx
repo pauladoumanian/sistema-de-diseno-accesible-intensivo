@@ -1,4 +1,4 @@
-import { ArgTypes, Canvas, Controls, Meta, Source } from '@storybook/addon-docs/blocks'
+import { Canvas, Controls, Meta, Source } from '@storybook/addon-docs/blocks'
 import * as ButtonStories from './Button.stories'
 import { contract } from './Button.a11y'
 import {
@@ -6,6 +6,7 @@ import {
   AriaTable,
   ContractList,
   ContrastTable,
+  DocLinks,
   DoDont,
   KeyboardTable,
   PatternNote,
@@ -21,30 +22,58 @@ Lanza una acción. Primary, para la acción principal de la vista: continuar, ap
 Secondary, para acciones alternativas al lado del principal: volver, modificar. Si lleva a otra página,
 usa un enlace.
 
-[Ficha en Figma](https://www.figma.com/design/iQsVtsnywiehO4ZO0g0xSk/?node-id=2081-39045) ·
-[Patrón APG: Button](https://www.w3.org/WAI/ARIA/apg/patterns/button/)
+<DocLinks
+  figma="https://www.figma.com/design/iQsVtsnywiehO4ZO0g0xSk/?node-id=2081-39045"
+  apg="https://www.w3.org/WAI/ARIA/apg/patterns/button/"
+  pattern="Button"
+/>
 
-<Canvas of={ButtonStories.Primary} />
-<Controls of={ButtonStories.Primary} />
+<div className="cd-playground">
+  <Canvas of={ButtonStories.Primary} sourceState="none" />
+  <Controls of={ButtonStories.Primary} />
+</div>
 
-## Variants
+## Variantes
 
-Dos variantes, Primary y Secondary, cada una en cinco estados y tres tamaños. Propiedades: Size,
-Variant, State y Label (texto del label). State no es una prop: los estados los da el navegador.
+Dos variantes: Primary y Secondary. Propiedades de Figma: Size, Variant, State y Label (texto del label).
+State no es una prop: los estados los da el navegador.
 
-<Canvas of={ButtonStories.Matrix} />
+### Primary
 
-### Sizes
+<Canvas of={ButtonStories.VariantPrimary} />
 
-Large, 48 px de alto (size/control/md): el de por defecto. Medium, 40 px (size/control/sm).
-Small, 32 px (size/control/xs), con el texto en body/sm-strong. Medium y Small amplían su área
-táctil hasta 44 × 44 px.
+### Secondary
 
-<Canvas of={ButtonStories.SizeMatrix} />
+<Canvas of={ButtonStories.VariantSecondary} />
+
+## Tamaños
+
+Tres tamaños, iguales en las dos variantes (aquí, Primary). Large, 48 px de alto (size/control/md):
+el de por defecto. Medium, 40 px (size/control/sm). Small, 32 px (size/control/xs), con el texto en
+body/sm-strong.
+
+<Canvas of={ButtonStories.Sizes} />
+
+## Estados
+
+Enabled, Hover, Pressed, Focus y Disabled de cada variante.
+
+### Primary
+
+<Canvas of={ButtonStories.StatesPrimary} />
+
+### Secondary
+
+<Canvas of={ButtonStories.StatesSecondary} />
 
 ## Anatomy
 
 <Anatomy
+  markers={[
+    { x: '50%', y: '25%', side: 'top', length: 'var(--space-10)' },
+    { x: '14%', y: '83%', side: 'bottom', length: 'calc(var(--space-9) + var(--space-2))' },
+    { x: '95%', y: '106%', side: 'bottom', length: 'calc(var(--space-10) + var(--space-3))' },
+  ]}
   parts={[
     {
       name: 'Label',
@@ -63,7 +92,7 @@ táctil hasta 44 × 44 px.
     },
   ]}
 >
-  <Button label="Continuar" />
+  <Button label="Continuar" className="pseudo-focus-visible" />
 </Anatomy>
 
 ## Usage
@@ -140,7 +169,3 @@ clase `btn--secondary`; Medium y Small, las clases `btn--medium` y `btn--small`.
 Lo que axe y los tests no comprueban. Repásalo antes de dar el componente por bueno.
 
 <ContractList contract={contract} list="manualChecks" />
-
-## API
-
-<ArgTypes of={ButtonStories} />

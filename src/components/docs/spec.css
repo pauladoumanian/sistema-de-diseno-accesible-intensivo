@@ -104,6 +104,66 @@
   color: var(--color-text-inverse);
 }
 
+/* Anatomy: marcadores sobre el componente (punto, palito y número), como en la ficha de Figma. */
+.cd-anatomy__stage {
+  display: inline-flex;
+  padding-block: var(--space-10);
+}
+
+/* Los porcentajes de los marcadores se miden sobre el componente, no sobre el margen. */
+.cd-anatomy__target {
+  position: relative;
+  display: inline-flex;
+}
+
+.cd-pointer {
+  position: absolute;
+  inline-size: var(--space-0);
+  block-size: var(--space-0);
+  pointer-events: none;
+}
+
+.cd-pointer__dot {
+  position: absolute;
+  inset-inline-start: var(--space-0);
+  inset-block-start: var(--space-0);
+  inline-size: var(--space-1);
+  block-size: var(--space-1);
+  border-radius: var(--radius-full);
+  background: var(--color-bg-inverse);
+  transform: translate(-50%, -50%);
+}
+
+.cd-pointer__line {
+  position: absolute;
+  inset-inline-start: var(--space-0);
+  inset-block-start: var(--space-0);
+  display: flex;
+  justify-content: center;
+  inline-size: var(--border-width-1);
+  block-size: var(--pointer-length);
+  background: var(--color-bg-inverse);
+}
+
+.cd-pointer--bottom .cd-pointer__line {
+  align-items: flex-end;
+  transform: translateX(-50%);
+}
+
+.cd-pointer--top .cd-pointer__line {
+  align-items: flex-start;
+  transform: translate(-50%, -100%);
+}
+
+/* El número va en el extremo libre del palito, centrado sobre él. */
+.cd-pointer--bottom .cd-pointer__marker {
+  transform: translateY(50%);
+}
+
+.cd-pointer--top .cd-pointer__marker {
+  transform: translateY(-50%);
+}
+
 /* Usage: Do y Don't */
 .cd-usage {
   display: grid;
@@ -248,4 +308,83 @@
   margin-block-start: var(--space-1);
   border: var(--border-width-2) solid var(--color-border-strong);
   border-radius: var(--radius-4);
+}
+
+/* Playground de la documentación: el botón queda como la primera fila de la tabla de props,
+   y todo va en una sola caja con borde. */
+.cd-playground {
+  overflow: hidden;
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--radius-12);
+}
+
+.sbdocs-content .cd-playground {
+  margin-block-end: var(--space-8);
+}
+
+.cd-playground .sbdocs-preview.sbdocs-preview {
+  margin-block: var(--space-0);
+  border: none;
+  border-radius: var(--radius-0);
+  box-shadow: none;
+}
+
+.cd-playground .sbdocs-content table.docblock-argstable,
+.cd-playground table.docblock-argstable {
+  margin-block: var(--space-0);
+}
+
+.cd-playground table.docblock-argstable thead th {
+  background: var(--color-bg-subtle);
+}
+
+/* El botón de muestra, centrado en su zona. */
+.cd-playground .sb-story {
+  text-align: center;
+}
+
+/* Sin sombra: el sistema no tiene token de sombra, así que los recuadros de la documentación
+   llevan solo borde, no la sombra por defecto de Storybook. */
+.sbdocs-content .sbdocs-preview {
+  box-shadow: none;
+  border: var(--border-width-1) solid var(--color-border-default);
+}
+
+/* Cabecera: enlaces como botoncitos */
+.cd-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-block: var(--space-4);
+}
+
+.sbdocs-content a.cd-link-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  border: var(--border-width-1) solid var(--color-border-strong);
+  border-radius: var(--radius-8);
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  font-family: var(--typography-body-sm-strong-font-family);
+  font-weight: var(--typography-body-sm-strong-font-weight);
+  font-size: var(--typography-body-sm-strong-font-size);
+  line-height: var(--typography-body-sm-strong-line-height);
+  text-decoration: none;
+}
+
+.sbdocs-content a.cd-link-button:hover {
+  background: var(--color-bg-subtle);
+}
+
+.sbdocs-content a.cd-link-button:focus-visible {
+  outline: var(--border-width-2) solid var(--color-border-focus);
+  outline-offset: var(--border-width-2);
+}
+
+.cd-link-button__icon {
+  flex: none;
+  block-size: var(--space-4);
+  inline-size: auto;
 }

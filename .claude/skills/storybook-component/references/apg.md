@@ -87,9 +87,9 @@ export const contract: A11yContract = {
   element: '<button type="button">',
   accessibleName: 'El texto visible del label: «Continuar». Si la acción necesita más contexto, se amplía con texto oculto, no con aria-label.',
   keyboard: [
-    { keys: 'Tab', action: 'Lleva el focus al button.', story: 'KeyboardTab' },
-    { keys: 'Enter', action: 'Lo activa.', story: 'KeyboardEnter' },
-    { keys: 'Space', action: 'Lo activa.', story: 'KeyboardSpace' },
+    { keys: 'Tab', action: 'Lleva el focus al button.', story: 'Teclado' },
+    { keys: 'Enter', action: 'Lo activa.', story: 'Teclado' },
+    { keys: 'Space', action: 'Lo activa.', story: 'Teclado' },
   ],
   aria: [
     { attribute: 'role', element: 'button', value: 'button (implícito en <button>)' },
@@ -110,7 +110,7 @@ export const contract: A11yContract = {
 Reglas del formato (el lint las lee como texto, así que no las cambies):
 
 - `pattern` es `{ name, url }` con la URL de la página del patrón, o `null` con `noPatternReason`.
-- Cada fila de `keyboard` lleva `story`: el nombre exportado (`export const …`) de la story que prueba esa tecla en `<Nombre>.stories.tsx`.
+- Cada fila de `keyboard` lleva `story`: el nombre exportado (`export const …`) de la story que prueba esa tecla en `<Nombre>.stories.tsx`. Todas las filas apuntan a la misma story, `Teclado`, que las prueba todas en un solo `play`.
 - Las teclas se escriben como en la ficha: Tab, Shift + Tab, Enter, Space, Esc, Arrow Up / Arrow Down, Home, End, Page Up / Page Down.
 - `optional: true` en las teclas que la APG marca como opcionales.
 - Los textos van en español, con las reglas de [redaccion.md](../../figma-component/references/redaccion.md).

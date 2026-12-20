@@ -4,6 +4,7 @@
 import { addons } from 'storybook/manager-api';
 import { create } from 'storybook/theming';
 import { findToken, resolveValue } from '../src/foundations/components/tokens';
+import './ds-panels/manager';
 
 const token = (name: string) => resolveValue(findToken(name));
 const px = (name: string) => parseFloat(token(name));

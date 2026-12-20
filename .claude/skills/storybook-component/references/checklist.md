@@ -27,16 +27,18 @@ Pásala antes de abrir la PR. Si algo no se cumple, arréglalo o dilo en el resu
 
 ## Stories
 
-- [ ] Una story por variante y por cada celda de la matriz de Figma.
-- [ ] Hover, Pressed y Focus con `globals.pseudo`.
-- [ ] `Matrix` con la matriz completa.
-- [ ] Una story con `play` por cada tecla del contrato, solo con teclado, que comprueba el resultado.
-- [ ] `AccessibleName` busca por rol y nombre.
+- [ ] Una story visible por cada valor de `Variant` (`Primary`, `Secondary`…), con controles: `variant`, `size`, `state` (si hay estados de interacción), `disabled`, `label`… en una sola lista, sin apartados. Ninguna story por estado ni por tamaño.
+- [ ] `layout: 'centered'` en el `meta`.
+- [ ] Una sola story `Teclado`, visible, con `play` solo con teclado que comprueba cada fila del contrato, y `parameters.screenReader.steps` para el panel «Lector de pantalla».
+- [ ] Las comprobaciones sin interés visual (`Disabled`, `AccessibleName`, medidas, casos de contenido) y las ilustraciones de la documentación llevan `tags: ['!dev']`; `AccessibleName` busca por rol y nombre.
+- [ ] Las ilustraciones de la documentación son stories propias con valores fijos: no cambian al tocar los controles.
 - [ ] axe no está desactivado en ningún sitio salvo, si acaso, una regla concreta en una story de Don't, con su comentario.
 
 ## Documentación
 
-- [ ] Secciones en el orden de la ficha: Cabecera, Variants, (piezas), Anatomy, Usage, Accessibility & code, API.
+- [ ] Orden: cabecera, botón con la tabla de props en una caja, Variantes, Tamaños, Estados, Anatomy, Usage, Accessibility & code. Sin sección API ni matriz.
+- [ ] Tamaños: una sola fila, solo Primary, cada botón con su nombre. Estados: una fila por variante.
+- [ ] Anatomy con `markers` copiados del Lienzo de Figma (punto, palito y número en el mismo sitio).
 - [ ] Enlaces a la ficha de Figma y al patrón APG.
 - [ ] Teclado y ARIA salen del contrato; los contrastes se calculan con `ContrastTable`.
 - [ ] Todos los contrastes cumplen, o el que no cumple está en el resumen.
@@ -50,6 +52,8 @@ Pásala antes de abrir la PR. Si algo no se cumple, arréglalo o dilo en el resu
 - [ ] `npx storybook tools test run <ficheros>`: todo pasa, sin fallos de axe.
 - [ ] En Storybook, cada story se parece a la captura de Figma: tamaños, colores, tipografía, radios y focus.
 - [ ] La página de documentación se ve bien, sin textos cortados ni tablas desbordadas.
+- [ ] Panel **Tokens**: salen los tokens de la ficha, sin ninguno de más (ni de modos no activos).
+- [ ] Panel **Lector de pantalla**: el recorrido completo y la prueba de `Teclado` anuncian lo que dice el contrato.
 
 ## Resumen para Paula
 

@@ -9,6 +9,61 @@ import type { A11yContract } from './contract'
 import '../../foundations/components/foundations.css'
 import './spec.css'
 
+// --- Cabecera: enlaces a la ficha de Figma y al patrón de la APG ---
+
+export type DocLinksProps = {
+  /** URL de la ficha del componente en Figma. */
+  figma: string
+  /** URL de la página del patrón en la APG (la misma de `contract.pattern.url`). */
+  apg: string
+  /** Nombre del patrón, para el texto del enlace: «Button». */
+  pattern: string
+}
+
+// Logotipo de Figma con sus cinco colores de marca (son los de la marca, no del sistema).
+const FigmaIcon = () => (
+  <svg className="cd-link-button__icon cd-link-button__icon--figma" viewBox="0 0 38 57" aria-hidden="true" focusable="false">
+    <path fill="#1ABCFE" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z" />
+    <path fill="#0ACF83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z" />
+    <path fill="#FF7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z" />
+    <path fill="#F24E1E" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z" />
+    <path fill="#A259FF" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z" />
+  </svg>
+)
+
+// Marca W3C: las letras en el color del texto y el 3 en el azul de la marca.
+const W3cIcon = () => (
+  <svg className="cd-link-button__icon cd-link-button__icon--w3c" viewBox="0 0 52 20" aria-hidden="true" focusable="false">
+    <text
+      x="0"
+      y="16"
+      fontFamily="Arial, Helvetica, sans-serif"
+      fontWeight="800"
+      fontSize="21"
+      letterSpacing="-1.6"
+      fill="currentColor"
+    >
+      W<tspan fill="#005A9C">3</tspan>C
+    </text>
+  </svg>
+)
+
+/** Los dos enlaces de la cabecera, como botoncitos con el icono de Figma y la marca W3C. */
+export const DocLinks = ({ figma, apg, pattern }: DocLinksProps) => (
+  <nav className="cd-links" aria-label="Referencias">
+    <a className="cd-link-button" href={figma} target="_blank" rel="noreferrer">
+      <FigmaIcon />
+      Ficha en Figma
+      <span className="cd-visually-hidden"> (se abre en una pestaña nueva)</span>
+    </a>
+    <a className="cd-link-button" href={apg} target="_blank" rel="noreferrer">
+      <W3cIcon />
+      Patrón APG: {pattern}
+      <span className="cd-visually-hidden"> (se abre en una pestaña nueva)</span>
+    </a>
+  </nav>
+)
+
 // --- Variants ---
 
 export type MatrixColumn = {
@@ -96,16 +151,48 @@ export type AnatomyPart = {
   description: string
 }
 
+export type AnatomyMarker = {
+  /** Dónde está el punto sobre el componente, en % de su ancho: «50%». */
+  x: string
+  /** Dónde está el punto sobre el componente, en % de su alto: «25%». */
+  y: string
+  /** Hacia dónde sale el palito desde el punto. */
+  side: 'top' | 'bottom'
+  /** Largo del palito, con tokens: «var(--space-10)». */
+  length: string
+}
+
 export type AnatomyProps = {
   /** El componente en su estado más completo (Focus u Open). */
   children: ReactNode
   parts: AnatomyPart[]
+  /** Un marcador por parte, en el mismo orden: punto sobre el componente, palito y número. */
+  markers?: AnatomyMarker[]
 }
 
 /** Anatomía: el componente y la leyenda numerada de sus partes. */
-export const Anatomy = ({ children, parts }: AnatomyProps) => (
+export const Anatomy = ({ children, parts, markers = [] }: AnatomyProps) => (
   <div className="cd-anatomy">
-    <div className="cd-anatomy__canvas">{children}</div>
+    <div className="cd-anatomy__canvas">
+      <div className="cd-anatomy__stage">
+        <div className="cd-anatomy__target">
+        {children}
+        {markers.map((m, i) => (
+          <span
+            key={parts[i]?.name ?? i}
+            className={`cd-pointer cd-pointer--${m.side}`}
+            style={{ insetInlineStart: m.x, insetBlockStart: m.y, '--pointer-length': m.length } as React.CSSProperties}
+            aria-hidden="true"
+          >
+            <span className="cd-pointer__dot" />
+            <span className="cd-pointer__line">
+              <span className="cd-marker cd-pointer__marker">{i + 1}</span>
+            </span>
+          </span>
+        ))}
+        </div>
+      </div>
+    </div>
     <ol className="cd-anatomy__legend">
       {parts.map((part, i) => (
         <li key={part.name}>
@@ -184,7 +271,7 @@ export const PatternNote = ({ contract }: ContractProps) => (
       </div>
     </dl>
     {contract.apgWarnings.length > 0 && (
-      <div className="cd-callout cd-callout--warning">
+      <div className="cd-pointer cd-pointer--warning">
         <strong>Avisos de la APG</strong>
         <ul>
           {contract.apgWarnings.map((w) => (
