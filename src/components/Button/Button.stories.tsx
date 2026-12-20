@@ -84,28 +84,20 @@ export const StatesSecondary = meta.story({
   render: (args) => <StatesRow variant="secondary" label={args.label} />,
 })
 
-// --- Tamaños, para la sección Tamaños de la documentación: un tamaño, las dos variantes ---
+// --- Tamaños, para la sección Tamaños de la documentación: Primary, los tres tamaños en una fila ---
 
-const SizeRow = ({ size, label }: { size: 'large' | 'medium' | 'small'; label: string }) => (
-  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-6)', alignItems: 'center' }}>
-    <Button label={label} variant="primary" size={size} />
-    <Button label={label} variant="secondary" size={size} />
-  </div>
-)
-
-export const SizeLarge = meta.story({
+export const Sizes = meta.story({
   tags: ['!dev'],
-  render: (args) => <SizeRow size="large" label={args.label} />,
-})
-
-export const SizeMedium = meta.story({
-  tags: ['!dev'],
-  render: (args) => <SizeRow size="medium" label={args.label} />,
-})
-
-export const SizeSmall = meta.story({
-  tags: ['!dev'],
-  render: (args) => <SizeRow size="small" label={args.label} />,
+  render: (args) => (
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-6)', alignItems: 'flex-end' }}>
+      {(['large', 'medium', 'small'] as const).map((size) => (
+        <div key={size} style={{ display: 'grid', gap: 'var(--space-2)', justifyItems: 'start' }}>
+          <span>{size[0].toUpperCase() + size.slice(1)}</span>
+          <Button label={args.label} variant="primary" size={size} />
+        </div>
+      ))}
+    </div>
+  ),
 })
 
 // Alto visible de cada tamaño, igual que en Figma (size/control/*).
