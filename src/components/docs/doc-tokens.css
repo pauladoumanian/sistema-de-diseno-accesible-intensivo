@@ -1,0 +1,68 @@
+/* Tokens propios de la documentación de Storybook (--doc-*).
+ *
+ * NO son los tokens del sistema de diseño: no están en Figma, ni en tokens.json, ni salen en
+ * la página de Fundamentos ni en el panel «Tokens». Los usa solo el aspecto de las páginas de
+ * documentación (spec.css, SpecBlocks y las ilustraciones de las stories). Los componentes del
+ * sistema se pintan siempre con los tokens de src/tokens/tokens.css.
+ *
+ * Este fichero está excluido de `ds/use-tokens` (stylelint.config.mjs): aquí sí hay valores a
+ * mano, porque aquí es donde se definen.
+ */
+:root {
+  /* Espaciado */
+  --doc-space-0: 0px;
+  --doc-space-1: 4px;
+  --doc-space-2: 8px;
+  --doc-space-3: 12px;
+  --doc-space-4: 16px;
+  --doc-space-5: 20px;
+  --doc-space-6: 24px;
+  --doc-space-7: 32px;
+  --doc-space-8: 40px;
+  --doc-space-9: 48px;
+  --doc-space-10: 64px;
+
+  /* Esquinas y bordes */
+  --doc-radius-0: 0px;
+  --doc-radius-4: 4px;
+  --doc-radius-8: 8px;
+  --doc-radius-12: 12px;
+  --doc-radius-full: 9999px;
+  --doc-border-width-1: 1px;
+  --doc-border-width-2: 2px;
+
+  /* Color */
+  --doc-color-text: #222222;
+  --doc-color-text-muted: #666666;
+  --doc-color-text-inverse: #ffffff;
+  --doc-color-bg: #ffffff;
+  --doc-color-bg-subtle: #f6f6f6;
+  --doc-color-bg-inverse: #222222;
+  --doc-color-border: #dddddd;
+  --doc-color-border-strong: #666666;
+  --doc-color-focus: #0e78d5;
+  --doc-color-warning: #b74605;
+  --doc-color-warning-bg: #feead2;
+  --doc-color-success: #027d49;
+  --doc-color-error: #d1002d;
+  --doc-color-accent: #0e78d5;
+  --doc-color-white: #ffffff;
+  --doc-color-success-bg: #daf7e6;
+  --doc-color-error-bg: #ffe6ea;
+  --doc-color-do-bg: #f0f9f1;
+  --doc-color-dont-bg: #fdf1f1;
+
+  /* Tipografía: la documentación va en Roboto, igual que el tema de Storybook. */
+  --doc-font-family: 'Roboto', sans-serif;
+  --doc-body-size: 14px;
+  --doc-body-weight: 400;
+  --doc-body-line-height: 20px;
+  --doc-body-letter-spacing: 0px;
+  --doc-label-size: 12px;
+  --doc-label-weight: 600;
+  --doc-label-line-height: 18px;
+  --doc-heading-size: 20px;
+  --doc-heading-weight: 600;
+  --doc-heading-line-height: 28px;
+  --doc-heading-letter-spacing: -0.15px;
+}

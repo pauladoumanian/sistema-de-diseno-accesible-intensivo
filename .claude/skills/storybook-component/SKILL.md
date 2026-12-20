@@ -22,7 +22,7 @@ Lee antes `AGENTS.md`: Figma es la fuente de verdad, mismos nombres, solo tokens
 - **HTML nativo primero.** Si un elemento nativo hace el trabajo (`<button>`, `<a>`, `<input type="range">`, `<dialog>`), se usa ese, sin ARIA que repita lo que ya da el elemento. Es la primera regla de ARIA.
 - **Figma manda en el aspecto; la APG, en el comportamiento.** Si no coinciden, es el único motivo para parar: enseña la diferencia y pregunta (ver [apg.md](references/apg.md#figma-y-la-apg)). Todo lo demás se decide con las reglas de esta skill y se explica al final.
 - **Un componente que no cumple su contrato no se entrega.** Si algo del contrato no se puede cumplir, dilo y pregunta: no lo escondas ni lo dejes para después.
-- **Solo tokens**, también en las stories y en la documentación. Si falta un token, para y pregunta (`AGENTS.md`).
+- **Solo tokens en el componente y en sus stories de componente.** La documentación (MDX, `SpecBlocks`, `spec.css` y las ilustraciones de las stories de Docs) usa sus **propios tokens `--doc-*`**, de `src/components/docs/doc-tokens.css`, no los de Figma. Si falta un token del sistema para el componente, para y pregunta (`AGENTS.md`).
 
 ## Datos fijos
 

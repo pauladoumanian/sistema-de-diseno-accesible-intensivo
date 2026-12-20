@@ -62,10 +62,10 @@ export const Disabled = meta.story({
 
 // Etiquetas de las filas de la documentación: la fuente de la documentación (Roboto), con el tamaño de body/md.
 const labelStyle = {
-  fontFamily: 'inherit',
-  fontSize: 'var(--typography-body-md-font-size)',
-  fontWeight: 'var(--typography-body-md-font-weight)',
-  lineHeight: 'var(--typography-body-md-line-height)',
+  fontFamily: 'var(--doc-font-family)',
+  fontSize: 'var(--doc-body-size)',
+  fontWeight: 'var(--doc-body-weight)',
+  lineHeight: 'var(--doc-body-line-height)',
 } as const
 
 const stateItems: { state: State; label: string }[] = [
@@ -76,9 +76,9 @@ const stateItems: { state: State; label: string }[] = [
 ]
 
 const StatesRow = ({ variant, label }: { variant: 'primary' | 'secondary'; label: string }) => (
-  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-6)', alignItems: 'flex-end' }}>
+  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--doc-space-6)', alignItems: 'flex-end' }}>
     {[...stateItems, { state: 'disabled' as const, label: 'Disabled' }].map((item) => (
-      <div key={item.state} style={{ display: 'grid', gap: 'var(--space-2)', justifyItems: 'start' }}>
+      <div key={item.state} style={{ display: 'grid', gap: 'var(--doc-space-2)', justifyItems: 'start' }}>
         <span style={labelStyle}>{item.label}</span>
         <Button
           label={label}
@@ -106,7 +106,7 @@ export const StatesSecondary = meta.story({
 export const Sizes = meta.story({
   tags: ['!dev'],
   render: () => (
-    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-6)', alignItems: 'flex-end' }}>
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--doc-space-6)', alignItems: 'flex-end' }}>
       {(['large', 'medium', 'small'] as const).map((size) => (
         <Button key={size} label={size[0].toUpperCase() + size.slice(1)} variant="primary" size={size} />
       ))}
@@ -118,7 +118,7 @@ export const Sizes = meta.story({
 export const SizeHeights = meta.story({
   tags: ['!dev'],
   render: (args) => (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-4)' }}>
+    <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--doc-space-4)' }}>
       <Button {...args} size="large" label="Large" />
       <Button {...args} size="medium" label="Medium" />
       <Button {...args} size="small" label="Small" />
@@ -152,7 +152,7 @@ export const TargetSizeSmall = meta.story({
 export const Teclado = meta.story({
   name: 'Teclado',
   render: (args) => (
-    <div style={{ display: 'flex', gap: 'var(--space-4)' }}>
+    <div style={{ display: 'flex', gap: 'var(--doc-space-4)' }}>
       <Button variant="secondary" label="Volver" />
       <Button {...args} />
     </div>
