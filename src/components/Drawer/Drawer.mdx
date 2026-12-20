@@ -57,7 +57,7 @@ Pulsa «Abrir drawer» para abrirlo y ver cómo entra. Ciérralo para ver cómo 
 ## Tamaños
 
 Tres tamaños: Small (424 px, el de por defecto), Medium (880 px) y Large (1280 px). Propiedades de
-Figma: Size, Title, Step title, Show close y Content (el contenido del paso). En pantallas más
+Figma: Size, Title, Step title, Content (el contenido del paso). En pantallas más
 estrechas que su tamaño, el drawer ocupa todo el ancho.
 
 <Canvas of={DrawerStories.Sizes} />
@@ -92,7 +92,7 @@ la página.
       name: 'Close button',
       number: '1.2',
       description:
-        'Icon button de 44 × 44 px con el texto oculto «Cerrar». Icono en icon/secondary. Es visible por defecto (Show close) y, por defecto, recibe el focus al abrir. No lo quites si no hay otra forma clara de cerrar.',
+        'Icon button de 44 × 44 px con el texto oculto «Cerrar». Icono en icon/secondary. Siempre está: es la forma visible de cerrar el drawer. Recibe el focus al abrir.',
     },
     {
       name: 'Content',
@@ -153,13 +153,13 @@ para verlo entrar y salir.
       <Contenido />
     </DrawerPreview>
   }
-  doText="Dale un title que diga para qué sirve y deja visible el button de cerrar. Un paso por pantalla, con el button principal al final."
+  doText="Dale un title que diga para qué sirve. Un paso por pantalla, con el button principal al final."
   dontExample={
-    <DrawerPreview title="Disponibilidad" showClose={false}>
+    <DrawerPreview title="Información">
       <Contenido />
     </DrawerPreview>
   }
-  dontText="No quites el button de cerrar confiando en el scrim o en Esc: hay personas que no usan teclado ni saben que pueden pulsar fuera."
+  dontText="No uses un title genérico: es el nombre accesible del drawer y tiene que decir para qué sirve."
 />
 
 ## Accessibility & code

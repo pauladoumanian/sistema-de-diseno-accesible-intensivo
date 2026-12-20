@@ -54,13 +54,12 @@ const meta = preview.meta({
   args: { title: 'Disponibilidad', onOpenChange: fn() },
   argTypes: {
     size: { control: 'radio', options: ['small', 'medium', 'large'] },
-    showClose: { control: 'boolean' },
   } as object,
   parameters: {
     layout: 'centered',
     // Panel «Tokens»: solo los del Drawer, no los del Button que lo abre.
     tokens: { scope: '.drawer' },
-    controls: { include: ['size', 'title', 'stepTitle', 'showClose'] },
+    controls: { include: ['size', 'title', 'stepTitle'] },
   },
   render: (args) => <DrawerDemo {...args} />,
 })
@@ -161,17 +160,6 @@ export const StepTitle = meta.story({
   args: { defaultOpen: true, stepTitle: 'Configura tu escapada' },
   play: async ({ canvas }) => {
     await expect(await canvas.findByRole('heading', { level: 3, name: 'Configura tu escapada' })).toBeVisible()
-  },
-})
-
-export const WithoutClose = meta.story({
-  tags: ['!dev'],
-  args: { defaultOpen: true, showClose: false },
-  play: async ({ canvas }) => {
-    await canvas.findByRole('dialog', { name: 'Disponibilidad' })
-    await expect(canvas.queryByRole('button', { name: 'Cerrar' })).not.toBeInTheDocument()
-    // Sin button de cerrar, el focus va al title.
-    await waitFor(() => expect(canvas.getByRole('heading', { name: 'Disponibilidad' })).toHaveFocus())
   },
 })
 
