@@ -69,7 +69,7 @@ export const contract: A11yContract = {
   figmaDifferences: [
     'Figma dice role="dialog" y aria-modal="true". En código no se escriben porque <dialog> abierto con showModal() ya los da; con un div sí hay que escribirlos.',
     'La ficha pide que el focus vaya al title al abrir. La APG deja elegir entre el title y el primer control; se elige el title, que es lo que dice la ficha.',
-    'Anchos de Small (424 px), Medium (880 px) y Large (1280 px) y duración y curva de la animación: no tenían variable en Figma. Se han añadido como tokens propuestos (size/drawer/* y motion/*) y hay que crearlos en Figma.',
+    'La duración y la curva de la animación no tenían variable en Figma. Se han añadido como tokens propuestos (motion/*) y hay que crearlos en Figma. Los anchos (424, 880 y 1280 px) son valores fijos, sin token.',
     'La ficha describe el scrim como bg/overlay y que el drawer se cierra también pulsando fuera; en código el clic en el scrim cierra, pero el button de cerrar sigue siendo la vía principal.',
   ],
   manualChecks: [

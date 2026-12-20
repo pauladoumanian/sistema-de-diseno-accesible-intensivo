@@ -201,9 +201,6 @@
   --size-control-md: 48px;
   --size-control-lg: 56px;
   --size-target-min: 44px;
-  --size-drawer-small: 424px;
-  --size-drawer-medium: 880px;
-  --size-drawer-large: 1280px;
 
   /* Movimiento (propuesta) */
   --motion-duration-enter: 300ms;

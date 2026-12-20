@@ -10,7 +10,8 @@
   margin: var(--space-0);
   padding: var(--space-0);
   border: none;
-  inline-size: var(--size-drawer-small);
+  /* stylelint-disable-next-line ds/use-tokens -- ancho fijo de Figma (424 px), sin token */
+  inline-size: 424px;
   max-inline-size: 100%;
   block-size: 100%;
   max-block-size: 100%;
@@ -32,11 +33,13 @@
 
 /* Size. Small es el de por defecto (.drawer). */
 .drawer--medium {
-  inline-size: var(--size-drawer-medium);
+  /* stylelint-disable-next-line ds/use-tokens -- ancho fijo de Figma (880 px), sin token */
+  inline-size: 880px;
 }
 
 .drawer--large {
-  inline-size: var(--size-drawer-large);
+  /* stylelint-disable-next-line ds/use-tokens -- ancho fijo de Figma (1280 px), sin token */
+  inline-size: 1280px;
 }
 
 .drawer::backdrop {
