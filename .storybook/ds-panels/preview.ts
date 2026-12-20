@@ -29,6 +29,13 @@ const rulesOf = (rules: CSSRuleList): CSSStyleRule[] =>
     return []
   })
 
+// Algunas stories enseñan otros componentes de apoyo (el Button que abre el Drawer). Con
+// `parameters.tokens.scope` (p. ej. '.drawer') solo cuentan las reglas CSS de ese componente.
+let scope: string | undefined
+channel.on('storyPrepared', ({ parameters }: { parameters?: { tokens?: { scope?: string } } }) => {
+  scope = parameters?.tokens?.scope
+})
+
 const collectTokens = (): TokenUse[] => {
   const root = getRoot()
   if (!root) return []
@@ -42,6 +49,7 @@ const collectTokens = (): TokenUse[] => {
       continue
     }
     for (const rule of rules) {
+      if (scope && !rule.selectorText.includes(scope)) continue
       const selector = rule.selectorText
         .split(',')
         .map((s) => withoutPseudo(s.trim()))
