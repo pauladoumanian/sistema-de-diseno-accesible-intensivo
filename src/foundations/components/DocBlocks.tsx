@@ -198,6 +198,58 @@ export const MeasureScale = ({ group }: MeasureScaleProps) => {
   )
 }
 
+export type MotionScaleProps = {
+  /** Grupo de movimiento: duration o easing. */
+  group: 'duration' | 'easing'
+}
+
+/** Milisegundos de un token de duración («300ms»). */
+const millis = (token: Token) => parseFloat(resolveValue(token))
+
+/** Camino SVG de una curva `cubic-bezier(a, b, c, d)` en un cuadrado de 48 × 48. */
+const bezierPath = (value: string) => {
+  const [a, b, c, d] = value.match(/-?\d*\.?\d+/g)?.map(Number) ?? [0, 0, 1, 1]
+  const size = 48
+  return `M 0 ${size} C ${a * size} ${size - b * size} ${c * size} ${size - d * size} ${size} 0`
+}
+
+/** Duraciones (barras proporcionales) y curva (dibujada) de las animaciones. */
+export const MotionScale = ({ group }: MotionScaleProps) => {
+  const g = getCollection('motion').groups.find((x) => x.name === group)
+  if (!g) throw new Error(`No existe el grupo ${group}`)
+  const longest = Math.max(...getCollection('motion').groups.find((x) => x.name === 'duration')!.tokens.map(millis))
+  return (
+    <section aria-labelledby={`fd-motion-${group}`}>
+      <h4 id={`fd-motion-${group}`} className="fd-group-title">
+        {g.title}
+      </h4>
+      {g.description && <p className="fd-muted">{g.description}</p>}
+      <ul className="fd-measures">
+        {g.tokens.map((t) => (
+          <li key={t.name} className="fd-measure">
+            {group === 'duration' ? (
+              <span className="fd-motion__box" aria-hidden="true">
+                <span className="fd-motion__track">
+                  <span className="fd-motion__bar" style={{ '--fd-ratio': millis(t) / longest } as CSSProperties} />
+                </span>
+              </span>
+            ) : (
+              <span className="fd-motion__box" aria-hidden="true">
+                <svg className="fd-motion__curve" width="48" height="48" viewBox="0 0 48 48" fill="none">
+                  <path d={bezierPath(t.value)} stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                </svg>
+              </span>
+            )}
+            <strong>{t.name}</strong>
+            <span>{group === 'duration' ? `${millis(t)} ms` : t.value}</span>
+            <code>{cssVar(t.name)}</code>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
 // --- Tipografía ---
 
 const TYPE_PROPS = ['font-family', 'font-weight', 'font-size', 'line-height', 'letter-spacing'] as const

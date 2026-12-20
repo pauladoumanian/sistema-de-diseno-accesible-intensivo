@@ -6,6 +6,7 @@ import {
   ContrastBadge,
   FocusRingExample,
   MeasureScale,
+  MotionScale,
   SemanticColors,
   Swatch,
   TypePrimitives,
@@ -100,6 +101,21 @@ export const SizeScale = meta.story({
   render: () => <MeasureScale group="size" />,
   play: async ({ canvas }) => {
     await expect(canvas.getByText('--size-control-md')).toBeVisible()
+  },
+})
+
+export const MotionDurations = meta.story({
+  render: () => <MotionScale group="duration" />,
+  play: async ({ canvas }) => {
+    await expect(canvas.getByText('--motion-duration-enter')).toBeVisible()
+    await expect(canvas.getByText('300 ms')).toBeVisible()
+  },
+})
+
+export const MotionEasing = meta.story({
+  render: () => <MotionScale group="easing" />,
+  play: async ({ canvas }) => {
+    await expect(canvas.getByText('--motion-easing-standard')).toBeVisible()
   },
 })
 
