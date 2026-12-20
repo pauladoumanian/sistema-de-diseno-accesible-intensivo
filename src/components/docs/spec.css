@@ -254,9 +254,12 @@
    y todo va en una sola caja con borde. */
 .cd-playground {
   overflow: hidden;
-  margin-block-end: var(--space-8);
   border: var(--border-width-1) solid var(--color-border-default);
   border-radius: var(--radius-12);
+}
+
+.sbdocs-content .cd-playground {
+  margin-block-end: var(--space-8);
 }
 
 .cd-playground .sbdocs-preview.sbdocs-preview {
