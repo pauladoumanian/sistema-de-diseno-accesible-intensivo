@@ -8,12 +8,21 @@ const meta = preview.meta({
   args: { label: 'Continuar', onClick: fn() },
 })
 
-// --- Visibles en la barra lateral: Playground, Variants y el teclado ---
+// --- Visibles en la barra lateral: una story por variante (con controles) y el teclado ---
+// La variante la da la story, así que su control no se muestra.
 
-export const Playground = meta.story({ args: { variant: 'primary' } })
+export const Primary = meta.story({
+  args: { variant: 'primary' },
+  argTypes: { variant: { control: false } },
+})
+
+export const Secondary = meta.story({
+  args: { variant: 'secondary' },
+  argTypes: { variant: { control: false } },
+})
 
 // Disabled no recibe el focus ni el click: se comprueba, no se muestra aparte.
-// Los demás estados se ven en Variants.
+// Los demás estados se ven en Variants (solo documentación).
 export const Disabled = meta.story({
   tags: ['!dev'],
   args: { variant: 'primary', disabled: true },
@@ -37,6 +46,7 @@ const states = [
 ]
 
 export const Variants = meta.story({
+  tags: ['!dev'],
   render: (args) => (
     <StateMatrix
       caption="Button: variantes y estados"
