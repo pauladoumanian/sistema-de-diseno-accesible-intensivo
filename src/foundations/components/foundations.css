@@ -225,6 +225,35 @@
   border: var(--fd-measure) solid var(--doc-color-border-strong);
 }
 
+/* Movimiento: la duración como barra proporcional y la curva dibujada, dentro de una caja. */
+.fd-motion__box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: calc(var(--doc-space-10) + var(--doc-space-0));
+  block-size: calc(var(--doc-space-10) + var(--doc-space-0));
+  border: var(--doc-border-width-1) solid var(--doc-color-border);
+  border-radius: var(--doc-radius-8);
+  background: var(--doc-color-bg);
+  color: var(--doc-color-border-strong);
+}
+
+.fd-motion__track {
+  display: block;
+  inline-size: var(--doc-space-9);
+  block-size: var(--doc-space-2);
+  border-radius: var(--doc-radius-4);
+  background: var(--doc-color-border);
+  overflow: hidden;
+}
+
+.fd-motion__bar {
+  display: block;
+  inline-size: calc(var(--fd-ratio) * 100%);
+  block-size: 100%;
+  background: var(--doc-color-border-strong);
+}
+
 /* Tipografía */
 .fd-type-primitives {
   display: grid;

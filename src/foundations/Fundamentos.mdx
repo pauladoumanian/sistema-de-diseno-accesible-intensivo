@@ -4,6 +4,7 @@ import {
   SemanticColors,
   FocusRingExample,
   MeasureScale,
+  MotionScale,
   TypePrimitives,
   TypeStyles,
 } from './components/DocBlocks'
@@ -159,3 +160,22 @@ con el ámbito «Gap», así que aparece al editar la separación y el relleno d
 ```
 
 <MeasureScale group="size" />
+
+## {getCollection('motion').title}
+
+<p>{getCollection('motion').description}</p>
+
+```css
+.drawer[open] {
+  animation: drawer-in-right var(--motion-duration-enter) var(--motion-easing-standard);
+}
+```
+
+<MotionScale group="duration" />
+<MotionScale group="easing" />
+
+### Movimiento accesible
+
+- **Respeta «Reducir movimiento»** (WCAG 2.3.3): con `prefers-reduced-motion: reduce`, sustituye el desplazamiento por un fundido de `motion/duration/reduced`.
+- **La salida es más corta que la entrada**, para no hacer esperar a quien ya ha decidido cerrar.
+- **Nada se mueve solo**: las animaciones responden a una acción de la persona (abrir, cerrar), no se repiten en bucle.
