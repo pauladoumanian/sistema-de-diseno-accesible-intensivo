@@ -16,16 +16,49 @@
   color: var(--color-text-primary);
   text-align: start;
   overflow: hidden;
+  /*
+   * Movimiento: no hay tokens de movimiento ni lo define Figma, así que la duración y la curva
+   * van aquí. Entra deslizándose desde el borde y sale igual. `display` y `overlay` con
+   * allow-discrete mantienen el dialog visible hasta que acaba la salida.
+   */
+  translate: 100% 0;
+  transition:
+    translate 240ms ease-out,
+    display 240ms allow-discrete,
+    overlay 240ms allow-discrete;
 }
 
 .drawer[open] {
   display: flex;
   flex-direction: column;
+  translate: 0 0;
 }
 
-/* Scrim: bg/overlay sobre la página. */
+/* Punto de partida de la entrada: fuera de la pantalla, a la derecha. */
+@starting-style {
+  .drawer[open] {
+    translate: 100% 0;
+  }
+}
+
+/* Scrim: bg/overlay sobre la página. Aparece y desaparece con un fade. */
 .drawer::backdrop {
   background: var(--color-bg-overlay);
+  opacity: 0;
+  transition:
+    opacity 240ms ease-out,
+    display 240ms allow-discrete,
+    overlay 240ms allow-discrete;
+}
+
+.drawer[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  .drawer[open]::backdrop {
+    opacity: 0;
+  }
 }
 
 /* Con el drawer abierto, la página de detrás no se desplaza. */
@@ -36,6 +69,8 @@ body:has(.drawer[open]:modal) {
 /* Solo para la documentación: el panel en su sitio, sin scrim. */
 .drawer--inline {
   position: static;
+  translate: 0 0;
+  transition: none;
   margin-inline: var(--space-0);
   block-size: auto;
   max-block-size: none;
@@ -140,6 +175,14 @@ body:has(.drawer[open]:modal) {
   font-size: var(--typography-body-md-font-size);
   line-height: var(--typography-body-md-line-height);
   letter-spacing: var(--typography-body-md-letter-spacing);
+}
+
+/* Sin movimiento si la persona lo ha desactivado (WCAG 2.3.3): el drawer aparece y desaparece sin animar. */
+@media (prefers-reduced-motion: reduce) {
+  .drawer,
+  .drawer::backdrop {
+    transition: none;
+  }
 }
 
 /* Los iconos son imágenes: en alto contraste se pintan con los colores del sistema. */

@@ -40,6 +40,7 @@ export const contract: A11yContract = {
     { criterion: '1.4.11 Non-text Contrast (AA)', how: 'Los iconos de cerrar y volver (text/secondary) y el anillo de focus superan 3:1 con bg/surface.' },
     { criterion: '2.1.1 Keyboard (A)', how: 'Todo se hace con teclado: cerrar con Esc o con Enter / Space en el button de cerrar, volver con el button de volver.' },
     { criterion: '2.1.2 No Keyboard Trap (A)', how: 'El focus queda dentro a propósito mientras está abierto, y siempre hay salida: Esc y el button de cerrar.' },
+    { criterion: '2.3.3 Animation from Interactions (AAA)', how: 'El panel entra deslizándose y el scrim aparece con un fade; con prefers-reduced-motion: reduce no hay animación.' },
     { criterion: '2.4.3 Focus Order (A)', how: 'El focus entra al abrir y vuelve al button que lo abrió al cerrar.' },
     { criterion: '2.4.7 Focus Visible (AA)', how: 'Anillo border/focus de 2 px en los buttons.' },
     { criterion: '2.5.8 Target Size (Minimum) (AA)', how: 'Cerrar y volver miden 44 × 44 px (size/target-min).' },
