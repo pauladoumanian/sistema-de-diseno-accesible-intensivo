@@ -35,15 +35,15 @@ export const contract: A11yContract = {
       value: 'true, implícito cuando se abre con showModal(): la página de detrás queda inerte. Con un div hay que escribirlo y programar el bloqueo.',
     },
     { attribute: 'aria-labelledby', element: 'dialog', value: 'El id del title (un heading). Obligatorio: es el nombre accesible.' },
-    { attribute: 'tabindex', element: 'title', value: '-1: el title puede recibir el focus por código si no hay button de cerrar, pero no entra en el orden de Tab. El <dialog> no es enfocable.' },
+    { attribute: 'tabindex', element: 'title', value: '-1: el title puede recibir el focus por código (al cambiar de paso), pero no entra en el orden de Tab. El <dialog> no es enfocable.' },
     { attribute: 'aria-hidden', element: 'icono de cerrar', value: 'true, y focusable="false": el icono es decorativo, el nombre lo da el texto oculto.' },
     { attribute: 'aria-describedby', element: 'dialog', value: 'No se usa: el contenido tiene estructura semántica (APG).' },
   ],
   focus: [
-    'Al abrir, el focus pasa al button de cerrar, el primer elemento enfocable del drawer. Si no hay button de cerrar (Show close apagado), va al title (tabindex="-1").',
+    'Al abrir, el focus pasa al button de cerrar, el primer elemento enfocable del drawer.',
     'Mientras está abierto, Tab y Shift + Tab recorren solo los elementos del drawer y vuelven al principio o al final. La página de detrás está inerte.',
     'Al cerrar (button de cerrar, Esc o scrim), el focus vuelve al button que lo abrió.',
-    'El focus se ve con el anillo estándar (2 px de border/focus separados 2 px) solo al llegar con teclado (:focus-visible): en el button de cerrar y también en el title cuando recibe el focus por código (sin button de cerrar).',
+    'El focus se ve con el anillo estándar (2 px de border/focus separados 2 px) solo al llegar con teclado (:focus-visible): en el button de cerrar y también en el title cuando recibe el focus por código.',
   ],
   wcag: [
     { criterion: '1.3.1 Info and Relationships (A)', how: 'El title es un heading y nombra el dialog con aria-labelledby.' },
@@ -62,10 +62,11 @@ export const contract: A11yContract = {
   apgWarnings: [
     'No hagas enfocable el elemento con role dialog (sin tabindex en el <dialog>): el focus va a un elemento de dentro.',
     'aria-modal="true" solo es cierto si el código impide de verdad interactuar con lo de detrás y el estilo lo oculta. showModal() lo cumple; un div no lo hace solo.',
-    'La APG recomienda que el dialog tenga un button visible que lo cierre: el button de cerrar es visible por defecto (Show close); quitarlo deja sin una forma clara de cerrar.',
+    'La APG recomienda que el dialog tenga un button visible que lo cierre: el button de cerrar está siempre, no es opcional.',
     'El focus inicial depende del contenido: la APG lo lleva por defecto al primer elemento enfocable, aquí el button de cerrar, y deja usar un elemento estático con tabindex="-1" cuando el contenido es largo o tiene estructura.',
   ],
   figmaDifferences: [
+    'Figma tiene la propiedad Show close, pero el button de cerrar no es opcional: en código no existe esa prop y siempre se ve.',
     'Figma dice role="dialog" y aria-modal="true". En código no se escriben porque <dialog> abierto con showModal() ya los da; con un div sí hay que escribirlos.',
     'El focus inicial va al button de cerrar, el primer elemento enfocable, que es la opción por defecto de la APG. La ficha de Figma decía que iba al title y se ha actualizado.',
     'La duración y la curva de la animación no tenían variable en Figma. Se han creado en la colección «Movimiento» (motion/*) y se usan como tokens. Los anchos (424, 880 y 1280 px) son valores fijos, sin token.',
