@@ -143,35 +143,40 @@ export const TargetSizeSmall = meta.story({
   },
 })
 
-// --- Teclado: una story por fila del contrato (Button.a11y.ts) ---
+// --- Teclado: una sola story con todas las filas del contrato (Button.a11y.ts) ---
 
-export const KeyboardTab = meta.story({
-  play: async ({ canvas, userEvent }) => {
-    await userEvent.tab()
-    await expect(canvas.getByRole('button', { name: 'Continuar' })).toHaveFocus()
-  },
-})
-
-export const KeyboardShiftTab = meta.story({
+export const Teclado = meta.story({
+  name: 'Teclado',
   render: (args) => (
     <div style={{ display: 'flex', gap: 'var(--space-4)' }}>
       <Button variant="secondary" label="Volver" />
       <Button {...args} />
     </div>
   ),
-  play: async ({ canvas, userEvent }) => {
-    await userEvent.tab()
-    await userEvent.tab()
-    await expect(canvas.getByRole('button', { name: 'Continuar' })).toHaveFocus()
-    await userEvent.tab({ shift: true })
-    await expect(canvas.getByRole('button', { name: 'Volver' })).toHaveFocus()
+  // Panel «Lector de pantalla»: pasos que se pueden ejecutar para oír lo que anuncia.
+  parameters: {
+    screenReader: {
+      steps: [
+        { label: 'Inicio', command: 'start' },
+        { label: 'Siguiente', command: 'next' },
+        { label: 'Activar', command: 'act' },
+      ],
+    },
   },
-})
-
-export const KeyboardEnterSpace = meta.story({
   play: async ({ args, canvas, userEvent }) => {
+    const back = canvas.getByRole('button', { name: 'Volver' })
+    const next = canvas.getByRole('button', { name: 'Continuar' })
+    // Tab: lleva el focus al button.
     await userEvent.tab()
-    await expect(canvas.getByRole('button', { name: 'Continuar' })).toHaveFocus()
+    await expect(back).toHaveFocus()
+    await userEvent.tab()
+    await expect(next).toHaveFocus()
+    // Shift + Tab: vuelve al elemento anterior.
+    await userEvent.tab({ shift: true })
+    await expect(back).toHaveFocus()
+    await userEvent.tab()
+    await expect(next).toHaveFocus()
+    // Enter y Space lo activan.
     await userEvent.keyboard('{Enter}')
     await expect(args.onClick).toHaveBeenCalledTimes(1)
     await userEvent.keyboard('[Space]')
