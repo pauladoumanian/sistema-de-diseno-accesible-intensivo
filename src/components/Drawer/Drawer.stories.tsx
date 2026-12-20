@@ -196,7 +196,7 @@ const SizesDemo = () => {
         <Button
           key={value}
           variant="primary"
-          label={value[0].toUpperCase() + value.slice(1)}
+          label={`Drawer ${value[0].toUpperCase() + value.slice(1)}`}
           onClick={() => setSize(value)}
         />
       ))}
