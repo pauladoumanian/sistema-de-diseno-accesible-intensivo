@@ -201,4 +201,10 @@
   --size-control-md: 48px;
   --size-control-lg: 56px;
   --size-target-min: 44px;
+
+  /* Movimiento (propuesta) */
+  --motion-duration-enter: 300ms;
+  --motion-duration-exit: 200ms;
+  --motion-duration-reduced: 100ms;
+  --motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
 }

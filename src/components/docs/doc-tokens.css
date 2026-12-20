@@ -22,6 +22,9 @@
   --doc-space-9: 48px;
   --doc-space-10: 64px;
 
+  /* Unidad para pasar un número (el ancho de un viewport simulado) a píxeles: calc(var(--n) * var(--doc-unit)). */
+  --doc-unit: 1px;
+
   /* Esquinas y bordes */
   --doc-radius-0: 0px;
   --doc-radius-4: 4px;
@@ -61,6 +64,10 @@
   --doc-label-size: 12px;
   --doc-label-weight: 600;
   --doc-label-line-height: 18px;
+  /* Números de los marcadores (Anatomy y leyenda) */
+  --doc-micro-size: 9px;
+  --doc-micro-weight: 400;
+  --doc-micro-line-height: 12px;
   /* Títulos h3 de la documentación */
   --doc-heading-size: 18px;
   --doc-heading-weight: 600;

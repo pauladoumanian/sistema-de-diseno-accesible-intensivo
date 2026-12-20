@@ -1,0 +1,227 @@
+import { useState } from 'react'
+import preview from '../../../.storybook/preview'
+import { expect, fn, waitFor } from 'storybook/test'
+import { Button } from '../Button'
+import { Drawer, type DrawerProps } from './Drawer'
+// Las ilustraciones se ven en su propio marco (iframe), que no carga los tokens de la documentación.
+import '../docs/doc-tokens.css'
+
+// El drawer se abre desde un button, como en producto: así se ve la animación de entrada y de
+// salida cada vez que se invoca, y se prueba que el focus vuelve a ese button al cerrar.
+const TRIGGER = 'Abrir drawer'
+
+type DemoProps = DrawerProps & { triggerLabel?: string }
+
+const DrawerDemo = ({ triggerLabel = TRIGGER, defaultOpen = false, onOpenChange, children, ...props }: DemoProps) => {
+  const [open, setOpen] = useState(defaultOpen)
+  return (
+    <>
+      <Button label={triggerLabel} onClick={() => setOpen(true)} />
+      <Drawer
+        {...props}
+        open={open}
+        onOpenChange={(next) => {
+          setOpen(next)
+          onOpenChange?.(next)
+        }}
+      >
+        {children ?? <DemoContent />}
+      </Drawer>
+    </>
+  )
+}
+
+// Hueco de contenido, como el de Figma (Drawer/slot): una caja punteada con «Contenido».
+const DemoContent = ({ label = 'Contenido' }: { label?: string }) => (
+  <div
+    style={{
+      flex: 1,
+      display: 'grid',
+      placeItems: 'center',
+      minBlockSize: 'calc(var(--size-control-lg) * 4)',
+      border: 'var(--border-width-1) dashed var(--color-border-strong)',
+      borderRadius: 'var(--radius-8)',
+      background: 'var(--color-bg-subtle)',
+      color: 'var(--color-text-secondary)',
+    }}
+  >
+    {label}
+  </div>
+)
+
+const meta = preview.meta({
+  component: Drawer,
+  args: { title: 'Disponibilidad', onOpenChange: fn() },
+  argTypes: {
+    size: { control: 'radio', options: ['small', 'medium', 'large'] },
+    showClose: { control: 'boolean' },
+  } as object,
+  parameters: {
+    layout: 'centered',
+    controls: { include: ['size', 'title', 'stepTitle', 'showClose'] },
+  },
+  render: (args) => <DrawerDemo {...args} />,
+})
+
+// El drawer es modal y ocupa toda la pantalla: en la página de Docs se enseña dentro de su propio
+// marco (iframe) para que no tape la página. Default es la excepción: va en línea, porque los
+// controles de la tabla de props no llegan a un marco y tienen que poder cambiar el tamaño.
+const inFrame = { docs: { story: { inline: false, height: '520px' } } }
+
+// --- Visibles en la barra lateral: el drawer con controles y el teclado ---
+// Pulsa «Abrir drawer» para abrirlo y ver cómo entra; ciérralo para ver cómo sale.
+
+export const Default = meta.story({})
+
+// --- Teclado: una sola story con todas las filas del contrato (Drawer.a11y.ts) ---
+
+export const Teclado = meta.story({
+  name: 'Teclado',
+  // Panel «Lector de pantalla»: pasos que se pueden ejecutar para oír lo que anuncia.
+  parameters: {
+    screenReader: {
+      steps: [
+        { label: 'Inicio', command: 'start' },
+        { label: 'Siguiente', command: 'next' },
+        { label: 'Activar', command: 'act' },
+      ],
+    },
+  },
+  play: async ({ canvas, userEvent }) => {
+    const trigger = canvas.getByRole('button', { name: TRIGGER })
+    const closed = () => expect(canvas.queryByRole('dialog')).not.toBeInTheDocument()
+
+    // Tab lleva el focus al button que abre el drawer; Enter lo abre y el focus va al button de cerrar.
+    await userEvent.tab()
+    await expect(trigger).toHaveFocus()
+    await userEvent.keyboard('{Enter}')
+    const dialog = await canvas.findByRole('dialog', { name: 'Disponibilidad' })
+    const close = canvas.getByRole('button', { name: 'Cerrar' })
+    await waitFor(() => expect(close).toHaveFocus())
+
+    // Tab recorre solo los elementos del drawer: con un único elemento, el focus no sale de él.
+    await userEvent.tab()
+    await expect(close).toHaveFocus()
+
+    // Shift + Tab, hacia atrás: desde el primero va al último, sin salir del drawer.
+    await userEvent.tab({ shift: true })
+    await expect(close).toHaveFocus()
+
+    // Esc cierra el drawer y el focus vuelve al button que lo abrió.
+    await userEvent.keyboard('{Escape}')
+    await waitFor(closed)
+    await expect(dialog).not.toBeVisible()
+    await waitFor(() => expect(trigger).toHaveFocus())
+
+    // Enter y Space activan el button de cerrar y el focus vuelve otra vez al button que lo abrió.
+    await userEvent.keyboard('{Enter}')
+    await canvas.findByRole('dialog', { name: 'Disponibilidad' })
+    await waitFor(() => expect(canvas.getByRole('button', { name: 'Cerrar' })).toHaveFocus())
+    await userEvent.keyboard('{Enter}')
+    await waitFor(closed)
+    await waitFor(() => expect(trigger).toHaveFocus())
+
+    await userEvent.keyboard('[Space]')
+    await canvas.findByRole('dialog', { name: 'Disponibilidad' })
+    await waitFor(() => expect(canvas.getByRole('button', { name: 'Cerrar' })).toHaveFocus())
+    await userEvent.keyboard('[Space]')
+    await waitFor(closed)
+    await waitFor(() => expect(trigger).toHaveFocus())
+  },
+})
+
+// --- Nombre accesible y focus al abrir ---
+
+export const AccessibleName = meta.story({
+  tags: ['!dev'],
+  args: { defaultOpen: true },
+  play: async ({ canvas }) => {
+    // El dialog se llama como su title, que es un heading de nivel 2; el button de cerrar, «Cerrar».
+    await expect(await canvas.findByRole('dialog', { name: 'Disponibilidad' })).toBeVisible()
+    await expect(canvas.getByRole('heading', { level: 2, name: 'Disponibilidad' })).toBeVisible()
+    await expect(canvas.getByRole('button', { name: 'Cerrar' })).toBeVisible()
+  },
+})
+
+export const InitialFocus = meta.story({
+  tags: ['!dev'],
+  args: { defaultOpen: true },
+  play: async ({ canvas }) => {
+    // Al abrir, el focus va al button de cerrar, el primer elemento enfocable.
+    await canvas.findByRole('dialog', { name: 'Disponibilidad' })
+    await waitFor(() => expect(canvas.getByRole('button', { name: 'Cerrar' })).toHaveFocus())
+  },
+})
+
+export const StepTitle = meta.story({
+  tags: ['!dev'],
+  parameters: inFrame,
+  args: { defaultOpen: true, stepTitle: 'Configura tu escapada' },
+  play: async ({ canvas }) => {
+    await expect(await canvas.findByRole('heading', { level: 3, name: 'Configura tu escapada' })).toBeVisible()
+  },
+})
+
+export const WithoutClose = meta.story({
+  tags: ['!dev'],
+  args: { defaultOpen: true, showClose: false },
+  play: async ({ canvas }) => {
+    await canvas.findByRole('dialog', { name: 'Disponibilidad' })
+    await expect(canvas.queryByRole('button', { name: 'Cerrar' })).not.toBeInTheDocument()
+    // Sin button de cerrar, el focus va al title.
+    await waitFor(() => expect(canvas.getByRole('heading', { name: 'Disponibilidad' })).toHaveFocus())
+  },
+})
+
+// El scrim cierra el drawer: un clic fuera del panel llega al <dialog>.
+export const ScrimClick = meta.story({
+  tags: ['!dev'],
+  args: { defaultOpen: true },
+  play: async ({ args, canvas }) => {
+    const dialog = await canvas.findByRole('dialog', { name: 'Disponibilidad' })
+    dialog.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: 1, clientY: 1 }))
+    await waitFor(() => expect(canvas.queryByRole('dialog')).not.toBeInTheDocument())
+    await expect(args.onOpenChange).toHaveBeenCalledWith(false)
+  },
+})
+
+// --- Ilustraciones de la documentación: valores fijos ---
+
+// Tamaños: un button por tamaño; cada uno abre su drawer.
+const SizesDemo = () => {
+  const [size, setSize] = useState<DrawerProps['size'] | null>(null)
+  return (
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--doc-space-6)' }}>
+      {(['small', 'medium', 'large'] as const).map((value) => (
+        <Button
+          key={value}
+          variant="primary"
+          label={`Drawer ${value[0].toUpperCase() + value.slice(1)}`}
+          onClick={() => setSize(value)}
+        />
+      ))}
+      <Drawer title="Disponibilidad" size={size ?? 'small'} open={size !== null} onOpenChange={() => setSize(null)}>
+        <DemoContent />
+      </Drawer>
+    </div>
+  )
+}
+
+export const Sizes = meta.story({
+  tags: ['!dev'],
+  parameters: inFrame,
+  render: () => <SizesDemo />,
+})
+
+// Behavior: el button que abre el drawer, para ver cómo entra y cómo sale.
+export const Animation = meta.story({
+  tags: ['!dev'],
+  parameters: inFrame,
+  args: { size: 'small' },
+  // Sin texto en el hueco: lo que se mira es el movimiento.
+  render: (args) => (
+    <DrawerDemo {...args}>
+      <DemoContent label="" />
+    </DrawerDemo>
+  ),
+})

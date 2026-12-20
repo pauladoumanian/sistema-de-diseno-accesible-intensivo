@@ -1,0 +1,225 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import * as DrawerStories from './Drawer.stories'
+import { contract } from './Drawer.a11y'
+import {
+  Anatomy,
+  AriaTable,
+  ContractList,
+  ContrastTable,
+  DocLinks,
+  DoDont,
+  KeyboardTable,
+  MotionExample,
+  PatternNote,
+  WcagTable,
+} from '../docs/SpecBlocks'
+import { DrawerPreview } from './Drawer'
+
+{/* Hueco de contenido, como el de Figma (Drawer/slot): una caja punteada con «Contenido». */}
+export const Contenido = ({ tall = false }) => (
+  <div
+    style={{
+      flex: 1,
+      display: 'grid',
+      placeItems: 'center',
+      minBlockSize: tall ? 'calc(var(--size-control-lg) * 9)' : 'calc(var(--size-control-lg) * 4)',
+      border: 'var(--border-width-1) dashed var(--color-border-strong)',
+      borderRadius: 'var(--radius-8)',
+      background: 'var(--color-bg-subtle)',
+      color: 'var(--color-text-secondary)',
+    }}
+  >
+    Contenido
+  </div>
+)
+
+<Meta of={DrawerStories} />
+
+# Drawer
+
+Panel modal que se desliza desde la derecha (desktop) o desde abajo (mobile) para mostrar contenido
+ampliado o llevar un proceso sin salir de la página. No lo uses para obligar a completar una acción
+ni para decisiones de sí/no/cancelar.
+
+<DocLinks
+  figma="https://www.figma.com/design/iQsVtsnywiehO4ZO0g0xSk/?node-id=2109-405"
+  apg="https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/"
+  pattern="Dialog (Modal)"
+/>
+
+<div className="cd-playground">
+  <Canvas of={DrawerStories.Default} sourceState="none" />
+  <Controls of={DrawerStories.Default} />
+</div>
+
+Pulsa «Abrir drawer» para abrirlo y ver cómo entra. Ciérralo para ver cómo sale.
+
+## Tamaños
+
+Tres tamaños: Small (424 px, el de por defecto), Medium (880 px) y Large (1280 px). Propiedades de
+Figma: Size, Title, Step title, Show close y Content (el contenido del paso). En pantallas más
+estrechas que su tamaño, el drawer ocupa todo el ancho.
+
+<Canvas of={DrawerStories.Sizes} />
+
+## Anatomy
+
+Es un componente tipo módulo que incorpora otros componentes: el Scrim y el bloqueo del scroll de
+la página.
+
+<Anatomy
+  stacked
+  markers={[
+    { kind: 'bracket', top: 'var(--doc-space-0)', size: 'var(--doc-space-10)' },
+    { kind: 'chip', x: '57%', y: 'calc(var(--doc-space-10) / 2)' },
+    { kind: 'chip', x: '88%', y: 'calc(var(--doc-space-10) / 2)' },
+    { kind: 'bracket', top: 'calc(var(--doc-space-10) + var(--doc-space-1))', bottom: 'var(--doc-space-0)' },
+    { kind: 'chip', x: '12%', y: '50%' },
+  ]}
+  parts={[
+    {
+      name: 'Header',
+      number: '1',
+      description: 'Cabecera del drawer. Agrupa el title y el button de cerrar, con una línea de border/default debajo.',
+    },
+    {
+      name: 'Title',
+      number: '1.1',
+      description:
+        'Es el nombre accesible del drawer (aria-labelledby) y un heading. Estilo heading/md.',
+    },
+    {
+      name: 'Close button',
+      number: '1.2',
+      description:
+        'Icon button de 44 × 44 px con el texto oculto «Cerrar». Icono en icon/secondary. Recibe el focus al abrir. Siempre visible: no dejes a nadie sin una forma clara de cerrar.',
+    },
+    {
+      name: 'Content',
+      number: '2',
+      description:
+        'El contenido del drawer. Hace scroll dentro del drawer, no la página. Si hay varios pasos, el title del paso (Step title, heading/lg) va encima.',
+    },
+    {
+      name: 'Scrim',
+      number: '3',
+      description:
+        'bg/overlay sobre la página. Indica que lo de detrás no está disponible: la página se vuelve inerte y no se puede desplazar. Pulsarlo cierra el drawer.',
+    },
+  ]}
+>
+  {/* El scrim es bg/overlay: se pinta a la izquierda del drawer, como sobre la página. */}
+  <div style={{ display: 'flex', justifyContent: 'flex-end', paddingInlineStart: 'calc(var(--space-10) * 2)', background: 'var(--color-bg-overlay)' }}>
+    <DrawerPreview title="Disponibilidad">
+      <Contenido tall />
+    </DrawerPreview>
+  </div>
+</Anatomy>
+
+## Behavior
+
+La animación de entrada y salida solo admite una opción, según el breakpoint y sin importar el tamaño:
+
+- Breakpoint no-mobile (XL, L y T): de derecha a izquierda (entrada) y al revés (salida).
+- Breakpoint mobile (S): de abajo hacia arriba (entrada) y al revés (salida).
+
+La entrada dura 300 ms (motion/duration/enter) y la salida 200 ms (motion/duration/exit), con la
+curva motion/easing/standard. Con «Reducir movimiento» activado en el sistema no se desplaza:
+aparece con un fundido de 100 ms (motion/duration/reduced). Pulsa «Abrir drawer» en cada ejemplo
+para verlo entrar y salir.
+
+<MotionExample
+  title="Ejemplo breakpoint XL @ 1280 px"
+  storyId="componentes-drawer--animation"
+  width={1280}
+  height={720}
+  direction="horizontal"
+  start="67%"
+/>
+
+<MotionExample
+  title="Ejemplo breakpoint S @ 360 px"
+  storyId="componentes-drawer--animation"
+  width={360}
+  height={640}
+  direction="vertical"
+/>
+
+## Usage
+
+<DoDont
+  doExample={
+    <DrawerPreview title="Disponibilidad">
+      <Contenido />
+    </DrawerPreview>
+  }
+  doText="Dale un title que diga para qué sirve y deja siempre visible el button de cerrar. Un paso por pantalla, con el button principal al final."
+  dontExample={
+    <DrawerPreview title="Disponibilidad" showClose={false}>
+      <Contenido />
+    </DrawerPreview>
+  }
+  dontText="No quites el button de cerrar confiando en el scrim o en Esc: hay personas que no usan teclado ni saben que pueden pulsar fuera."
+/>
+
+## Accessibility & code
+
+<PatternNote contract={contract} />
+
+### Accessible name
+
+<p>{contract.accessibleName}</p>
+
+<Canvas of={DrawerStories.StepTitle} />
+
+### Keyboard
+
+<KeyboardTable contract={contract} />
+
+### States
+
+El drawer no tiene estados visuales propios: está cerrado o abierto. Al abrir, el focus va al button de cerrar y la página de detrás queda inerte y sin scroll. Al
+cerrar, el focus vuelve al button que lo abrió
+(«Abrir drawer»). El scrim solo atenúa la página: no lleva información.
+
+<ContrastTable
+  rows={[
+    { part: 'Title', foreground: 'text/primary', background: 'bg/surface', kind: 'text' },
+    { part: 'Icono de cerrar · Enabled', foreground: 'icon/secondary', background: 'bg/surface', kind: 'non-text' },
+    { part: 'Icono de cerrar · Hover', foreground: 'icon/secondary', background: 'bg/subtle', kind: 'non-text' },
+    { part: 'Focus ring', foreground: 'border/focus', background: 'bg/surface', kind: 'non-text' },
+  ]}
+/>
+
+#### Focus
+
+<ContractList contract={contract} list="focus" />
+
+### ARIA
+
+<AriaTable contract={contract} />
+
+### WCAG
+
+<WcagTable contract={contract} />
+
+### Decisiones
+
+<ContractList contract={contract} list="figmaDifferences" />
+
+### Code
+
+Usa el elemento `<dialog>` y ábrelo con `showModal()`: el navegador da el role dialog, atrapa el
+focus, cierra con Esc y vuelve inerte el resto de la página, así que `aria-modal` no hace falta. Si
+usas un `div`, añade `role="dialog"` y `aria-modal="true"` y programa todo eso a mano.
+
+El title es un heading y `aria-labelledby` apunta a él. El button de cerrar lleva el texto oculto
+«Cerrar» y su icono, `aria-hidden`. Al abrir, el focus va al button de cerrar; al cerrar, vuelve al button que lo
+abrió. La página de detrás queda sin scroll. Respeta `prefers-reduced-motion` en la animación de
+entrada y salida.
+
+### Pruebas manuales
+
+Lo que axe y los tests no comprueban. Repásalo antes de dar el componente por bueno.
+
+<ContractList contract={contract} list="manualChecks" />

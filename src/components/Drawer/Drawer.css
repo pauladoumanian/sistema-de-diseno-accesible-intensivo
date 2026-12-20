@@ -1,0 +1,267 @@
+/* Drawer. Solo tokens (ver AGENTS.md). Clases de la tarjeta Code de la ficha de Figma. */
+
+/*
+ * El panel es el propio <dialog>. El navegador lo centra, así que se coloca al borde derecho
+ * y a toda la altura. El scrim es su ::backdrop (bg/overlay).
+ */
+.drawer {
+  inset-block: var(--space-0);
+  inset-inline: auto var(--space-0);
+  margin: var(--space-0);
+  padding: var(--space-0);
+  border: none;
+  /* stylelint-disable-next-line ds/use-tokens -- ancho fijo de Figma (424 px), sin token */
+  inline-size: 424px;
+  max-inline-size: 100%;
+  block-size: 100%;
+  max-block-size: 100%;
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  text-align: start;
+  font-family: var(--typography-body-md-font-family);
+  font-weight: var(--typography-body-md-font-weight);
+  font-size: var(--typography-body-md-font-size);
+  line-height: var(--typography-body-md-line-height);
+  letter-spacing: var(--typography-body-md-letter-spacing);
+  overflow: hidden;
+}
+
+/* display solo cuando está abierto: un dialog cerrado no se ve ni recibe focus. */
+.drawer[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Size. Small es el de por defecto (.drawer). */
+.drawer--medium {
+  /* stylelint-disable-next-line ds/use-tokens -- ancho fijo de Figma (880 px), sin token */
+  inline-size: 880px;
+}
+
+.drawer--large {
+  /* stylelint-disable-next-line ds/use-tokens -- ancho fijo de Figma (1280 px), sin token */
+  inline-size: 1280px;
+}
+
+.drawer::backdrop {
+  background: var(--color-bg-overlay);
+}
+
+/* La página de detrás no se desplaza mientras el drawer está abierto. */
+html:has(.drawer:modal) {
+  overflow: hidden;
+}
+
+/* Header: title y button de cerrar, con una línea debajo. */
+.drawer__header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-2);
+  padding-block: var(--space-2);
+  padding-inline: var(--space-6) var(--space-2);
+  border-block-end: var(--border-width-1) solid var(--color-border-default);
+}
+
+.drawer .drawer__title {
+  flex: 1;
+  min-inline-size: var(--space-0);
+  margin: var(--space-0);
+  padding: var(--space-0);
+  border: none;
+  font-family: var(--typography-heading-md-font-family);
+  font-weight: var(--typography-heading-md-font-weight);
+  font-size: var(--typography-heading-md-font-size);
+  line-height: var(--typography-heading-md-line-height);
+  letter-spacing: var(--typography-heading-md-letter-spacing);
+}
+
+/* Button de cerrar: icon button con touch target de 44 × 44 px. */
+.drawer__close {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: var(--size-target-min);
+  min-block-size: var(--size-target-min);
+  padding: var(--space-0);
+  border: none;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-icon-secondary);
+  cursor: pointer;
+}
+
+.drawer__close:hover,
+.drawer__close:active {
+  background: var(--color-bg-subtle);
+}
+
+.drawer__close:focus-visible {
+  background: var(--color-bg-surface);
+}
+
+/* Focus: el anillo estándar, solo con teclado. Con outline se ve también en forced-colors. */
+.drawer__close:focus-visible,
+.drawer .drawer__title:focus-visible {
+  outline: var(--border-width-2) solid var(--color-border-focus);
+  outline-offset: var(--border-width-2);
+}
+
+.drawer__close-icon {
+  flex: none;
+}
+
+/* Solo documentación: el drawer abierto sin modal, en su sitio y con la altura de su contenido. */
+.drawer--preview[open] {
+  position: static;
+  block-size: auto;
+  border: var(--border-width-1) solid var(--color-border-default);
+  animation: none;
+}
+
+/* Body: el contenido del paso hace scroll dentro, no la página. */
+.drawer__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-block-size: var(--space-0);
+  padding: var(--space-6) var(--space-6) var(--space-7);
+  overflow-y: auto;
+}
+
+.drawer .drawer__step-title {
+  margin: var(--space-0);
+  padding: var(--space-0);
+  border: none;
+  font-family: var(--typography-heading-lg-font-family);
+  font-weight: var(--typography-heading-lg-font-weight);
+  font-size: var(--typography-heading-lg-font-size);
+  line-height: var(--typography-heading-lg-line-height);
+  letter-spacing: var(--typography-heading-lg-letter-spacing);
+}
+
+.drawer__content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+/* Texto que da nombre al button de cerrar sin verse. */
+.drawer__hidden-text {
+  position: absolute;
+  inline-size: var(--border-width-1);
+  block-size: var(--border-width-1);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/*
+ * Mobile (menos de 768 px, el breakpoint M de Figma): el drawer ocupa toda la pantalla y sube
+ * desde abajo. Desktop: entra desde la derecha. Entrada y salida usan los tokens de movimiento.
+ */
+@media (max-width: 767px) {
+  .drawer,
+  .drawer--medium,
+  .drawer--large {
+    inset-inline: var(--space-0);
+    inline-size: 100%;
+  }
+}
+
+.drawer[open] {
+  animation: drawer-in-right var(--motion-duration-enter) var(--motion-easing-standard);
+}
+
+.drawer[open]::backdrop {
+  animation: drawer-fade-in var(--motion-duration-enter) var(--motion-easing-standard);
+}
+
+.drawer[open][data-closing] {
+  animation: drawer-out-right var(--motion-duration-exit) var(--motion-easing-standard) forwards;
+}
+
+.drawer[open][data-closing]::backdrop {
+  animation: drawer-fade-out var(--motion-duration-exit) var(--motion-easing-standard) forwards;
+}
+
+@media (max-width: 767px) {
+  .drawer[open] {
+    animation-name: drawer-in-bottom;
+  }
+
+  .drawer[open][data-closing] {
+    animation-name: drawer-out-bottom;
+  }
+}
+
+/* Con «Reducir movimiento» no se desplaza: solo un fundido corto. */
+@media (prefers-reduced-motion: reduce) {
+  .drawer[open],
+  .drawer[open]::backdrop {
+    animation-name: drawer-fade-in;
+    animation-duration: var(--motion-duration-reduced);
+  }
+
+  .drawer[open][data-closing],
+  .drawer[open][data-closing]::backdrop {
+    animation-name: drawer-fade-out;
+    animation-duration: var(--motion-duration-reduced);
+  }
+}
+
+@keyframes drawer-in-right {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0%);
+  }
+}
+
+@keyframes drawer-out-right {
+  from {
+    transform: translateX(0%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes drawer-in-bottom {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0%);
+  }
+}
+
+@keyframes drawer-out-bottom {
+  from {
+    transform: translateY(0%);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes drawer-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes drawer-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}

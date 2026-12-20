@@ -68,6 +68,15 @@
   gap: var(--doc-space-9);
 }
 
+.cd-anatomy--stacked {
+  grid-template-columns: 1fr;
+}
+
+.cd-anatomy--stacked .cd-anatomy__legend {
+  inline-size: min(100%, calc(var(--doc-space-10) * 9));
+  margin-inline: auto;
+}
+
 .cd-anatomy__canvas {
   display: flex;
   align-items: center;
@@ -103,6 +112,13 @@
   border-radius: var(--doc-radius-full);
   background: var(--doc-color-bg-inverse);
   color: var(--doc-color-text-inverse);
+}
+
+/* Los números de los marcadores usan el token micro. El `span` sube la especificidad: Storybook fija 16 px a los span de la documentación. */
+span.cd-marker {
+  font-size: var(--doc-micro-size);
+  font-weight: var(--doc-micro-weight);
+  line-height: var(--doc-micro-line-height);
 }
 
 /* Anatomy: marcadores sobre el componente (punto, palito y número), como en la ficha de Figma. */
@@ -443,4 +459,191 @@
 
 .sbdocs-content :is(button, input, textarea, select):not(.btn) {
   font-family: inherit;
+}
+
+/* Behavior: viewport simulado con la story dentro y las flechas Slide-in y Slide-out encima. */
+.cd-motion {
+  display: grid;
+  gap: var(--doc-space-6);
+  margin: var(--doc-space-0) var(--doc-space-0) var(--doc-space-7);
+  padding: var(--doc-space-7) var(--doc-space-6);
+  border-radius: var(--doc-radius-12);
+  background: var(--doc-color-bg-subtle);
+  font-family: inherit;
+}
+
+.cd-motion__title {
+  margin: var(--doc-space-0);
+  color: var(--doc-color-text);
+  font-weight: var(--doc-label-weight);
+  font-size: var(--doc-body-size);
+  line-height: var(--doc-body-line-height);
+  text-align: center;
+}
+
+.cd-motion__stage {
+  position: relative;
+  inline-size: min(100%, calc(var(--frame-width) * var(--doc-unit)));
+  block-size: calc(var(--frame-height) * var(--scale) * var(--doc-unit));
+  justify-self: center;
+  background: var(--doc-color-bg);
+}
+
+.cd-motion__frame {
+  position: absolute;
+  inset-block-start: var(--doc-space-0);
+  inset-inline-start: var(--doc-space-0);
+  inline-size: calc(var(--frame-width) * var(--doc-unit));
+  block-size: calc(var(--frame-height) * var(--doc-unit));
+  transform: scale(var(--scale));
+  transform-origin: top left;
+}
+
+.cd-motion__iframe {
+  inline-size: 100%;
+  block-size: 100%;
+  border: none;
+  background: var(--doc-color-bg);
+}
+
+/* Las flechas van encima del viewport pero no tapan sus clics. */
+.cd-motion__arrows {
+  --half: 50%;
+  position: absolute;
+  inset: var(--doc-space-0);
+  color: var(--doc-color-text);
+  font-size: var(--doc-label-size);
+  line-height: var(--doc-label-line-height);
+  pointer-events: none;
+}
+
+.cd-motion__arrow {
+  position: absolute;
+}
+
+/* Punta de la flecha: un cuadrado con dos bordes, girado. */
+.cd-motion__arrow::after {
+  content: '';
+  position: absolute;
+  inline-size: var(--doc-space-2);
+  block-size: var(--doc-space-2);
+  border-block-start: var(--doc-border-width-1) solid currentcolor;
+  border-inline-end: var(--doc-border-width-1) solid currentcolor;
+}
+
+.cd-motion__label {
+  position: absolute;
+  padding-inline: var(--doc-space-1);
+  background: var(--doc-color-bg);
+  white-space: nowrap;
+}
+
+/* Desktop: líneas horizontales sobre el drawer. */
+.cd-motion__arrows--horizontal .cd-motion__arrow {
+  inset-inline: var(--arrow-start) var(--doc-space-0);
+  inset-block-start: var(--arrow-top);
+  border-block-start: var(--doc-border-width-1) solid currentcolor;
+}
+
+.cd-motion__arrows--horizontal .cd-motion__label {
+  inset-block-end: var(--doc-space-2);
+  inset-inline-start: var(--half);
+  transform: translateX(-50%);
+}
+
+.cd-motion__arrows--horizontal .cd-motion__arrow::after {
+  inset-block-start: var(--doc-space-0);
+}
+
+.cd-motion__arrows--horizontal .cd-motion__arrow--in::after {
+  inset-inline-start: var(--doc-space-0);
+  transform: translateY(-50%) rotate(-135deg);
+}
+
+.cd-motion__arrows--horizontal .cd-motion__arrow--out::after {
+  inset-inline-end: var(--doc-space-0);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+/* Mobile: líneas verticales, la de entrada a la izquierda y la de salida a la derecha. */
+.cd-motion__arrows--vertical .cd-motion__arrow {
+  inset-block: var(--doc-space-0);
+  border-inline-start: var(--doc-border-width-1) solid currentcolor;
+}
+
+.cd-motion__arrows--vertical .cd-motion__arrow--in {
+  inset-inline-start: var(--arrow-side);
+}
+
+.cd-motion__arrows--vertical .cd-motion__arrow--out {
+  inset-inline-end: var(--arrow-side);
+}
+
+.cd-motion__arrows--vertical .cd-motion__label {
+  inset-block-start: var(--half);
+  transform: translateY(-50%);
+}
+
+.cd-motion__arrows--vertical .cd-motion__arrow--in .cd-motion__label {
+  inset-inline-end: var(--doc-space-2);
+}
+
+.cd-motion__arrows--vertical .cd-motion__arrow--out .cd-motion__label {
+  inset-inline-start: var(--doc-space-2);
+}
+
+.cd-motion__arrows--vertical .cd-motion__arrow::after {
+  inset-inline-start: var(--doc-space-0);
+}
+
+.cd-motion__arrows--vertical .cd-motion__arrow--in::after {
+  inset-block-start: var(--doc-space-0);
+  transform: translateX(-50%) rotate(-45deg);
+}
+
+.cd-motion__arrows--vertical .cd-motion__arrow--out::after {
+  inset-block-end: var(--doc-space-0);
+  transform: translateX(-50%) rotate(135deg);
+}
+
+/* Anatomy: número pegado a una parte, centrado en su punto. */
+.cd-chip {
+  --half: 50%;
+  position: absolute;
+  transform: translate(calc(var(--half) * -1), calc(var(--half) * -1));
+  pointer-events: none;
+}
+
+/* Anatomy: corchete a la derecha del componente, con la marca en su mitad y el número y el nombre al lado. */
+.cd-bracket {
+  --half: 50%;
+  --full: 100%;
+  position: absolute;
+  inset-inline-start: calc(var(--full) + var(--doc-space-1));
+  inline-size: var(--doc-space-2);
+  border: var(--doc-border-width-1) solid var(--doc-color-text);
+  border-inline-start: none;
+  pointer-events: none;
+}
+
+.cd-bracket::after {
+  content: '';
+  position: absolute;
+  inset-block-start: var(--half);
+  inset-inline-start: var(--full);
+  inline-size: var(--doc-space-2);
+  border-block-start: var(--doc-border-width-1) solid var(--doc-color-text);
+}
+
+.cd-bracket__label {
+  --full: 100%;
+  position: absolute;
+  inset-block-start: var(--half);
+  inset-inline-start: calc(var(--full) + var(--doc-space-4));
+  display: flex;
+  align-items: center;
+  gap: var(--doc-space-2);
+  color: var(--doc-color-text);
+  white-space: nowrap;
+  transform: translateY(calc(var(--half) * -1));
 }
