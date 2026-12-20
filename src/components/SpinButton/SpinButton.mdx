@@ -103,7 +103,7 @@ Con los límites del rango, el estado de los buttons cambia.
 - **Focus-visible:** anillo de border/focus de 2 px alrededor de todo el componente cuando el campo tiene el focus con teclado.
 - **Hover / Pressed:** el fondo del círculo pasa a bg/subtle mientras se mantiene el cursor o el clic.
 - **Disabled:** buttons y campo desactivados, sin respuesta a ratón ni teclado y fuera del orden del focus.
-- **Error:** lo marca quien usa el componente con `error` cuando una regla externa invalida el valor, por ejemplo un máximo de 9 viajeros en total aunque cada campo llegue a 8. Escribir fuera de rango no lo activa con mensaje: se corrige solo al salir del campo. Anillo de feedback/error/content de 2 px y un mensaje explicativo debajo, enlazado con `aria-errormessage`.
+- **Error:** lo marca quien usa el componente con `error` cuando una regla externa invalida el valor, por ejemplo al menos 1 adulto por reserva: el campo admite 0, pero con 0 la reserva no es válida y el valor 0 da error. Escribir fuera de rango no lo activa con mensaje: se corrige solo al salir del campo. Anillo de feedback/error/content de 2 px y un mensaje explicativo debajo, enlazado con `aria-errormessage`.
 
 ## Usage
 

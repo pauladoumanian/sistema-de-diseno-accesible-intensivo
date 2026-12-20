@@ -198,11 +198,12 @@ export const TypedValue = meta.story({
 export const ErrorState = meta.story({
   name: 'Error',
   tags: ['!dev'],
-  args: { error: 'Máximo 9 viajeros en total.' },
+  // El valor 0 es válido para el campo (mínimo 0), pero la reserva necesita al menos 1 adulto.
+  args: { value: 0, error: 'Mínimo 1 adulto.' },
   play: async ({ canvas }) => {
     const field = canvas.getByRole('spinbutton', { name: 'Adultos' })
     await expect(field).toHaveAttribute('aria-invalid', 'true')
-    await expect(field).toHaveAttribute('aria-errormessage', canvas.getByText('Máximo 9 viajeros en total.').id)
+    await expect(field).toHaveAttribute('aria-errormessage', canvas.getByText('Mínimo 1 adulto.').id)
   },
 })
 
@@ -277,7 +278,7 @@ export const States = meta.story({
         <Demo label="Adultos" value={2} min={0} max={8} state="focus" />
       </Row>
       <Row label="Error">
-        <Demo label="Adultos" value={2} min={0} max={8} error="Máximo 9 viajeros en total." />
+        <Demo label="Adultos" value={0} min={0} max={8} error="Mínimo 1 adulto." />
       </Row>
       <Row label="Disabled">
         <Demo label="Adultos" value={2} min={0} max={8} disabled />
