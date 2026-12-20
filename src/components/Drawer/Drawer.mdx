@@ -61,19 +61,6 @@ estrechas que su tamaño, el drawer ocupa todo el ancho.
 
 <Canvas of={DrawerStories.Sizes} />
 
-## Estados
-
-Closed y Open. Cerrado, el drawer no está en la página: ni se ve ni recibe el focus. Abierto, la
-página de detrás queda inerte y bajo bg/overlay.
-
-### Closed
-
-<Canvas of={DrawerStories.StateClosed} />
-
-### Open
-
-<Canvas of={DrawerStories.StateOpen} />
-
 ## Anatomy
 
 Es un componente tipo módulo que incorpora otros componentes: el Scrim y el bloqueo del scroll de
@@ -127,7 +114,7 @@ hacia arriba y sale al revés. La entrada dura 300 ms (motion/duration/enter) y 
 (motion/duration/exit), con la curva motion/easing/standard. Con «Reducir movimiento» activado en el
 sistema no se desplaza: aparece con un fundido de 100 ms (motion/duration/reduced).
 
-<Canvas of={DrawerStories.StateClosed} />
+<Canvas of={DrawerStories.Animation} />
 
 ## Usage
 
@@ -162,7 +149,7 @@ sistema no se desplaza: aparece con un fundido de 100 ms (motion/duration/reduce
 
 ### States
 
-Closed y Open. Al abrir, el focus va al title y la página de detrás queda inerte y sin scroll. Al
+El drawer no tiene estados visuales propios: está cerrado o abierto. Al abrir, el focus va al title y la página de detrás queda inerte y sin scroll. Al
 cambiar de paso, el focus pasa al title del paso. Al cerrar, el focus vuelve al button que lo abrió
 («Abrir drawer»). El scrim solo atenúa la página: no lleva información.
 

@@ -213,14 +213,9 @@ export const Sizes = meta.story({
   render: () => <SizesDemo />,
 })
 
-export const StateClosed = meta.story({
+// Behavior: el button que abre el drawer, para ver cómo entra y cómo sale.
+export const Animation = meta.story({
   tags: ['!dev'],
   parameters: inFrame,
   args: { size: 'small' },
-})
-
-export const StateOpen = meta.story({
-  tags: ['!dev'],
-  parameters: inFrame,
-  args: { size: 'small', defaultOpen: true },
 })
