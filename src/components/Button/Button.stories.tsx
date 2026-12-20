@@ -1,24 +1,38 @@
 import preview from '../../../.storybook/preview'
 import { expect, fn } from 'storybook/test'
 import { StateMatrix } from '../docs/SpecBlocks'
-import { Button } from './Button'
+import { Button, type ButtonProps } from './Button'
+
+// Estado forzado desde los controles. State no es una prop de Button (los estados los da el
+// navegador): el addon pseudo-states reescribe el CSS y estas clases activan Hover, Pressed y Focus.
+const stateClass = { hover: 'pseudo-hover', pressed: 'pseudo-active', focus: 'pseudo-focus-visible' } as const
+type State = 'enabled' | keyof typeof stateClass
 
 const meta = preview.meta({
   component: Button,
   args: { label: 'Continuar', onClick: fn() },
+  argTypes: {
+    variant: { control: 'radio', options: ['primary', 'secondary'] },
+    state: { control: 'radio', options: ['enabled', 'hover', 'pressed', 'focus'], table: { category: 'Figma' } },
+    disabled: { control: 'boolean' },
+  } as object,
+  parameters: { controls: { include: ['variant', 'state', 'label', 'hiddenText', 'disabled'] } },
+  render: (args) => {
+    const { state, className, ...props } = args as ButtonProps & { state?: State }
+    const forced = state && state !== 'enabled' ? stateClass[state] : undefined
+    return <Button {...props} className={[className, forced].filter(Boolean).join(' ')} />
+  },
 })
 
 // --- Visibles en la barra lateral: una story por variante (con controles) y el teclado ---
-// La variante la da la story, así que su control no se muestra.
+// Los controles (variant, state, label, disabled…) permiten jugar con las propiedades de Figma.
 
 export const Primary = meta.story({
   args: { variant: 'primary' },
-  argTypes: { variant: { control: false } },
 })
 
 export const Secondary = meta.story({
   args: { variant: 'secondary' },
-  argTypes: { variant: { control: false } },
 })
 
 // Disabled no recibe el focus ni el click: se comprueba, no se muestra aparte.
