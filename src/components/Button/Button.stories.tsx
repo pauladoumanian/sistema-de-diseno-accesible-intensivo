@@ -12,10 +12,11 @@ const meta = preview.meta({
   args: { label: 'Continuar', onClick: fn() },
   argTypes: {
     variant: { control: 'radio', options: ['primary', 'secondary'] },
+    size: { control: 'radio', options: ['large', 'medium', 'small'] },
     state: { control: 'radio', options: ['enabled', 'hover', 'pressed', 'focus'] },
     disabled: { control: 'boolean' },
   } as object,
-  parameters: { controls: { include: ['variant', 'state', 'label', 'hiddenText', 'disabled'] } },
+  parameters: { controls: { include: ['variant', 'size', 'state', 'label', 'hiddenText', 'disabled'] } },
   render: (args) => {
     const { state, className, ...props } = args as ButtonProps & { state?: State }
     const forced = state && state !== 'enabled' ? stateClass[state] : undefined
@@ -81,6 +82,63 @@ export const StatesPrimary = meta.story({
 export const StatesSecondary = meta.story({
   tags: ['!dev'],
   render: (args) => <StatesRow variant="secondary" label={args.label} />,
+})
+
+// --- Tamaños, para la sección Tamaños de la documentación: un tamaño, las dos variantes ---
+
+const SizeRow = ({ size, label }: { size: 'large' | 'medium' | 'small'; label: string }) => (
+  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-6)', alignItems: 'center' }}>
+    <Button label={label} variant="primary" size={size} />
+    <Button label={label} variant="secondary" size={size} />
+  </div>
+)
+
+export const SizeLarge = meta.story({
+  tags: ['!dev'],
+  render: (args) => <SizeRow size="large" label={args.label} />,
+})
+
+export const SizeMedium = meta.story({
+  tags: ['!dev'],
+  render: (args) => <SizeRow size="medium" label={args.label} />,
+})
+
+export const SizeSmall = meta.story({
+  tags: ['!dev'],
+  render: (args) => <SizeRow size="small" label={args.label} />,
+})
+
+// Alto visible de cada tamaño, igual que en Figma (size/control/*).
+export const SizeHeights = meta.story({
+  tags: ['!dev'],
+  render: (args) => (
+    <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-4)' }}>
+      <Button {...args} size="large" label="Large" />
+      <Button {...args} size="medium" label="Medium" />
+      <Button {...args} size="small" label="Small" />
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const height = (name: string) => canvas.getByRole('button', { name }).getBoundingClientRect().height
+    await expect(height('Large')).toBe(48)
+    await expect(height('Medium')).toBe(40)
+    await expect(height('Small')).toBe(32)
+  },
+})
+
+// Small se ve de 32 px, pero su área táctil mide 44 px de alto.
+export const TargetSizeSmall = meta.story({
+  tags: ['!dev'],
+  args: { size: 'small' },
+  play: async ({ args, canvas, userEvent }) => {
+    const button = canvas.getByRole('button', { name: 'Continuar' })
+    // El área táctil (::before) mide size/target-min de alto.
+    await expect(getComputedStyle(button, '::before').blockSize).toBe('44px')
+    // Lo que se ve sigue siendo size/control/xs.
+    await expect(button.getBoundingClientRect().height).toBe(32)
+    await userEvent.click(button)
+    await expect(args.onClick).toHaveBeenCalledTimes(1)
+  },
 })
 
 // --- Teclado: una story por fila del contrato (Button.a11y.ts) ---

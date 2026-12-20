@@ -196,6 +196,8 @@
   --border-width-2: 2px;
 
   /* Tamaños */
+  --size-control-xs: 32px;
+  --size-control-sm: 40px;
   --size-control-md: 48px;
   --size-control-lg: 56px;
   --size-target-min: 44px;
