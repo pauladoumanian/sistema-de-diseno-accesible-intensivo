@@ -16,13 +16,13 @@ import {
 import { DrawerPreview } from './Drawer'
 
 {/* Hueco de contenido, como el de Figma (Drawer/slot): una caja punteada con «Contenido». */}
-export const Contenido = () => (
+export const Contenido = ({ tall = false }) => (
   <div
     style={{
       flex: 1,
       display: 'grid',
       placeItems: 'center',
-      minBlockSize: 'calc(var(--size-control-lg) * 4)',
+      minBlockSize: tall ? 'calc(var(--size-control-lg) * 9)' : 'calc(var(--size-control-lg) * 4)',
       border: 'var(--border-width-1) dashed var(--color-border-strong)',
       borderRadius: 'var(--radius-8)',
       background: 'var(--color-bg-subtle)',
@@ -68,44 +68,50 @@ Es un componente tipo módulo que incorpora otros componentes: el Scrim y el blo
 la página.
 
 <Anatomy
+  stacked
   markers={[
-    { x: '55%', y: '3%', side: 'top', length: 'var(--doc-space-9)' },
-    { x: '30%', y: '3%', side: 'top', length: 'var(--doc-space-10)' },
-    { x: '93%', y: '3%', side: 'top', length: 'var(--doc-space-9)' },
-    { x: '88%', y: '70%', side: 'bottom', length: 'var(--doc-space-9)' },
-    { x: '9%', y: '50%', side: 'bottom', length: 'var(--doc-space-10)' },
+    { kind: 'bracket', top: 'var(--doc-space-0)', size: 'var(--doc-space-10)' },
+    { kind: 'chip', x: '57%', y: 'calc(var(--doc-space-10) / 2)' },
+    { kind: 'chip', x: '88%', y: 'calc(var(--doc-space-10) / 2)' },
+    { kind: 'bracket', top: 'calc(var(--doc-space-10) + var(--doc-space-1))', bottom: 'var(--doc-space-0)' },
+    { kind: 'chip', x: '12%', y: '50%' },
   ]}
   parts={[
     {
       name: 'Header',
+      number: '1',
       description: 'Cabecera del drawer. Agrupa el title y el button de cerrar, con una línea de border/default debajo.',
     },
     {
       name: 'Title',
+      number: '1.1',
       description:
         'Es el nombre accesible del drawer (aria-labelledby) y un heading. Estilo heading/md.',
     },
     {
       name: 'Close button',
+      number: '1.2',
       description:
         'Icon button de 44 × 44 px con el texto oculto «Cerrar». Icono en icon/secondary. Recibe el focus al abrir. Siempre visible: no dejes a nadie sin una forma clara de cerrar.',
     },
     {
       name: 'Content',
+      number: '2',
       description:
-        'El contenido del paso. Hace scroll dentro del drawer, no la página. Si hay varios pasos, el title del paso (Step title, heading/lg) va encima.',
+        'El contenido del drawer. Hace scroll dentro del drawer, no la página. Si hay varios pasos, el title del paso (Step title, heading/lg) va encima.',
     },
     {
       name: 'Scrim',
+      number: '3',
       description:
         'bg/overlay sobre la página. Indica que lo de detrás no está disponible: la página se vuelve inerte y no se puede desplazar. Pulsarlo cierra el drawer.',
     },
   ]}
 >
   {/* El scrim es bg/overlay: se pinta a la izquierda del drawer, como sobre la página. */}
-  <div style={{ display: 'flex', justifyContent: 'flex-end', inlineSize: 'calc(var(--doc-space-10) * 5.5)', paddingInlineStart: 'var(--space-10)', background: 'var(--color-bg-overlay)' }}>
+  <div style={{ display: 'flex', justifyContent: 'flex-end', paddingInlineStart: 'calc(var(--space-10) * 2)', background: 'var(--color-bg-overlay)' }}>
     <DrawerPreview title="Disponibilidad">
-      <Contenido />
+      <Contenido tall />
     </DrawerPreview>
   </div>
 </Anatomy>

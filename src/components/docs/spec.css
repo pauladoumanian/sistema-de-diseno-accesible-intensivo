@@ -68,6 +68,15 @@
   gap: var(--doc-space-9);
 }
 
+.cd-anatomy--stacked {
+  grid-template-columns: 1fr;
+}
+
+.cd-anatomy--stacked .cd-anatomy__legend {
+  inline-size: min(100%, calc(var(--doc-space-10) * 9));
+  margin-inline: auto;
+}
+
 .cd-anatomy__canvas {
   display: flex;
   align-items: center;
@@ -588,4 +597,53 @@
 .cd-motion__arrows--vertical .cd-motion__arrow--out::after {
   inset-block-end: var(--doc-space-0);
   transform: translateX(-50%) rotate(135deg);
+}
+
+/* Anatomy: números pequeños («1.1») dentro del círculo. */
+.cd-marker--compact {
+  font-size: var(--doc-micro-size);
+  font-weight: var(--doc-micro-weight);
+  line-height: var(--doc-micro-line-height);
+}
+
+/* Anatomy: número pegado a una parte, centrado en su punto. */
+.cd-chip {
+  --half: 50%;
+  position: absolute;
+  transform: translate(calc(var(--half) * -1), calc(var(--half) * -1));
+  pointer-events: none;
+}
+
+/* Anatomy: corchete a la derecha del componente, con la marca en su mitad y el número y el nombre al lado. */
+.cd-bracket {
+  --half: 50%;
+  --full: 100%;
+  position: absolute;
+  inset-inline-start: calc(var(--full) + var(--doc-space-1));
+  inline-size: var(--doc-space-2);
+  border: var(--doc-border-width-1) solid var(--doc-color-text);
+  border-inline-start: none;
+  pointer-events: none;
+}
+
+.cd-bracket::after {
+  content: '';
+  position: absolute;
+  inset-block-start: var(--half);
+  inset-inline-start: var(--full);
+  inline-size: var(--doc-space-2);
+  border-block-start: var(--doc-border-width-1) solid var(--doc-color-text);
+}
+
+.cd-bracket__label {
+  --full: 100%;
+  position: absolute;
+  inset-block-start: var(--half);
+  inset-inline-start: calc(var(--full) + var(--doc-space-4));
+  display: flex;
+  align-items: center;
+  gap: var(--doc-space-2);
+  color: var(--doc-color-text);
+  white-space: nowrap;
+  transform: translateY(calc(var(--half) * -1));
 }

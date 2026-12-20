@@ -146,13 +146,16 @@ export const StateMatrix = ({ caption, columns, rows, maxColumns = 3 }: StateMat
 // --- Anatomy ---
 
 export type AnatomyPart = {
-  /** Nombre de la parte, igual que la capa de Figma: «Label», «Container», «Focus ring». */
   name: string
   /** Qué es, su medida o su token y el motivo de accesibilidad. */
   description: string
+  /** Número que sale en el marcador y en la leyenda: «1.1». Si falta, es la posición en la lista. */
+  number?: string
 }
 
-export type AnatomyMarker = {
+/** Punto, palito y número sobre una parte (por defecto). */
+export type AnatomyPointer = {
+  kind?: 'pointer'
   /** Dónde está el punto sobre el componente, en % de su ancho: «50%». */
   x: string
   /** Dónde está el punto sobre el componente, en % de su alto: «25%». */
@@ -163,43 +166,101 @@ export type AnatomyMarker = {
   length: string
 }
 
+/** Solo el número, pegado a una parte: «1.1» junto al title, «1.2» junto al icono de cerrar. */
+export type AnatomyChip = {
+  kind: 'chip'
+  /** En % del ancho del componente. */
+  x: string
+  /** En % del alto del componente, o con tokens: «calc(var(--doc-space-10) / 2)». */
+  y: string
+}
+
+/** Corchete a la derecha del componente, con el número y el nombre de la parte, como el del Lienzo de Figma. */
+export type AnatomyBracket = {
+  kind: 'bracket'
+  /** Dónde empieza el corchete, medido desde arriba: «var(--doc-space-0)». */
+  top: string
+  /** Su alto, con tokens. Si falta, llega hasta `bottom`. */
+  size?: string
+  /** Dónde acaba, medido desde abajo: «var(--doc-space-0)». */
+  bottom?: string
+}
+
+export type AnatomyMarker = AnatomyPointer | AnatomyChip | AnatomyBracket
+
 export type AnatomyProps = {
   /** El componente en su estado más completo (Focus u Open). */
   children: ReactNode
   parts: AnatomyPart[]
   /** Un marcador por parte, en el mismo orden: punto sobre el componente, palito y número. */
   markers?: AnatomyMarker[]
+  /** La leyenda debajo del dibujo, como en la ficha de Figma, en lugar de a su lado. */
+  stacked?: boolean
 }
 
+const Marker = ({ number, className }: { number: string; className?: string }) => (
+  <span className={['cd-marker', number.length > 1 && 'cd-marker--compact', className].filter(Boolean).join(' ')}>{number}</span>
+)
+
 /** Anatomía: el componente y la leyenda numerada de sus partes. */
-export const Anatomy = ({ children, parts, markers = [] }: AnatomyProps) => (
-  <div className="cd-anatomy">
+export const Anatomy = ({ children, parts, markers = [], stacked = false }: AnatomyProps) => (
+  <div className={['cd-anatomy', stacked && 'cd-anatomy--stacked'].filter(Boolean).join(' ')}>
     <div className="cd-anatomy__canvas">
       <div className="cd-anatomy__stage">
         <div className="cd-anatomy__target">
-        {children}
-        {markers.map((m, i) => (
-          <span
-            key={parts[i]?.name ?? i}
-            className={`cd-pointer cd-pointer--${m.side}`}
-            style={{ insetInlineStart: m.x, insetBlockStart: m.y, '--pointer-length': m.length } as React.CSSProperties}
-            aria-hidden="true"
-          >
-            <span className="cd-pointer__dot" />
-            <span className="cd-pointer__line">
-              <span className="cd-marker cd-pointer__marker">{i + 1}</span>
-            </span>
-          </span>
-        ))}
+          {children}
+          {markers.map((m, i) => {
+            const part = parts[i]
+            const number = part?.number ?? String(i + 1)
+            const key = part?.name ?? i
+            if (m.kind === 'chip') {
+              return (
+                <span
+                  key={key}
+                  className="cd-chip"
+                  style={{ insetInlineStart: m.x, insetBlockStart: m.y } as CSSProperties}
+                  aria-hidden="true"
+                >
+                  <Marker number={number} />
+                </span>
+              )
+            }
+            if (m.kind === 'bracket') {
+              return (
+                <span
+                  key={key}
+                  className="cd-bracket"
+                  style={{ insetBlockStart: m.top, insetBlockEnd: m.bottom, blockSize: m.size } as CSSProperties}
+                  aria-hidden="true"
+                >
+                  <span className="cd-bracket__label">
+                    <Marker number={number} />
+                    <span>{part?.name}</span>
+                  </span>
+                </span>
+              )
+            }
+            return (
+              <span
+                key={key}
+                className={`cd-pointer cd-pointer--${m.side}`}
+                style={{ insetInlineStart: m.x, insetBlockStart: m.y, '--pointer-length': m.length } as CSSProperties}
+                aria-hidden="true"
+              >
+                <span className="cd-pointer__dot" />
+                <span className="cd-pointer__line">
+                  <Marker number={number} className="cd-pointer__marker" />
+                </span>
+              </span>
+            )
+          })}
         </div>
       </div>
     </div>
     <ol className="cd-anatomy__legend">
       {parts.map((part, i) => (
         <li key={part.name}>
-          <span className="cd-marker" aria-hidden="true">
-            {i + 1}
-          </span>
+          <Marker number={part.number ?? String(i + 1)} className="cd-marker--legend" />
           <span className="fd-cell-stack">
             <strong>{part.name}</strong>
             <span className="fd-muted">{part.description}</span>

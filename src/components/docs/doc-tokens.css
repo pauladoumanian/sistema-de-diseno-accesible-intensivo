@@ -64,6 +64,10 @@
   --doc-label-size: 12px;
   --doc-label-weight: 600;
   --doc-label-line-height: 18px;
+  /* Números pequeños de los marcadores (doc/micro-strong) */
+  --doc-micro-size: 10px;
+  --doc-micro-weight: 600;
+  --doc-micro-line-height: 12px;
   /* Títulos h3 de la documentación */
   --doc-heading-size: 18px;
   --doc-heading-weight: 600;

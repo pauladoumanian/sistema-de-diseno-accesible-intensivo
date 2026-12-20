@@ -19,7 +19,7 @@ Cada componente tiene una página `<Nombre>.mdx` con su especificación. Reprodu
 | Bloque | Sección | Qué enseña |
 |---|---|---|
 | `DocLinks` | Cabecera | Los dos enlaces de la cabecera como botoncitos: «Ficha en Figma» (con el logotipo de Figma en sus colores) y «Patrón APG» (con el logotipo W3C, el 3 en azul). Se abren en una pestaña nueva y lo dicen para lectores de pantalla. |
-| `Anatomy` | Anatomy | El componente en su estado más completo, con un punto, un palito y un número sobre cada parte (prop `markers`, como en el Lienzo de Figma) y la leyenda numerada. |
+| `Anatomy` | Anatomy | El componente en su estado más completo, con un marcador por parte (prop `markers`, como en el Lienzo de Figma) y la leyenda numerada. Marcadores: punto, palito y número (por defecto); `chip`, solo el número pegado a la parte; y `bracket`, un corchete a la derecha con el número y el nombre. Las partes pueden llevar `number` («1.1») y el bloque `stacked` pone la leyenda debajo. |
 | `MotionExample` | Behavior | Esquema de una animación de entrada y salida: un viewport simulado (`width` y `height` reales) con la story dentro, que se puede probar, y las flechas Slide-in y Slide-out encima. Uno por breakpoint (desktop y mobile). |
 | `DoDont` | Usage | La pareja de tarjetas Do y Don't, con el escenario real; el ejemplo va sobre blanco y el texto, sobre un fondo verde o rojo muy suave (`--doc-color-do-bg` y `--doc-color-dont-bg`). |
 | `PatternNote` | Accessibility & code | El patrón APG con su enlace, el elemento HTML y los avisos de la APG. |
