@@ -272,7 +272,7 @@ export const PatternNote = ({ contract }: ContractProps) => (
       </div>
     </dl>
     {contract.apgWarnings.length > 0 && (
-      <div className="cd-pointer cd-pointer--warning">
+      <div className="cd-callout cd-callout--warning">
         <strong>Avisos de la APG</strong>
         <ul>
           {contract.apgWarnings.map((w) => (

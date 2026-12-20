@@ -1,0 +1,84 @@
+import type { A11yContract } from '../docs/contract'
+
+/**
+ * Contrato de accesibilidad del Drawer.
+ * Fuente: https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/ (leída el 20/12/2026), su
+ * ejemplo «Modal Dialog Example» y la ficha del Drawer en Figma (Accessibility & code).
+ * Un panel que se superpone y deja la página inerte es un Dialog (Modal), salga por el lado que salga.
+ * Su button de cerrar sigue el patrón Button.
+ */
+export const contract: A11yContract = {
+  component: 'Drawer',
+  pattern: { name: 'Dialog (Modal)', url: 'https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/' },
+  element: '<dialog aria-labelledby="…"> abierto con showModal()',
+  accessibleName:
+    'Es su title, que es un heading: «Disponibilidad». El <dialog> lo enlaza con aria-labelledby. El button de cerrar es un icon button sin texto visible: lleva el texto oculto «Cerrar» y su icono, aria-hidden. Si el title no basta, no uses aria-describedby: el contenido tiene estructura (listas, campos) y la APG recomienda omitirlo.',
+  keyboard: [
+    {
+      keys: 'Tab',
+      action: 'Mueve el focus al siguiente elemento del drawer. Desde el último vuelve al primero: el focus no sale de él.',
+      story: 'Teclado',
+    },
+    {
+      keys: 'Shift + Tab',
+      action: 'Mueve el focus al elemento anterior. Desde el primero (o desde el title) va al último.',
+      story: 'Teclado',
+    },
+    { keys: 'Esc', action: 'Cierra el drawer y devuelve el focus al button que lo abrió.', story: 'Teclado' },
+    { keys: 'Enter / Space', action: 'Activa el button con focus: el de cerrar cierra el drawer.', story: 'Teclado' },
+  ],
+  aria: [
+    { attribute: 'role', element: 'dialog', value: 'dialog, implícito en <dialog>: no se escribe. Con un div hay que escribir role="dialog".' },
+    {
+      attribute: 'aria-modal',
+      element: 'dialog',
+      value: 'true, implícito cuando se abre con showModal(): la página de detrás queda inerte. Con un div hay que escribirlo y programar el bloqueo.',
+    },
+    { attribute: 'aria-labelledby', element: 'dialog', value: 'El id del title (un heading). Obligatorio: es el nombre accesible.' },
+    { attribute: 'tabindex', element: 'title', value: '-1: el title recibe el focus al abrir, pero no entra en el orden de Tab. El <dialog> no es enfocable.' },
+    { attribute: 'aria-hidden', element: 'icono de cerrar', value: 'true, y focusable="false": el icono es decorativo, el nombre lo da el texto oculto.' },
+    { attribute: 'aria-describedby', element: 'dialog', value: 'No se usa: el contenido tiene estructura semántica (APG).' },
+  ],
+  focus: [
+    'Al abrir, el focus pasa al title (tabindex="-1"). El contenido puede ser largo y empezar por un campo que quedaría fuera de la vista; el title da el contexto antes que nada.',
+    'Mientras está abierto, Tab y Shift + Tab recorren solo los elementos del drawer y vuelven al principio o al final. La página de detrás está inerte.',
+    'Al cerrar (button de cerrar, Esc o scrim), el focus vuelve al button que lo abrió.',
+    'Si el drawer tiene varios pasos, al cambiar de paso el focus pasa al title del paso.',
+    'El focus se ve con el anillo estándar (2 px de border/focus separados 2 px) solo al llegar con teclado (:focus-visible).',
+  ],
+  wcag: [
+    { criterion: '1.3.1 Info and Relationships (A)', how: 'El title es un heading y nombra el dialog con aria-labelledby.' },
+    { criterion: '1.4.3 Contrast (Minimum) (AA)', how: 'El title (text/primary sobre bg/surface) y el texto secundario superan 4.5:1 (ver States).' },
+    { criterion: '1.4.10 Reflow (AA)', how: 'En pantallas estrechas el drawer ocupa todo el ancho y el contenido hace scroll dentro; no hay scroll horizontal.' },
+    { criterion: '1.4.11 Non-text Contrast (AA)', how: 'El icono de cerrar (icon/secondary) y el anillo de focus superan 3:1 con el fondo.' },
+    { criterion: '2.1.1 Keyboard (A)', how: 'Se abre, se recorre y se cierra con teclado.' },
+    { criterion: '2.1.2 No Keyboard Trap (A)', how: 'Tab no sale del drawer, pero Esc y el button de cerrar siempre lo cierran.' },
+    { criterion: '2.3.3 Animation from Interactions (AAA)', how: 'Con prefers-reduced-motion: reduce, el desplazamiento se sustituye por un fundido corto.' },
+    { criterion: '2.4.3 Focus Order (A)', how: 'El focus entra en el drawer, se queda dentro y vuelve al button que lo abrió.' },
+    { criterion: '2.4.7 Focus Visible (AA)', how: 'Anillo de 2 px de border/focus con :focus-visible.' },
+    { criterion: '2.4.11 Focus Not Obscured (Minimum) (AA)', how: 'El focus siempre está dentro del drawer, que no tiene nada fijo encima.' },
+    { criterion: '2.5.8 Target Size (Minimum) (AA)', how: 'El button de cerrar mide 44 × 44 px (size/target-min).' },
+    { criterion: '4.1.2 Name, Role, Value (A)', how: '<dialog> nativo con nombre; el button de cerrar tiene nombre y rol.' },
+  ],
+  apgWarnings: [
+    'No hagas enfocable el elemento con role dialog (sin tabindex en el <dialog>): el focus va a un elemento de dentro.',
+    'aria-modal="true" solo es cierto si el código impide de verdad interactuar con lo de detrás y el estilo lo oculta. showModal() lo cumple; un div no lo hace solo.',
+    'La APG recomienda que el dialog tenga un button visible que lo cierre: el icono de cerrar siempre está visible (Show close).',
+    'El focus inicial depende del contenido: la APG deja elegir entre el primer elemento enfocable y un elemento estático al principio con tabindex="-1" cuando el contenido es largo o tiene estructura.',
+  ],
+  figmaDifferences: [
+    'Figma dice role="dialog" y aria-modal="true". En código no se escriben porque <dialog> abierto con showModal() ya los da; con un div sí hay que escribirlos.',
+    'La ficha pide que el focus vaya al title al abrir. La APG deja elegir entre el title y el primer control; se elige el title, que es lo que dice la ficha.',
+    'Anchos de Small (424 px), Medium (880 px) y Large (1280 px) y duración y curva de la animación: no tenían variable en Figma. Se han añadido como tokens propuestos (size/drawer/* y motion/*) y hay que crearlos en Figma.',
+    'La ficha describe el scrim como bg/overlay y que el drawer se cierra también pulsando fuera; en código el clic en el scrim cierra, pero el button de cerrar sigue siendo la vía principal.',
+  ],
+  manualChecks: [
+    'VoiceOver (macOS e iOS) y NVDA anuncian «Disponibilidad, dialog» al abrir, y no leen lo de detrás.',
+    'Al cerrar, el lector vuelve a anunciar el button que lo abrió («Ver disponibilidad, button»).',
+    'Con zoom al 200 % y al 400 % el drawer ocupa todo el ancho, el title no se corta y el contenido hace scroll dentro.',
+    'En Windows con alto contraste (forced-colors) se ven el borde del drawer, el icono de cerrar y el anillo de focus.',
+    'Con «Reducir movimiento» activado en el sistema, el drawer aparece con un fundido corto y sin desplazarse.',
+    'En un móvil táctil, el drawer sube desde abajo, el contenido hace scroll sin que se mueva la página de detrás y el icono de cerrar se pulsa bien.',
+    'Con Chrome, Safari y Firefox: el focus no se escapa a la barra de direcciones con Tab.',
+  ],
+}
