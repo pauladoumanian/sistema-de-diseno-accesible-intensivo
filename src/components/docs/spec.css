@@ -388,3 +388,20 @@
   block-size: var(--space-4);
   inline-size: auto;
 }
+
+/* Títulos de la documentación: los h2 van sin la línea divisoria de Storybook. */
+.sbdocs-content .sbdocs-h2.sbdocs-h2,
+.sbdocs-content h2:where(.sbdocs-h2, [id]) {
+  border-block-end: none;
+  padding-block-end: var(--space-0);
+}
+
+/* Los h3 de la documentación usan el estilo heading/md (20 px). */
+.sbdocs-content h3.sbdocs-h3,
+.sbdocs-content h3:where([id]) {
+  font-family: var(--typography-heading-md-font-family);
+  font-weight: var(--typography-heading-md-font-weight);
+  font-size: var(--typography-heading-md-font-size);
+  line-height: var(--typography-heading-md-line-height);
+  letter-spacing: var(--typography-heading-md-letter-spacing);
+}
