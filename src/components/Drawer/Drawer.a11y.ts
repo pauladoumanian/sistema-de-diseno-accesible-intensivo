@@ -51,7 +51,7 @@ export const contract: A11yContract = {
     'La APG recomienda que la secuencia de Tab de todo dialog incluya un button visible que lo cierre: por eso Show close es true por defecto y no conviene quitarlo.',
   ],
   figmaDifferences: [
-    'El ancho del drawer no es una propiedad de la ficha de Figma (el maestro mide 424 px). Se añaden tres tamaños con tokens nuevos: Small, 424 px (size/drawer/sm); Medium, 880 px (size/drawer/md); Large, 1280 px (size/drawer/lg). Falta crear la propiedad Size y las tres variables en Figma.',
+    'El ancho del drawer no es una propiedad de la ficha de Figma (el maestro mide 424 px). Se añaden tres tamaños con ancho fijo, sin tokens (decisión de Paula: no se reutilizan): Small, 424 px; Medium, 880 px; Large, 1280 px. Falta crear la propiedad Size en Figma.',
     'El button de cerrar y el de volver solo tienen el estado Enabled en Figma. En código llevan además el anillo de focus estándar; no hay Hover ni Pressed porque Figma no los define.',
     'La ficha dice que al abrir el focus va «al title o al primer control». Se elige el title, que es lo que pide la nota de la APG sobre el focus inicial y lo que hace showModal() con el primer elemento enfocable.',
   ],

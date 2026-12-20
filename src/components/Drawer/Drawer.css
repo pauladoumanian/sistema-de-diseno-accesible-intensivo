@@ -7,7 +7,9 @@
   padding: var(--space-0);
   border: none;
   inline-size: 100%;
-  max-inline-size: var(--size-drawer-sm);
+  /* Ancho fijo del drawer Small: medida del diseño, no un token (decisión de Paula). */
+  /* stylelint-disable-next-line ds/use-tokens */
+  max-inline-size: 424px;
   block-size: 100%;
   max-block-size: 100%;
   background: var(--color-bg-surface);
@@ -22,11 +24,13 @@
 }
 
 .drawer--medium {
-  max-inline-size: var(--size-drawer-md);
+  /* stylelint-disable-next-line ds/use-tokens */
+  max-inline-size: 880px;
 }
 
 .drawer--large {
-  max-inline-size: var(--size-drawer-lg);
+  /* stylelint-disable-next-line ds/use-tokens */
+  max-inline-size: 1280px;
 }
 
 /* Scrim: bg/overlay sobre la página. */

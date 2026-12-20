@@ -149,7 +149,7 @@ export const AccessibleName = meta.story({
   },
 })
 
-// Medidas: ancho máximo de cada tamaño (size/drawer/*), 44 × 44 px de los buttons de icono.
+// Medidas: ancho máximo de cada tamaño, 44 × 44 px de los buttons de icono.
 export const SizeWidths = meta.story({
   tags: ['!dev'],
   render: () => (
