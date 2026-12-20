@@ -16,6 +16,7 @@ Cada componente tiene una página `<Nombre>.mdx` con su especificación. Reprodu
 
 | Bloque | Sección | Qué enseña |
 |---|---|---|
+| `DocLinks` | Cabecera | Los dos enlaces de la cabecera como botoncitos: «Ficha en Figma» (con el icono de Figma) y «Patrón APG» (con la marca W3C). Se abren en una pestaña nueva y lo dicen para lectores de pantalla. |
 | `Anatomy` | Anatomy | El componente en su estado más completo, con un punto, un palito y un número sobre cada parte (prop `markers`, como en el Lienzo de Figma) y la leyenda numerada. |
 | `DoDont` | Usage | La pareja de tarjetas Do y Don't, con el escenario real. |
 | `PatternNote` | Accessibility & code | El patrón APG con su enlace, el elemento HTML y los avisos de la APG. |
@@ -29,7 +30,7 @@ De Storybook se usan `Meta`, `Canvas`, `Controls` y `Source` (`@storybook/addon-
 
 ## Orden de la página
 
-1. Cabecera: título, descripción y enlaces a Figma y a la APG.
+1. Cabecera: título, descripción y `<DocLinks>` (botoncitos a Figma y a la APG).
 2. **Botón de muestra y tabla de props en una sola caja** (`<div className="cd-playground">`): el `Canvas` de la primera variante con sus `Controls`. Es lo único de la página que cambia con los controles.
 3. **Variantes**: una subsección `###` por variante, con su `Canvas`.
 4. **Tamaños**: una sola fila con los tamaños uno al lado de otro, solo con la variante Primary (si el componente tiene `size`).
@@ -47,7 +48,7 @@ import { Canvas, Controls, Meta, Source } from '@storybook/addon-docs/blocks'
 import * as ButtonStories from './Button.stories'
 import { contract } from './Button.a11y'
 import {
-  Anatomy, AriaTable, ContractList, ContrastTable, DoDont,
+  Anatomy, AriaTable, ContractList, ContrastTable, DocLinks, DoDont,
   KeyboardTable, PatternNote, WcagTable,
 } from '../docs/SpecBlocks'
 import { Button } from './Button'
@@ -60,8 +61,11 @@ import { Button } from './Button'
 Lanza la acción principal de una vista: continuar, aplicar, ver disponibilidad.
 Si lleva a otra página, usa un enlace.
 
-[Ficha en Figma](https://www.figma.com/design/iQsVtsnywiehO4ZO0g0xSk/?node-id=2081-39045) ·
-[Patrón APG: Button](https://www.w3.org/WAI/ARIA/apg/patterns/button/)
+<DocLinks
+  figma="https://www.figma.com/design/iQsVtsnywiehO4ZO0g0xSk/?node-id=2081-39045"
+  apg="https://www.w3.org/WAI/ARIA/apg/patterns/button/"
+  pattern="Button"
+/>
 
 <div className="cd-playground">
   <Canvas of={ButtonStories.Primary} sourceState="none" />

@@ -9,6 +9,46 @@ import type { A11yContract } from './contract'
 import '../../foundations/components/foundations.css'
 import './spec.css'
 
+// --- Cabecera: enlaces a la ficha de Figma y al patrón de la APG ---
+
+export type DocLinksProps = {
+  /** URL de la ficha del componente en Figma. */
+  figma: string
+  /** URL de la página del patrón en la APG (la misma de `contract.pattern.url`). */
+  apg: string
+  /** Nombre del patrón, para el texto del enlace: «Button». */
+  pattern: string
+}
+
+// Logotipo de Figma en un solo color (currentColor), para que siga los tokens de texto.
+const FigmaIcon = () => (
+  <svg className="cd-link-button__icon" viewBox="0 0 38 57" aria-hidden="true" focusable="false">
+    <path fill="currentColor" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z" />
+    <path fill="currentColor" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z" />
+    <path fill="currentColor" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z" />
+    <path fill="currentColor" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z" />
+    <path fill="currentColor" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z" />
+  </svg>
+)
+
+/** Los dos enlaces de la cabecera, como botoncitos con el icono de Figma y la marca W3C. */
+export const DocLinks = ({ figma, apg, pattern }: DocLinksProps) => (
+  <nav className="cd-links" aria-label="Referencias">
+    <a className="cd-link-button" href={figma} target="_blank" rel="noreferrer">
+      <FigmaIcon />
+      Ficha en Figma
+      <span className="cd-visually-hidden"> (se abre en una pestaña nueva)</span>
+    </a>
+    <a className="cd-link-button" href={apg} target="_blank" rel="noreferrer">
+      <span className="cd-link-button__mark" aria-hidden="true">
+        W3C
+      </span>
+      Patrón APG: {pattern}
+      <span className="cd-visually-hidden"> (se abre en una pestaña nueva)</span>
+    </a>
+  </nav>
+)
+
 // --- Variants ---
 
 export type MatrixColumn = {
