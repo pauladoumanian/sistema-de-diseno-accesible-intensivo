@@ -1,0 +1,161 @@
+/* Drawer. Solo tokens (ver AGENTS.md). */
+
+.drawer {
+  /* Panel pegado al borde final, a toda la altura de la pantalla. */
+  margin-block: var(--space-0);
+  margin-inline: auto var(--space-0);
+  padding: var(--space-0);
+  border: none;
+  inline-size: 100%;
+  max-inline-size: var(--size-drawer-sm);
+  block-size: 100%;
+  max-block-size: 100%;
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  text-align: start;
+  overflow: hidden;
+}
+
+.drawer[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.drawer--medium {
+  max-inline-size: var(--size-drawer-md);
+}
+
+.drawer--large {
+  max-inline-size: var(--size-drawer-lg);
+}
+
+/* Scrim: bg/overlay sobre la página. */
+.drawer::backdrop {
+  background: var(--color-bg-overlay);
+}
+
+/* Con el drawer abierto, la página de detrás no se desplaza. */
+body:has(.drawer[open]:modal) {
+  overflow: hidden;
+}
+
+/* Solo para la documentación: el panel en su sitio, sin scrim. */
+.drawer--inline {
+  position: static;
+  margin-inline: var(--space-0);
+  block-size: auto;
+  max-block-size: none;
+}
+
+.drawer__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-0);
+  /* Mínimo, no alto fijo: crece si el title ocupa más de una línea (WCAG 1.4.12). */
+  min-block-size: calc(var(--size-control-lg) + var(--space-1) + var(--border-width-1));
+  padding-block: var(--space-0);
+  padding-inline: var(--space-6) var(--space-2);
+  border-block-end: var(--border-width-1) solid var(--color-border-default);
+}
+
+.drawer .drawer__title {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  margin: var(--space-0);
+  font-family: var(--typography-heading-md-font-family);
+  font-weight: var(--typography-heading-md-font-weight);
+  font-size: var(--typography-heading-md-font-size);
+  line-height: var(--typography-heading-md-line-height);
+  letter-spacing: var(--typography-heading-md-letter-spacing);
+  color: var(--color-text-primary);
+}
+
+.drawer__body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-block-size: 0;
+  padding: var(--space-6) var(--space-6) var(--space-7);
+  /* Si el contenido es largo, se desplaza el cuerpo y el header se queda a la vista. */
+  overflow-y: auto;
+}
+
+.drawer__step {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.drawer .drawer__step-title {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  margin: var(--space-0);
+  font-family: var(--typography-heading-lg-font-family);
+  font-weight: var(--typography-heading-lg-font-weight);
+  font-size: var(--typography-heading-lg-font-size);
+  line-height: var(--typography-heading-lg-line-height);
+  letter-spacing: var(--typography-heading-lg-letter-spacing);
+  color: var(--color-text-primary);
+}
+
+/* El focus lo recibe por código, al abrir o al cambiar de paso: sin anillo, no es un control. */
+.drawer .drawer__title:focus,
+.drawer .drawer__step-title:focus {
+  outline: none;
+}
+
+/* Icon button: solo icono, área de 44 × 44 px (size/target-min). */
+.drawer__icon-button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--size-target-min);
+  block-size: var(--size-target-min);
+  padding: var(--space-0);
+  border: none;
+  border-radius: var(--radius-full);
+  background: transparent;
+  cursor: pointer;
+}
+
+.drawer__icon-button:focus-visible {
+  outline: var(--border-width-2) solid var(--color-border-focus);
+  outline-offset: var(--border-width-2);
+}
+
+.drawer__icon {
+  display: block;
+  inline-size: var(--size-control-xs);
+  block-size: var(--size-control-xs);
+}
+
+/* Hueco de ejemplo para el contenido del paso (Drawer slot en Figma), para stories y documentación. */
+.drawer-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-10);
+  border: var(--border-width-1) dashed var(--color-border-strong);
+  border-radius: var(--radius-8);
+  background: var(--color-bg-subtle);
+  color: var(--color-text-secondary);
+  font-family: var(--typography-body-md-font-family);
+  font-weight: var(--typography-body-md-font-weight);
+  font-size: var(--typography-body-md-font-size);
+  line-height: var(--typography-body-md-line-height);
+  letter-spacing: var(--typography-body-md-letter-spacing);
+}
+
+/* Los iconos son imágenes: en alto contraste se pintan con los colores del sistema. */
+@media (forced-colors: active) {
+  .drawer {
+    border: var(--border-width-1) solid CanvasText;
+  }
+
+  .drawer__icon {
+    forced-color-adjust: auto;
+    filter: grayscale(1);
+  }
+}

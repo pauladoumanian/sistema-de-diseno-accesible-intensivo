@@ -200,5 +200,8 @@
   --size-control-sm: 40px;
   --size-control-md: 48px;
   --size-control-lg: 56px;
+  --size-drawer-sm: 424px;
+  --size-drawer-md: 880px;
+  --size-drawer-lg: 1280px;
   --size-target-min: 44px;
 }

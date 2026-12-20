@@ -1,0 +1,218 @@
+import { Canvas, Controls, Meta, Source } from '@storybook/addon-docs/blocks'
+import * as DrawerStories from './Drawer.stories'
+import { contract } from './Drawer.a11y'
+import {
+  Anatomy,
+  AriaTable,
+  ContractList,
+  ContrastTable,
+  DocLinks,
+  DoDont,
+  KeyboardTable,
+  PatternNote,
+  WcagTable,
+} from '../docs/SpecBlocks'
+import { Drawer } from './Drawer'
+
+<Meta of={DrawerStories} />
+
+# Drawer
+
+Panel lateral que se abre sobre la página para completar una tarea sin salir de ella, como
+configurar la reserva paso a paso. Es un dialog modal.
+
+<DocLinks
+  figma="https://www.figma.com/design/iQsVtsnywiehO4ZO0g0xSk/?node-id=2109-405"
+  apg="https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/"
+  pattern="Dialog (Modal)"
+/>
+
+<div className="cd-playground">
+  <Canvas of={DrawerStories.FirstStep} sourceState="none" />
+  <Controls of={DrawerStories.FirstStep} />
+</div>
+
+## Variantes
+
+Dos variantes: primer paso y paso siguiente, que añade el button de volver. Propiedades de Figma:
+Back, Title, Step title, Show close y Content (el contenido de cada paso). En código, Back es `back`
+y Content es `children`.
+
+### First step
+
+<Canvas of={DrawerStories.VariantFirstStep} />
+
+### Next step
+
+<Canvas of={DrawerStories.VariantNextStep} />
+
+## Tamaños
+
+Tres anchos, que son un máximo: en pantallas más estrechas el panel ocupa todo el ancho. Small, 424 px
+(size/drawer/sm): el de por defecto. Medium, 880 px (size/drawer/md). Large, 1280 px (size/drawer/lg).
+
+<Canvas of={DrawerStories.Sizes} />
+
+## Estados
+
+Closed y Open. Cerrado, solo se ve el button que lo abre. Al abrir, el focus entra en el drawer y la
+página de detrás queda inerte; al cerrar, el focus vuelve al button que lo abrió.
+
+### Closed
+
+<Canvas of={DrawerStories.StatesClosed} />
+
+### Open
+
+<Canvas of={DrawerStories.StatesOpen} />
+
+## Anatomy
+
+{/* Los markers van de arriba abajo, en el mismo orden que las partes. */}
+<Anatomy
+  markers={[
+    { x: '14%', y: '30%', side: 'top', length: 'calc(var(--doc-space-10) * 2 + var(--doc-space-3))' },
+    { x: '45%', y: '9%', side: 'top', length: 'calc(var(--doc-space-10) + var(--doc-space-1))' },
+    { x: '93%', y: '9%', side: 'top', length: 'calc(var(--doc-space-10) + var(--doc-space-1))' },
+    { x: '39%', y: '32%', side: 'bottom', length: 'calc(var(--doc-space-10) * 4 + var(--doc-space-2))' },
+    { x: '68%', y: '32%', side: 'bottom', length: 'calc(var(--doc-space-10) * 4 + var(--doc-space-2))' },
+    { x: '80%', y: '55%', side: 'bottom', length: 'calc(var(--doc-space-10) * 3 - var(--doc-space-2))' },
+  ]}
+  parts={[
+    {
+      name: 'Scrim',
+      description:
+        'bg/overlay sobre la página. Indica que lo de detrás no está disponible: la página se vuelve inerte y no se puede desplazar.',
+    },
+    {
+      name: 'Title del dialog',
+      description: '«Disponibilidad». Es el nombre accesible del drawer (aria-labelledby). Estilo heading/md.',
+    },
+    { name: 'Cerrar', description: 'Icon button de 44 × 44 px con aria-label «Cerrar». Siempre visible.' },
+    {
+      name: 'Volver',
+      description:
+        'Solo desde el segundo paso. Su nombre dice adónde vuelve: «Volver a Configura tu escapada».',
+    },
+    {
+      name: 'Step title',
+      description: 'Dice en qué paso estás. Al cambiar de paso, el focus va a este title para que se anuncie.',
+    },
+    {
+      name: 'Content',
+      description: 'El contenido de cada paso, con la propiedad Content. El button principal va al final.',
+    },
+  ]}
+>
+  <div
+    style={{
+      display: 'flex',
+      justifyContent: 'flex-end',
+      inlineSize: 'calc(var(--doc-space-10) * 7)',
+      background: 'var(--color-bg-overlay)',
+      borderRadius: 'var(--radius-8)',
+      overflow: 'hidden',
+    }}
+  >
+    <Drawer
+      open
+      modal={false}
+      back
+      title="Disponibilidad"
+      stepTitle="Elige horario"
+      backLabel="Volver a Configura tu escapada"
+      style={{ maxInlineSize: 'calc(var(--doc-space-10) * 5)' }}
+    >
+      <div className="drawer-slot">Contenido del paso</div>
+    </Drawer>
+  </div>
+</Anatomy>
+
+## Usage
+
+<DoDont
+  doExample={
+    <Drawer open modal={false} title="Disponibilidad" stepTitle="Configura tu escapada">
+      <div className="drawer-slot">Contenido del paso</div>
+    </Drawer>
+  }
+  doText="Dale un title que diga para qué sirve y deja siempre visible el button de cerrar. Un paso por pantalla, con el button principal al final."
+  dontExample={
+    <Drawer open modal={false} showClose={false} title="Disponibilidad" stepTitle="Configura tu escapada">
+      <div className="drawer-slot">Contenido del paso</div>
+    </Drawer>
+  }
+  dontText="No quites el button de cerrar confiando en el scrim o en Esc: hay personas que no usan teclado ni saben que pueden pulsar fuera."
+/>
+
+## Accessibility & code
+
+<PatternNote contract={contract} />
+
+### Accessible name
+
+<p>{contract.accessibleName}</p>
+
+<Canvas of={DrawerStories.AccessibleName} />
+
+### Keyboard
+
+<KeyboardTable contract={contract} />
+
+### States
+
+Closed y Open. Al abrir, el focus va al title y la página de detrás queda inerte. Al cambiar de paso,
+el focus pasa al Step title. Al cerrar, el focus vuelve al button que lo abrió (por ejemplo,
+«Ver disponibilidad»).
+
+<ContrastTable
+  rows={[
+    { part: 'Title y Step title', foreground: 'text/primary', background: 'bg/surface', kind: 'text' },
+    { part: 'Iconos de cerrar y volver', foreground: 'text/secondary', background: 'bg/surface', kind: 'non-text' },
+    { part: 'Línea bajo el title', foreground: 'border/default', background: 'bg/surface', kind: 'non-text' },
+    { part: 'Focus ring', foreground: 'border/focus', background: 'bg/surface', kind: 'non-text' },
+  ]}
+/>
+
+#### Focus
+
+<ContractList contract={contract} list="focus" />
+
+#### Target size
+
+Los buttons de cerrar y volver miden 44 × 44 px (size/target-min), aunque el icono se ve de 32 px.
+
+<Canvas of={DrawerStories.SizeWidths} />
+
+### ARIA
+
+<AriaTable contract={contract} />
+
+### WCAG
+
+<WcagTable contract={contract} />
+
+### Decisiones
+
+<ContractList contract={contract} list="figmaDifferences" />
+
+### Code
+
+<Source
+  language="html"
+  code={`<dialog aria-labelledby="drawer-titulo" aria-modal="true">
+  <h2 id="drawer-titulo" tabindex="-1">Disponibilidad</h2>
+  …
+</dialog>`}
+/>
+
+Con `<dialog>` y `showModal()` el navegador vuelve inerte el resto de la página y devuelve el focus
+al button que lo abrió al cerrar. El componente añade lo que no hace el navegador: Esc y Tab y
+Shift + Tab atendidos en el propio drawer, el clic en el scrim y el paso del focus al Step title.
+Si usas un `div`, tienes que programar todo eso a mano.
+
+### Pruebas manuales
+
+Lo que axe y los tests no comprueban. Repásalo antes de dar el componente por bueno.
+
+<ContractList contract={contract} list="manualChecks" />
