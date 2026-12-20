@@ -103,8 +103,7 @@ html:has(.drawer:modal) {
 
 /* Focus: el anillo estándar, solo con teclado. Con outline se ve también en forced-colors. */
 .drawer__close:focus-visible,
-.drawer .drawer__title:focus-visible,
-.drawer .drawer__step-title:focus-visible {
+.drawer .drawer__title:focus-visible {
   outline: var(--border-width-2) solid var(--color-border-focus);
   outline-offset: var(--border-width-2);
 }

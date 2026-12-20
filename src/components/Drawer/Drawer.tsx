@@ -35,14 +35,13 @@ type DrawerPanelProps = {
   titleRef?: Ref<HTMLHeadingElement>
   closeRef?: Ref<HTMLButtonElement>
   stepTitle?: string
-  stepTitleRef?: Ref<HTMLHeadingElement>
   showClose?: boolean
   onClose?: () => void
   children?: ReactNode
 }
 
 /** Lo que se ve dentro del drawer: header con title y button de cerrar, y el contenido del paso. */
-const DrawerPanel = ({ titleId, title, titleRef, closeRef, stepTitle, stepTitleRef, showClose = true, onClose, children }: DrawerPanelProps) => (
+const DrawerPanel = ({ titleId, title, titleRef, closeRef, stepTitle, showClose = true, onClose, children }: DrawerPanelProps) => (
   <>
     <header className="drawer__header">
       <h2 id={titleId} ref={titleRef} tabIndex={-1} className="drawer__title">
@@ -62,7 +61,7 @@ const DrawerPanel = ({ titleId, title, titleRef, closeRef, stepTitle, stepTitleR
     </header>
     <div className="drawer__body">
       {stepTitle && (
-        <h3 ref={stepTitleRef} tabIndex={-1} className="drawer__step-title">
+        <h3 className="drawer__step-title">
           {stepTitle}
         </h3>
       )}
@@ -97,7 +96,6 @@ export const Drawer = ({
   const dialogRef = useRef<HTMLDialogElement>(null)
   const titleRef = useRef<HTMLHeadingElement>(null)
   const closeRef = useRef<HTMLButtonElement>(null)
-  const stepTitleRef = useRef<HTMLHeadingElement>(null)
   const openerRef = useRef<HTMLElement | null>(null)
   const ownCloseRef = useRef(false)
 
@@ -163,16 +161,6 @@ export const Drawer = ({
     }
   }, [])
 
-  // Al cambiar de paso, el focus pasa al title del paso.
-  const firstStepRef = useRef(true)
-  useEffect(() => {
-    if (firstStepRef.current) {
-      firstStepRef.current = false
-      return
-    }
-    if (dialogRef.current?.open) (stepTitleRef.current ?? titleRef.current)?.focus()
-  }, [stepTitle])
-
   const handleKeyDown = (event: KeyboardEvent<HTMLDialogElement>) => {
     onKeyDown?.(event)
     if (event.defaultPrevented) return
@@ -193,7 +181,7 @@ export const Drawer = ({
     const first = items[0]
     const last = items[items.length - 1]
     const active = document.activeElement
-    const atStart = active === first || active === titleRef.current || active === stepTitleRef.current || active === dialogRef.current
+    const atStart = active === first || active === titleRef.current || active === dialogRef.current
     if (event.shiftKey && atStart) {
       event.preventDefault()
       last.focus()
@@ -243,7 +231,6 @@ export const Drawer = ({
         titleRef={titleRef}
         closeRef={closeRef}
         stepTitle={stepTitle}
-        stepTitleRef={stepTitleRef}
         showClose={showClose}
         onClose={requestClose}
       >
