@@ -1,8 +1,8 @@
 // Bloques para la documentación de los componentes (<Nombre>.mdx).
 // Reproducen las secciones de la ficha de Figma: Variants, Anatomy, Usage y
 // Accessibility & code. Solo usan tokens (ver AGENTS.md): los estilos están en spec.css.
-import type { ReactNode } from 'react'
-import { Fragment } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
+import { Fragment, useLayoutEffect, useRef, useState } from 'react'
 import { ContrastBadge } from '../../foundations/components/DocBlocks'
 import { contrastRatio, findToken, resolveValue } from '../../foundations/components/tokens'
 import type { A11yContract } from './contract'
@@ -448,3 +448,79 @@ export const ContrastTable = ({ rows }: { rows: ContrastRow[] }) => (
     </table>
   </div>
 )
+
+// --- Behavior: esquema de la animación de entrada y salida ---
+
+export type MotionExampleProps = {
+  /** Título del ejemplo, como en la ficha: «Ejemplo breakpoint XL @ 1280 px». */
+  title: string
+  /** Id de la story que se enseña dentro (`componentes-drawer--animation`). */
+  storyId: string
+  /** Ancho del viewport que se simula, en px. La story lo recibe de verdad: sus media queries responden a él. */
+  width: number
+  /** Alto del viewport que se simula, en px. */
+  height: number
+  /** Hacia dónde se mueve el componente: `horizontal` (derecha a izquierda) o `vertical` (de abajo arriba). */
+  direction: 'horizontal' | 'vertical'
+  /** Dónde empieza el componente al estar abierto, en % del ancho (horizontal): marca dónde nacen las flechas. */
+  start?: string
+}
+
+/**
+ * Esquema de Behavior, como el de la ficha: un viewport con la story dentro (se puede probar de
+ * verdad) y las flechas Slide-in y Slide-out encima, que no tapan los clics.
+ */
+export const MotionExample = ({ title, storyId, width, height, direction, start = '67%' }: MotionExampleProps) => {
+  const stage = useRef<HTMLDivElement>(null)
+  const [scale, setScale] = useState(1)
+
+  // El viewport se simula a su tamaño real y se encoge para caber en la página.
+  useLayoutEffect(() => {
+    const el = stage.current
+    if (!el) return
+    const update = () => setScale(Math.min(1, el.clientWidth / width))
+    update()
+    const observer = new ResizeObserver(update)
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [width])
+
+  const style = {
+    '--frame-width': width,
+    '--frame-height': height,
+    '--scale': scale,
+    '--arrow-start': start,
+  } as CSSProperties
+  const horizontal = direction === 'horizontal'
+  const arrows = horizontal
+    ? [
+        { kind: 'in', style: { '--arrow-top': '35%' } },
+        { kind: 'out', style: { '--arrow-top': '62%' } },
+      ]
+    : [
+        { kind: 'in', style: { '--arrow-side': '28%' } },
+        { kind: 'out', style: { '--arrow-side': '28%' } },
+      ]
+
+  return (
+    <figure className="cd-motion">
+      <figcaption className="cd-motion__title">{title}</figcaption>
+      <div ref={stage} className="cd-motion__stage" style={style}>
+        <div className="cd-motion__frame">
+          <iframe
+            className="cd-motion__iframe"
+            title={`${title}: pulsa «Abrir drawer» para ver cómo entra y cómo sale`}
+            src={`iframe.html?id=${storyId}&viewMode=story`}
+          />
+        </div>
+        <div className={`cd-motion__arrows cd-motion__arrows--${direction}`} aria-hidden="true">
+          {arrows.map(({ kind, style: arrowStyle }) => (
+            <span key={kind} className={`cd-motion__arrow cd-motion__arrow--${kind}`} style={arrowStyle as CSSProperties}>
+              <span className="cd-motion__label">{kind === 'in' ? 'Slide-in' : 'Slide-out'}</span>
+            </span>
+          ))}
+        </div>
+      </div>
+    </figure>
+  )
+}

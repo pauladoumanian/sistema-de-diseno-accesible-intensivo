@@ -22,6 +22,9 @@
   --doc-space-9: 48px;
   --doc-space-10: 64px;
 
+  /* Unidad para pasar un número (el ancho de un viewport simulado) a píxeles: calc(var(--n) * var(--doc-unit)). */
+  --doc-unit: 1px;
+
   /* Esquinas y bordes */
   --doc-radius-0: 0px;
   --doc-radius-4: 4px;

@@ -9,6 +9,7 @@ import {
   ContrastTable,
   DoDont,
   KeyboardTable,
+  MotionExample,
   PatternNote,
   StateMatrix,
   WcagTable,
@@ -165,5 +166,21 @@ export const Usage = meta.story({
   play: async ({ canvas }) => {
     await expect(canvas.getByText('Do')).toBeVisible()
     await expect(canvas.getByText("Don't")).toBeVisible()
+  },
+})
+
+export const Motion = meta.story({
+  render: () => (
+    <MotionExample
+      title="Ejemplo breakpoint XL @ 1280 px"
+      storyId="componentes-drawer--animation"
+      width={1280}
+      height={720}
+      direction="horizontal"
+    />
+  ),
+  play: async ({ canvas }) => {
+    await expect(canvas.getByText('Ejemplo breakpoint XL @ 1280 px')).toBeVisible()
+    await expect(canvas.getByTitle(/pulsa «Abrir drawer»/)).toBeVisible()
   },
 })

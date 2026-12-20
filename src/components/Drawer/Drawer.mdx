@@ -9,6 +9,7 @@ import {
   DocLinks,
   DoDont,
   KeyboardTable,
+  MotionExample,
   PatternNote,
   WcagTable,
 } from '../docs/SpecBlocks'
@@ -112,12 +113,31 @@ la página.
 ## Behavior
 
 La animación de entrada y salida solo admite una opción, según el breakpoint y sin importar el tamaño:
-en desktop (XL, L y T), entra de derecha a izquierda y sale al revés; en mobile (S), entra de abajo
-hacia arriba y sale al revés. La entrada dura 300 ms (motion/duration/enter) y la salida 200 ms
-(motion/duration/exit), con la curva motion/easing/standard. Con «Reducir movimiento» activado en el
-sistema no se desplaza: aparece con un fundido de 100 ms (motion/duration/reduced).
 
-<Canvas of={DrawerStories.Animation} />
+- Breakpoint no-mobile (XL, L y T): de derecha a izquierda (entrada) y al revés (salida).
+- Breakpoint mobile (S): de abajo hacia arriba (entrada) y al revés (salida).
+
+La entrada dura 300 ms (motion/duration/enter) y la salida 200 ms (motion/duration/exit), con la
+curva motion/easing/standard. Con «Reducir movimiento» activado en el sistema no se desplaza:
+aparece con un fundido de 100 ms (motion/duration/reduced). Pulsa «Abrir drawer» en cada ejemplo
+para verlo entrar y salir.
+
+<MotionExample
+  title="Ejemplo breakpoint XL @ 1280 px"
+  storyId="componentes-drawer--animation"
+  width={1280}
+  height={720}
+  direction="horizontal"
+  start="67%"
+/>
+
+<MotionExample
+  title="Ejemplo breakpoint S @ 360 px"
+  storyId="componentes-drawer--animation"
+  width={360}
+  height={640}
+  direction="vertical"
+/>
 
 ## Usage
 
