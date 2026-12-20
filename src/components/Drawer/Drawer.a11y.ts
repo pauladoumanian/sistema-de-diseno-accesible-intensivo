@@ -62,7 +62,7 @@ export const contract: A11yContract = {
   apgWarnings: [
     'No hagas enfocable el elemento con role dialog (sin tabindex en el <dialog>): el focus va a un elemento de dentro.',
     'aria-modal="true" solo es cierto si el código impide de verdad interactuar con lo de detrás y el estilo lo oculta. showModal() lo cumple; un div no lo hace solo.',
-    'La APG recomienda que el dialog tenga un button visible que lo cierre: el icono de cerrar siempre está visible (Show close).',
+    'La APG recomienda que el dialog tenga un button visible que lo cierre: el button de cerrar es visible por defecto (Show close); quitarlo deja sin una forma clara de cerrar.',
     'El focus inicial depende del contenido: la APG lo lleva por defecto al primer elemento enfocable, aquí el button de cerrar, y deja usar un elemento estático con tabindex="-1" cuando el contenido es largo o tiene estructura.',
   ],
   figmaDifferences: [
