@@ -114,6 +114,13 @@
   color: var(--doc-color-text-inverse);
 }
 
+/* Los números de los marcadores usan el token micro. El `span` sube la especificidad: Storybook fija 16 px a los span de la documentación. */
+span.cd-marker {
+  font-size: var(--doc-micro-size);
+  font-weight: var(--doc-micro-weight);
+  line-height: var(--doc-micro-line-height);
+}
+
 /* Anatomy: marcadores sobre el componente (punto, palito y número), como en la ficha de Figma. */
 .cd-anatomy__stage {
   display: inline-flex;
@@ -597,13 +604,6 @@
 .cd-motion__arrows--vertical .cd-motion__arrow--out::after {
   inset-block-end: var(--doc-space-0);
   transform: translateX(-50%) rotate(135deg);
-}
-
-/* Anatomy: números pequeños («1.1») dentro del círculo. */
-.cd-marker--compact {
-  font-size: var(--doc-micro-size);
-  font-weight: var(--doc-micro-weight);
-  line-height: var(--doc-micro-line-height);
 }
 
 /* Anatomy: número pegado a una parte, centrado en su punto. */

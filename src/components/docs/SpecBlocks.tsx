@@ -199,7 +199,7 @@ export type AnatomyProps = {
 }
 
 const Marker = ({ number, className }: { number: string; className?: string }) => (
-  <span className={['cd-marker', number.length > 1 && 'cd-marker--compact', className].filter(Boolean).join(' ')}>{number}</span>
+  <span className={['cd-marker', className].filter(Boolean).join(' ')}>{number}</span>
 )
 
 /** Anatomía: el componente y la leyenda numerada de sus partes. */
