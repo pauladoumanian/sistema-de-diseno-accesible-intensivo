@@ -1,6 +1,6 @@
 # Documentación del componente
 
-Cada componente tiene una página `<Nombre>.mdx` con su especificación. Reproduce la ficha de Figma, en el mismo orden y con los mismos títulos, para que quien pase de Figma a Storybook encuentre lo mismo en el mismo sitio. Encima añade lo que solo existe en código: la API, la tabla ARIA, los criterios WCAG y las pruebas manuales.
+Cada componente tiene una página `<Nombre>.mdx` con su especificación. Reproduce la ficha de Figma, en el mismo orden y con los mismos títulos, para que quien pase de Figma a Storybook encuentre lo mismo en el mismo sitio. Encima añade lo que solo existe en código: los controles para jugar con las props, la tabla ARIA, los criterios WCAG y las pruebas manuales. No hay sección API: la tabla de props de arriba hace de API.
 
 ## Reglas
 
@@ -8,7 +8,7 @@ Cada componente tiene una página `<Nombre>.mdx` con su especificación. Reprodu
 - **Todo lo que se ve es el componente de verdad**: `<Canvas of={…}>` o los bloques con instancias reales. Nada de capturas.
 - **Las tablas de teclado y de ARIA salen del contrato** (`<KeyboardTable contract={contract} />`). No las copies a mano: así la documentación y los tests no se separan.
 - **Los contrastes se calculan** con `<ContrastTable>` a partir de los tokens, no se escriben.
-- **Textos**: títulos de sección en inglés, como en la ficha (Variants, Anatomy, Usage, Accessibility & code); el resto en español, con las reglas de [redaccion.md](../../figma-component/references/redaccion.md). Los textos salen de la ficha de Figma: no los reescribas si no hace falta.
+- **Textos**: Anatomy, Usage y Accessibility & code llevan el título en inglés, como en la ficha; Variantes, Tamaños y Estados, en español; el resto del texto en español, con las reglas de [redaccion.md](../../figma-component/references/redaccion.md). Los textos salen de la ficha de Figma: no los reescribas si no hace falta.
 - **La página también tiene que ser accesible**: un solo `#`, niveles de título sin saltos, tablas con `caption` (los bloques ya lo llevan), enlaces que dicen adónde van.
 - **Solo tokens** también aquí. Los bloques compartidos están en `src/components/docs/SpecBlocks.tsx`, con sus estilos en `spec.css` y sus stories. Si hace falta un bloque nuevo, añádelo ahí con su story (`tags: ['!dev']`), no en la MDX de un componente.
 
@@ -16,8 +16,7 @@ Cada componente tiene una página `<Nombre>.mdx` con su especificación. Reprodu
 
 | Bloque | Sección | Qué enseña |
 |---|---|---|
-| `StateMatrix` | Variants | La matriz de variantes y estados, una instancia por celda. Cada celda lleva `data-cell` para apuntarle con `globals.pseudo`. Con más de `maxColumns` columnas (3 por defecto) se parte en varias tablas, como en la ficha de Figma: bájalo si las piezas son anchas. |
-| `Anatomy` | Anatomy | El componente en su estado más completo y la leyenda numerada de sus partes. |
+| `Anatomy` | Anatomy | El componente en su estado más completo, con un punto, un palito y un número sobre cada parte (prop `markers`, como en el Lienzo de Figma) y la leyenda numerada. |
 | `DoDont` | Usage | La pareja de tarjetas Do y Don't, con el escenario real. |
 | `PatternNote` | Accessibility & code | El patrón APG con su enlace, el elemento HTML y los avisos de la APG. |
 | `KeyboardTable` | Accessibility & code | Las teclas del contrato, con su acción y la story que las prueba. |
@@ -26,12 +25,25 @@ Cada componente tiene una página `<Nombre>.mdx` con su especificación. Reprodu
 | `WcagTable` | Accessibility & code | Los criterios WCAG y cómo se cumplen. |
 | `ContractList` | Accessibility & code | Las listas del contrato: `focus`, `figmaDifferences` y `manualChecks` (estas, como casillas). |
 
-De Storybook se usan `Meta`, `Canvas`, `Controls`, `ArgTypes` y `Source` (`@storybook/addon-docs/blocks`).
+De Storybook se usan `Meta`, `Canvas`, `Controls` y `Source` (`@storybook/addon-docs/blocks`). `StateMatrix` sigue en `SpecBlocks.tsx`, pero no se usa en la página de un componente: ni matriz ni `ArgTypes`.
+
+## Orden de la página
+
+1. Cabecera: título, descripción y enlaces a Figma y a la APG.
+2. **Botón de muestra y tabla de props en una sola caja** (`<div className="cd-playground">`): el `Canvas` de la primera variante con sus `Controls`. Es lo único de la página que cambia con los controles.
+3. **Variantes**: una subsección `###` por variante, con su `Canvas`.
+4. **Tamaños**: una sola fila con los tamaños uno al lado de otro, solo con la variante Primary (si el componente tiene `size`).
+5. **Estados**: una subsección `###` por variante, con una fila de Enabled, Hover, Pressed, Focus y Disabled.
+6. **Anatomy**, con `markers`.
+7. **Usage**.
+8. **Accessibility & code**.
+
+Las secciones 3, 4 y 5 usan las stories ocultas «fijas» de [stories.md](stories.md#ilustraciones-fijas-para-la-documentación), no las de los controles.
 
 ## Plantilla
 
 ```mdx
-import { ArgTypes, Canvas, Controls, Meta, Source } from '@storybook/addon-docs/blocks'
+import { Canvas, Controls, Meta, Source } from '@storybook/addon-docs/blocks'
 import * as ButtonStories from './Button.stories'
 import { contract } from './Button.a11y'
 import {
@@ -51,23 +63,59 @@ Si lleva a otra página, usa un enlace.
 [Ficha en Figma](https://www.figma.com/design/iQsVtsnywiehO4ZO0g0xSk/?node-id=2081-39045) ·
 [Patrón APG: Button](https://www.w3.org/WAI/ARIA/apg/patterns/button/)
 
-<Canvas of={ButtonStories.Playground} />
-<Controls of={ButtonStories.Playground} />
+<div className="cd-playground">
+  <Canvas of={ButtonStories.Primary} sourceState="none" />
+  <Controls of={ButtonStories.Primary} />
+</div>
 
-## Variants
+## Variantes
 
-Una variante, Primary, en cinco estados. Propiedades: Variant y Label.
+Dos variantes: Primary y Secondary. Propiedades de Figma: Size, Variant, State y Label.
+State no es una prop: los estados los da el navegador.
 
-<Canvas of={ButtonStories.Variants} />
+### Primary
+
+<Canvas of={ButtonStories.VariantPrimary} />
+
+### Secondary
+
+<Canvas of={ButtonStories.VariantSecondary} />
+
+## Tamaños
+
+Tres tamaños, iguales en las dos variantes (aquí, Primary). Large, 48 px de alto (size/control/md)…
+
+<Canvas of={ButtonStories.Sizes} />
+
+## Estados
+
+Enabled, Hover, Pressed, Focus y Disabled de cada variante.
+
+### Primary
+
+<Canvas of={ButtonStories.StatesPrimary} />
+
+### Secondary
+
+<Canvas of={ButtonStories.StatesSecondary} />
 
 ## Anatomy
 
-<Anatomy parts={[
-  { name: 'Container', description: '48 px de alto: el touch target supera los 44 × 44 px. Fondo bg/action.' },
-  { name: 'Label', description: 'Estilo body/md-strong. Dice la acción con un verbo.' },
-  { name: 'Focus ring', description: '2 px de border/focus separados 2 px. Solo aparece con teclado.' },
-]}>
-  <Button label="Continuar" />
+{/* markers: un punto (x, y en % del componente), el lado hacia el que sale el palito y su largo, con tokens.
+    Se copian del Lienzo de la ficha de Figma, en el mismo orden que las partes. */}
+<Anatomy
+  markers={[
+    { x: '50%', y: '25%', side: 'top', length: 'var(--space-10)' },
+    { x: '14%', y: '83%', side: 'bottom', length: 'calc(var(--space-9) + var(--space-2))' },
+    { x: '95%', y: '106%', side: 'bottom', length: 'calc(var(--space-10) + var(--space-3))' },
+  ]}
+  parts={[
+    { name: 'Label', description: 'Estilo body/md-strong. Dice la acción con un verbo.' },
+    { name: 'Container', description: 'Alto mínimo según Size. Fondo bg/action.' },
+    { name: 'Focus ring', description: '2 px de border/focus separados 2 px. Solo aparece con teclado.' },
+  ]}
+>
+  <Button label="Continuar" className="pseudo-focus-visible" />
 </Anatomy>
 
 ## Usage
@@ -123,12 +171,9 @@ elemento habría que programarlos a mano.
 Lo que axe y los tests no comprueban. Repásalo antes de dar el componente por bueno.
 
 <ContractList contract={contract} list="manualChecks" />
-
-## API
-
-<ArgTypes of={ButtonStories} />
 ```
 
 - Si hay diferencias con Figma ya decididas, añade `### Decisiones` en Accessibility & code con `<ContractList contract={contract} list="figmaDifferences" />`.
-- En un componente compuesto, añade entre Variants y Anatomy una subsección `###` por pieza, con su matriz, como en la ficha.
+- En un componente compuesto, añade entre Estados y Anatomy una subsección `###` por pieza, como en la ficha.
+- Si el componente no tiene `size`, quita la sección Tamaños; si no tiene variantes, deja una sola subsección en Variantes.
 - Los nombres de los tokens se escriben como en Figma, sin el prefijo `color/`: «bg/action».
