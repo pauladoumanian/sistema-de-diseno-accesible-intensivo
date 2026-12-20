@@ -125,7 +125,8 @@ const Bar = styled.div<{ width: number }>(({ width, theme }) => ({
 
 const Row = styled.div(({ theme }) => ({
   display: 'grid',
-  gridTemplateColumns: '17ch minmax(40px, 1fr) 6ch auto',
+  gridTemplateColumns: '17ch 160px 5ch auto',
+  justifyContent: 'start',
   alignItems: 'center',
   gap: theme.layoutMargin * 2,
   padding: `${theme.layoutMargin / 2}px 0`,
