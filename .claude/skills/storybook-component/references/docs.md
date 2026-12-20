@@ -9,8 +9,10 @@ Cada componente tiene una página `<Nombre>.mdx` con su especificación. Reprodu
 - **Las tablas de teclado y de ARIA salen del contrato** (`<KeyboardTable contract={contract} />`). No las copies a mano: así la documentación y los tests no se separan.
 - **Los contrastes se calculan** con `<ContrastTable>` a partir de los tokens, no se escriben.
 - **Textos**: Anatomy, Usage y Accessibility & code llevan el título en inglés, como en la ficha; Variantes, Tamaños y Estados, en español; el resto del texto en español, con las reglas de [redaccion.md](../../figma-component/references/redaccion.md). Los textos salen de la ficha de Figma: no los reescribas si no hace falta.
+- **Tipografía**: toda la página va en Roboto (la fija `--doc-font-family` en `.sbdocs-content`), también las etiquetas que pongas dentro de las stories de la documentación (`fontFamily: 'var(--doc-font-family)'`, nunca el token de Open Sans). Solo los componentes usan Open Sans, y el código, monoespaciada. Un texto suelto en la MDX sale en serifa: ponlo siempre dentro de un párrafo (`<p>{…}</p>`).
+- **Aspecto fijo de la página** (ya lo da `spec.css`, no lo repitas en la MDX): los `h2` sin línea divisoria y con 40 px de espacio por encima, siempre el mismo; los `h3` a 18 px (26 de interlineado); los recuadros de los `Canvas` sin sombra y con borde de 1 px; el botón y la tabla de props en una sola caja (`.cd-playground`). Si algo de esto no se ve así, el fallo está en `spec.css`, no en la página del componente.
 - **La página también tiene que ser accesible**: un solo `#`, niveles de título sin saltos, tablas con `caption` (los bloques ya lo llevan), enlaces que dicen adónde van.
-- **Solo tokens** también aquí. Los bloques compartidos están en `src/components/docs/SpecBlocks.tsx`, con sus estilos en `spec.css` y sus stories. Si hace falta un bloque nuevo, añádelo ahí con su story (`tags: ['!dev']`), no en la MDX de un componente.
+- **Los tokens de la documentación son `--doc-*`, no los de Figma.** Están en `src/components/docs/doc-tokens.css` (espaciado, esquinas, bordes, colores, tipografía en Roboto) y no salen en Fundamentos ni en el panel «Tokens». Nada de `var(--space-…)` ni `var(--color-…)` en `spec.css`, `SpecBlocks` ni en las ilustraciones de las stories de Docs: eso es del sistema de diseño y solo lo usan los componentes. Si falta un valor, añádelo a `doc-tokens.css`. Los bloques compartidos están en `src/components/docs/SpecBlocks.tsx`, con sus estilos en `spec.css` y sus stories. Si hace falta un bloque nuevo, añádelo ahí con su story (`tags: ['!dev']`), no en la MDX de un componente.
 
 ## Bloques disponibles
 
@@ -18,7 +20,7 @@ Cada componente tiene una página `<Nombre>.mdx` con su especificación. Reprodu
 |---|---|---|
 | `DocLinks` | Cabecera | Los dos enlaces de la cabecera como botoncitos: «Ficha en Figma» (con el logotipo de Figma en sus colores) y «Patrón APG» (con el logotipo W3C, el 3 en azul). Se abren en una pestaña nueva y lo dicen para lectores de pantalla. |
 | `Anatomy` | Anatomy | El componente en su estado más completo, con un punto, un palito y un número sobre cada parte (prop `markers`, como en el Lienzo de Figma) y la leyenda numerada. |
-| `DoDont` | Usage | La pareja de tarjetas Do y Don't, con el escenario real. |
+| `DoDont` | Usage | La pareja de tarjetas Do y Don't, con el escenario real; el ejemplo va sobre blanco y el texto, sobre un fondo verde o rojo muy suave (`--doc-color-do-bg` y `--doc-color-dont-bg`). |
 | `PatternNote` | Accessibility & code | El patrón APG con su enlace, el elemento HTML y los avisos de la APG. |
 | `KeyboardTable` | Accessibility & code | Las teclas del contrato, con su acción y la story que las prueba. |
 | `AriaTable` | Accessibility & code | Roles, estados y propiedades ARIA del contrato. |
@@ -137,7 +139,7 @@ Enabled, Hover, Pressed, Focus y Disabled de cada variante.
 
 ### Accessible name
 
-{contract.accessibleName}
+<p>{contract.accessibleName}</p>
 
 ### Keyboard
 

@@ -1,6 +1,7 @@
 // Bloques para documentar los fundamentos en Storybook.
-// Solo usan tokens (ver AGENTS.md): los estilos están en foundations.css.
+// Los estilos están en foundations.css y usan los tokens de la documentación (--doc-*).
 import type { CSSProperties } from 'react'
+import '../../components/docs/doc-tokens.css'
 import './foundations.css'
 import {
   contrastChecksFor,

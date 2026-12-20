@@ -7,6 +7,7 @@ import { ContrastBadge } from '../../foundations/components/DocBlocks'
 import { contrastRatio, findToken, resolveValue } from '../../foundations/components/tokens'
 import type { A11yContract } from './contract'
 import '../../foundations/components/foundations.css'
+import './doc-tokens.css'
 import './spec.css'
 
 // --- Cabecera: enlaces a la ficha de Figma y al patrón de la APG ---
@@ -158,7 +159,7 @@ export type AnatomyMarker = {
   y: string
   /** Hacia dónde sale el palito desde el punto. */
   side: 'top' | 'bottom'
-  /** Largo del palito, con tokens: «var(--space-10)». */
+  /** Largo del palito, con tokens: «var(--doc-space-10)». */
   length: string
 }
 
@@ -231,7 +232,7 @@ export const DoDont = ({ doExample, doText, dontExample, dontText }: DoDontProps
 )
 
 const UsageCard = ({ kind, example, text }: { kind: 'do' | 'dont'; example: ReactNode; text: string }) => (
-  <figure className="cd-usage__card">
+  <figure className={`cd-usage__card cd-usage__card--${kind}`}>
     <div className="cd-usage__scene">{example}</div>
     <figcaption className="cd-usage__text">
       {/* El color no va solo: el símbolo y la palabra dicen si es correcto. */}

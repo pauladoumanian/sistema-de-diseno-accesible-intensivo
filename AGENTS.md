@@ -5,6 +5,7 @@ Archivo de Figma: https://www.figma.com/design/iQsVtsnywiehO4ZO0g0xSk/Curso-inte
 - El diseño es la fuente de verdad y está en Figma.
 - Usamos siempre los mismos nombres que en Figma, tanto en los tokens como en los componentes y en sus propiedades. En CSS, el nombre de cada token es la sintaxis de código de su variable en Figma (p. ej. `--color-text-primary`).
 - Solo se usan tokens: nada de valores en crudo ni medidas escritas a mano. Lo comprueba la regla `ds/use-tokens` (en el CSS y en los `style={{}}`): pasa `npm run lint` antes de terminar. El mismo `npm run lint` comprueba que cada componente de `src/components` tiene su contrato APG, sus stories y su documentación. Si no hay token para lo que necesitas, no lo inventes: pregunta.
+- La documentación de Storybook (páginas Docs, `spec.css`, `foundations.css`, `SpecBlocks` y las ilustraciones de las stories de Docs) tiene sus propios tokens `--doc-*`, en `src/components/docs/doc-tokens.css`: no son de Figma y no salen en Fundamentos. No uses en ella los tokens del sistema. Si falta un valor, añádelo a `doc-tokens.css`.
 - Si el código y Figma no coinciden, pregunta antes de cambiar nada.
 - Para crear un componente nuevo en Figma (maestros y ficha), usa la skill `/figma-component`.
 - Para pasar un componente de Figma a código (componente, stories y documentación en Storybook), usa la skill `/storybook-component`. Antes de escribir código busca su patrón en la APG y escribe su contrato de accesibilidad (`<Nombre>.a11y.ts`): un componente que no sigue la APG no se entrega.

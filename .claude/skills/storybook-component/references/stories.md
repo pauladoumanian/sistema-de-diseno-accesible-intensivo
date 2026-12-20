@@ -65,7 +65,7 @@ La página de Docs tiene arriba un botón con la tabla de props (los controles),
 - No reutilices `Primary` ni `Secondary` en ellas: comparten `args` con la tabla. Escribe stories propias (`VariantPrimary`, `VariantSecondary`), ocultas.
 - Los valores van fijos en el `render`: el label no sale de `args` (`label="Continuar"`, o el nombre del tamaño en la sección Tamaños).
 - **Variantes**: una story por variante. **Tamaños**: una sola fila con la variante Primary y los tres tamaños uno al lado de otro, cada botón con su nombre (`Large`, `Medium`, `Small`). **Estados**: una fila por variante con Enabled, Hover, Pressed, Focus y Disabled, forzados con las clases de `stateClass`. No hay matriz variantes × estados.
-- Las etiquetas de texto que lleven (nombres de estado) usan los tokens de tipografía `body/md`, no la serifa por defecto del navegador.
+- El espaciado y la tipografía de estas ilustraciones (huecos entre botones, etiquetas de estado) usan los tokens de la documentación `--doc-*` (por ejemplo `var(--doc-space-6)` y `fontFamily: 'var(--doc-font-family)'`), no los de Figma ni la serifa por defecto del navegador. El botón en sí, con los tokens del sistema.
 
 ## Estados visuales con pseudo-states
 
@@ -97,7 +97,7 @@ Si hace falta otro elemento para probar una tecla (un botón anterior para Shift
 export const Teclado = meta.story({
   name: 'Teclado',
   render: (args) => (
-    <div style={{ display: 'flex', gap: 'var(--space-4)' }}>
+    <div style={{ display: 'flex', gap: 'var(--doc-space-4)' }}>
       <Button variant="secondary" label="Volver" />
       <Button {...args} />
     </div>

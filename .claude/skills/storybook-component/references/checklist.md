@@ -43,6 +43,7 @@ Pásala antes de abrir la PR. Si algo no se cumple, arréglalo o dilo en el resu
 - [ ] Teclado y ARIA salen del contrato; los contrastes se calculan con `ContrastTable`.
 - [ ] Todos los contrastes cumplen, o el que no cumple está en el resumen.
 - [ ] Do y Don't con el componente real; el Don't muestra el error.
+- [ ] La página usa solo tokens `--doc-*` (nada de `var(--space-…)` ni `var(--color-…)` de Figma fuera del componente) y todo el texto sale en Roboto (salvo el código y los componentes).
 - [ ] Pruebas manuales al final de Accessibility & code.
 
 ## Comprobaciones

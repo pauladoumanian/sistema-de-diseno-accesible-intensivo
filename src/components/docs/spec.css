@@ -1,10 +1,11 @@
-/* Estilos de la documentación de los componentes. Solo tokens (ver AGENTS.md).
+/* Estilos de la documentación de los componentes. Solo tokens de la documentación (--doc-*, en
+   doc-tokens.css): no usan los tokens de Figma, que son del sistema de diseño.
    Las tablas y los badges de contraste vienen de foundations.css (fd-*). */
 
 .cd-visually-hidden {
   position: absolute;
-  inline-size: var(--border-width-1);
-  block-size: var(--border-width-1);
+  inline-size: var(--doc-border-width-1);
+  block-size: var(--doc-border-width-1);
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
@@ -15,80 +16,80 @@
 .cd-matrix,
 .cd-anatomy,
 .cd-usage {
-  font-family: var(--typography-body-md-font-family);
-  font-weight: var(--typography-body-md-font-weight);
-  font-size: var(--typography-body-md-font-size);
-  line-height: var(--typography-body-md-line-height);
-  letter-spacing: var(--typography-body-md-letter-spacing);
+  font-family: inherit;
+  font-weight: var(--doc-body-weight);
+  font-size: var(--doc-body-size);
+  line-height: var(--doc-body-line-height);
+  letter-spacing: var(--doc-body-letter-spacing);
 }
 
 /* Variants: matriz de estados */
 .cd-matrix-group {
   display: grid;
-  gap: var(--space-4);
+  gap: var(--doc-space-4);
 }
 
 .cd-matrix {
   inline-size: 100%;
   table-layout: fixed;
   border-collapse: separate;
-  border-spacing: var(--space-4);
+  border-spacing: var(--doc-space-4);
 }
 
 .cd-matrix th {
-  color: var(--color-text-secondary);
-  font-weight: var(--font-weight-regular);
+  color: var(--doc-color-text-muted);
+  font-weight: var(--doc-body-weight);
   text-align: start;
 }
 
 .cd-matrix tbody th {
-  padding-inline-end: var(--space-4);
+  padding-inline-end: var(--doc-space-4);
   white-space: nowrap;
 }
 
 .cd-matrix td {
-  padding: var(--space-0);
+  padding: var(--doc-space-0);
 }
 
 .cd-matrix__cell {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: var(--space-7) var(--space-4);
-  border-radius: var(--radius-12);
-  background: var(--color-bg-subtle);
+  padding: var(--doc-space-7) var(--doc-space-4);
+  border-radius: var(--doc-radius-12);
+  background: var(--doc-color-bg-subtle);
 }
 
 /* Anatomy */
 .cd-anatomy {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(calc(var(--space-10) * 5), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(calc(var(--doc-space-10) * 5), 1fr));
   align-items: start;
-  gap: var(--space-9);
+  gap: var(--doc-space-9);
 }
 
 .cd-anatomy__canvas {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: var(--space-10) var(--space-7);
-  border-radius: var(--radius-12);
-  background: var(--color-bg-subtle);
+  padding: var(--doc-space-10) var(--doc-space-7);
+  border-radius: var(--doc-radius-12);
+  background: var(--doc-color-bg-subtle);
 }
 
 .cd-anatomy__legend {
   display: grid;
-  gap: var(--space-5);
-  margin: var(--space-0);
-  padding: var(--space-0);
+  gap: var(--doc-space-5);
+  margin: var(--doc-space-0);
+  padding: var(--doc-space-0);
   list-style: none;
 }
 
 .cd-anatomy__legend li {
   display: flex;
   align-items: flex-start;
-  gap: var(--space-4);
-  margin: var(--space-0);
+  gap: var(--doc-space-4);
+  margin: var(--doc-space-0);
   list-style: none;
 }
 
@@ -97,17 +98,17 @@
   flex: none;
   align-items: center;
   justify-content: center;
-  inline-size: var(--space-6);
-  block-size: var(--space-6);
-  border-radius: var(--radius-full);
-  background: var(--color-bg-inverse);
-  color: var(--color-text-inverse);
+  inline-size: var(--doc-space-6);
+  block-size: var(--doc-space-6);
+  border-radius: var(--doc-radius-full);
+  background: var(--doc-color-bg-inverse);
+  color: var(--doc-color-text-inverse);
 }
 
 /* Anatomy: marcadores sobre el componente (punto, palito y número), como en la ficha de Figma. */
 .cd-anatomy__stage {
   display: inline-flex;
-  padding-block: var(--space-10);
+  padding-block: var(--doc-space-10);
 }
 
 /* Los porcentajes de los marcadores se miden sobre el componente, no sobre el margen. */
@@ -118,31 +119,31 @@
 
 .cd-pointer {
   position: absolute;
-  inline-size: var(--space-0);
-  block-size: var(--space-0);
+  inline-size: var(--doc-space-0);
+  block-size: var(--doc-space-0);
   pointer-events: none;
 }
 
 .cd-pointer__dot {
   position: absolute;
-  inset-inline-start: var(--space-0);
-  inset-block-start: var(--space-0);
-  inline-size: var(--space-1);
-  block-size: var(--space-1);
-  border-radius: var(--radius-full);
-  background: var(--color-bg-inverse);
+  inset-inline-start: var(--doc-space-0);
+  inset-block-start: var(--doc-space-0);
+  inline-size: var(--doc-space-1);
+  block-size: var(--doc-space-1);
+  border-radius: var(--doc-radius-full);
+  background: var(--doc-color-bg-inverse);
   transform: translate(-50%, -50%);
 }
 
 .cd-pointer__line {
   position: absolute;
-  inset-inline-start: var(--space-0);
-  inset-block-start: var(--space-0);
+  inset-inline-start: var(--doc-space-0);
+  inset-block-start: var(--doc-space-0);
   display: flex;
   justify-content: center;
-  inline-size: var(--border-width-1);
+  inline-size: var(--doc-border-width-1);
   block-size: var(--pointer-length);
-  background: var(--color-bg-inverse);
+  background: var(--doc-color-bg-inverse);
 }
 
 .cd-pointer--bottom .cd-pointer__line {
@@ -167,18 +168,18 @@
 /* Usage: Do y Don't */
 .cd-usage {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(calc(var(--space-10) * 4), 1fr));
-  gap: var(--space-7);
-  margin-block-end: var(--space-7);
+  grid-template-columns: repeat(auto-fit, minmax(calc(var(--doc-space-10) * 4), 1fr));
+  gap: var(--doc-space-7);
+  margin-block-end: var(--doc-space-7);
 }
 
 .cd-usage__card {
   display: flex;
   flex-direction: column;
-  margin: var(--space-0);
+  margin: var(--doc-space-0);
   overflow: hidden;
-  border: var(--border-width-1) solid var(--color-border-default);
-  border-radius: var(--radius-12);
+  border: var(--doc-border-width-1) solid var(--doc-color-border);
+  border-radius: var(--doc-radius-12);
 }
 
 .cd-usage__scene {
@@ -186,156 +187,156 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: var(--space-3);
-  min-block-size: calc(var(--space-10) * 3);
-  padding: var(--space-9) var(--space-6);
-  background: var(--color-bg-subtle);
+  gap: var(--doc-space-3);
+  min-block-size: calc(var(--doc-space-10) * 3);
+  padding: var(--doc-space-9) var(--doc-space-6);
+  background: var(--doc-color-bg-subtle);
 }
 
 .cd-usage__text {
   display: grid;
-  gap: var(--space-2);
-  padding: var(--space-4) var(--space-6) var(--space-6);
-  color: var(--color-text-primary);
+  gap: var(--doc-space-2);
+  padding: var(--doc-space-4) var(--doc-space-6) var(--doc-space-6);
+  color: var(--doc-color-text);
 }
 
 .cd-usage__label--do {
-  color: var(--color-feedback-success-content);
+  color: var(--doc-color-success);
 }
 
 .cd-usage__label--dont {
-  color: var(--color-feedback-error-content);
+  color: var(--doc-color-error);
 }
 
 /* Accessibility & code */
 .cd-pattern {
   display: grid;
-  gap: var(--space-4);
-  margin-block-end: var(--space-7);
+  gap: var(--doc-space-4);
+  margin-block-end: var(--doc-space-7);
 }
 
 .cd-pattern__facts {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-4) var(--space-9);
-  margin: var(--space-0);
+  gap: var(--doc-space-4) var(--doc-space-9);
+  margin: var(--doc-space-0);
 }
 
 /* Storybook pone en cursiva los dt y sangra los dd de la documentación:
    doble clase para ganar a sus estilos. */
 .cd-pattern .cd-pattern__facts dt {
-  padding: var(--space-0);
-  color: var(--color-text-secondary);
+  padding: var(--doc-space-0);
+  color: var(--doc-color-text-muted);
   font-style: normal;
 }
 
 .cd-pattern .cd-pattern__facts dd {
-  margin: var(--space-0);
-  padding: var(--space-0);
-  color: var(--color-text-primary);
+  margin: var(--doc-space-0);
+  padding: var(--doc-space-0);
+  color: var(--doc-color-text);
 }
 
 .cd-callout {
-  padding: var(--space-3) var(--space-4);
-  border-inline-start: var(--border-width-2) solid;
+  padding: var(--doc-space-3) var(--doc-space-4);
+  border-inline-start: var(--doc-border-width-2) solid;
 }
 
 .cd-callout ul {
-  margin: var(--space-2) var(--space-0) var(--space-0);
+  margin: var(--doc-space-2) var(--doc-space-0) var(--doc-space-0);
 }
 
 .cd-callout--warning {
-  border-color: var(--color-feedback-warning-content);
-  background: var(--color-feedback-warning-bg);
-  color: var(--color-feedback-warning-content);
+  border-color: var(--doc-color-warning);
+  background: var(--doc-color-warning-bg);
+  color: var(--doc-color-warning);
 }
 
 .cd-keys {
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-1);
+  gap: var(--doc-space-1);
 }
 
 .cd-kbd {
   display: inline-block;
-  padding: var(--space-0) var(--space-2);
-  border: var(--border-width-1) solid var(--color-border-strong);
-  border-block-end-width: var(--border-width-2);
-  border-radius: var(--radius-4);
-  background: var(--color-bg-surface);
-  color: var(--color-text-primary);
+  padding: var(--doc-space-0) var(--doc-space-2);
+  border: var(--doc-border-width-1) solid var(--doc-color-border-strong);
+  border-block-end-width: var(--doc-border-width-2);
+  border-radius: var(--doc-radius-4);
+  background: var(--doc-color-bg);
+  color: var(--doc-color-text);
   font-family: inherit;
   white-space: nowrap;
 }
 
 .cd-tag {
   display: block;
-  margin-block-start: var(--space-1);
-  color: var(--color-text-secondary);
+  margin-block-start: var(--doc-space-1);
+  color: var(--doc-color-text-muted);
 }
 
 .cd-list {
   display: grid;
-  gap: var(--space-2);
-  margin: var(--space-0) var(--space-0) var(--space-7);
-  padding-inline-start: var(--space-6);
-  color: var(--color-text-primary);
+  gap: var(--doc-space-2);
+  margin: var(--doc-space-0) var(--doc-space-0) var(--doc-space-7);
+  padding-inline-start: var(--doc-space-6);
+  color: var(--doc-color-text);
 }
 
 .cd-list li {
-  margin: var(--space-0);
+  margin: var(--doc-space-0);
 }
 
 /* Pruebas manuales: casillas vacías para repasar */
 .cd-list--checks {
-  padding-inline-start: var(--space-0);
+  padding-inline-start: var(--doc-space-0);
   list-style: none;
 }
 
 .cd-list.cd-list--checks li {
   display: flex;
-  gap: var(--space-3);
-  padding: var(--space-0);
+  gap: var(--doc-space-3);
+  padding: var(--doc-space-0);
   list-style: none;
 }
 
 .cd-list--checks li::before {
   content: '';
   flex: none;
-  inline-size: var(--space-4);
-  block-size: var(--space-4);
-  margin-block-start: var(--space-1);
-  border: var(--border-width-2) solid var(--color-border-strong);
-  border-radius: var(--radius-4);
+  inline-size: var(--doc-space-4);
+  block-size: var(--doc-space-4);
+  margin-block-start: var(--doc-space-1);
+  border: var(--doc-border-width-2) solid var(--doc-color-border-strong);
+  border-radius: var(--doc-radius-4);
 }
 
 /* Playground de la documentación: el botón queda como la primera fila de la tabla de props,
    y todo va en una sola caja con borde. */
 .cd-playground {
   overflow: hidden;
-  border: var(--border-width-1) solid var(--color-border-default);
-  border-radius: var(--radius-12);
+  border: var(--doc-border-width-1) solid var(--doc-color-border);
+  border-radius: var(--doc-radius-12);
 }
 
 .sbdocs-content .cd-playground {
-  margin-block-end: var(--space-8);
+  margin-block-end: var(--doc-space-8);
 }
 
 .cd-playground .sbdocs-preview.sbdocs-preview {
-  margin-block: var(--space-0);
+  margin-block: var(--doc-space-0);
   border: none;
-  border-radius: var(--radius-0);
+  border-radius: var(--doc-radius-0);
   box-shadow: none;
 }
 
 .cd-playground .sbdocs-content table.docblock-argstable,
 .cd-playground table.docblock-argstable {
-  margin-block: var(--space-0);
+  margin-block: var(--doc-space-0);
 }
 
 .cd-playground table.docblock-argstable thead th {
-  background: var(--color-bg-subtle);
+  background: var(--doc-color-bg-subtle);
 }
 
 /* El botón de muestra, centrado en su zona. */
@@ -347,44 +348,99 @@
    llevan solo borde, no la sombra por defecto de Storybook. */
 .sbdocs-content .sbdocs-preview {
   box-shadow: none;
-  border: var(--border-width-1) solid var(--color-border-default);
+  border: var(--doc-border-width-1) solid var(--doc-color-border);
 }
 
 /* Cabecera: enlaces como botoncitos */
 .cd-links {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-3);
-  margin-block: var(--space-4);
+  gap: var(--doc-space-3);
+  margin-block: var(--doc-space-4);
 }
 
 .sbdocs-content a.cd-link-button {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-1) var(--space-3);
-  border: var(--border-width-1) solid var(--color-border-strong);
-  border-radius: var(--radius-8);
-  background: var(--color-bg-surface);
-  color: var(--color-text-primary);
-  font-family: var(--typography-body-sm-strong-font-family);
-  font-weight: var(--typography-body-sm-strong-font-weight);
-  font-size: var(--typography-body-sm-strong-font-size);
-  line-height: var(--typography-body-sm-strong-line-height);
+  gap: var(--doc-space-2);
+  padding: var(--doc-space-1) var(--doc-space-3);
+  border: var(--doc-border-width-1) solid var(--doc-color-border-strong);
+  border-radius: var(--doc-radius-8);
+  background: var(--doc-color-bg);
+  color: var(--doc-color-text);
+  font-family: inherit;
+  font-weight: var(--doc-label-weight);
+  font-size: var(--doc-label-size);
+  line-height: var(--doc-label-line-height);
   text-decoration: none;
 }
 
 .sbdocs-content a.cd-link-button:hover {
-  background: var(--color-bg-subtle);
+  background: var(--doc-color-bg-subtle);
 }
 
 .sbdocs-content a.cd-link-button:focus-visible {
-  outline: var(--border-width-2) solid var(--color-border-focus);
-  outline-offset: var(--border-width-2);
+  outline: var(--doc-border-width-2) solid var(--doc-color-focus);
+  outline-offset: var(--doc-border-width-2);
 }
 
 .cd-link-button__icon {
   flex: none;
-  block-size: var(--space-4);
+  block-size: var(--doc-space-4);
   inline-size: auto;
+}
+
+/* Títulos de la documentación: los h2 van sin la línea divisoria de Storybook y todos con el mismo
+   espacio por encima (40 px, el más generoso que había). */
+.sbdocs-content .sbdocs-h2.sbdocs-h2,
+.sbdocs-content h2:where(.sbdocs-h2, [id]) {
+  margin-block-start: var(--doc-space-8);
+  border-block-end: none;
+  padding-block-end: var(--doc-space-0);
+}
+
+/* Los h3 de la documentación: 18 px, en la fuente de la documentación (Roboto). */
+.sbdocs-content h3.sbdocs-h3,
+.sbdocs-content h3:where([id]) {
+  font-family: inherit;
+  font-weight: var(--doc-heading-weight);
+  font-size: var(--doc-heading-size);
+  line-height: var(--doc-heading-line-height);
+  letter-spacing: var(--doc-heading-letter-spacing);
+}
+
+/* Do y Don't: el ejemplo va sobre blanco y el texto, sobre un verde o un rojo muy suaves. */
+.cd-usage__card--do,
+.cd-usage__card--dont {
+  background: var(--doc-color-bg);
+}
+
+.cd-usage__card--do .cd-usage__scene,
+.cd-usage__card--dont .cd-usage__scene {
+  background: var(--doc-color-bg);
+}
+
+.cd-usage__card--do .cd-usage__text,
+.cd-usage__card--dont .cd-usage__text {
+  flex: 1;
+  align-content: start;
+}
+
+.cd-usage__card--do .cd-usage__text {
+  background: var(--doc-color-do-bg);
+}
+
+.cd-usage__card--dont .cd-usage__text {
+  background: var(--doc-color-dont-bg);
+}
+
+/* Toda la documentación va en Roboto, igual que los estilos «doc/*» de Figma (la misma fuente que
+   el tema de Storybook en .storybook/preview.tsx). Roboto no es un token del sistema, que usa
+   Open Sans en los componentes. Los botones y campos de Storybook no heredan la fuente. */
+.sbdocs-content {
+  font-family: var(--doc-font-family);
+}
+
+.sbdocs-content :is(button, input, textarea, select):not(.btn) {
+  font-family: inherit;
 }
