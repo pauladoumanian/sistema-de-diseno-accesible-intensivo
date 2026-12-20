@@ -384,12 +384,7 @@
 }
 
 .cd-link-button__icon {
-  inline-size: var(--space-3);
-  block-size: auto;
   flex: none;
-}
-
-.cd-link-button__mark {
-  font-weight: var(--typography-body-sm-strong-font-weight);
-  letter-spacing: var(--font-letter-spacing-0);
+  block-size: var(--space-4);
+  inline-size: auto;
 }
