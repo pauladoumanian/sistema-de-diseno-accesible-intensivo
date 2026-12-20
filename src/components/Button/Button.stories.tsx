@@ -38,6 +38,49 @@ export const SecondaryDisabled = meta.story({
   },
 })
 
+// --- Size: una story por tamaño y variante (Large es Primary y Secondary de arriba) ---
+
+export const PrimaryMedium = meta.story({ args: { variant: 'primary', size: 'medium' } })
+export const PrimarySmall = meta.story({ args: { variant: 'primary', size: 'small' } })
+export const SecondaryMedium = meta.story({ args: { variant: 'secondary', size: 'medium' } })
+export const SecondarySmall = meta.story({ args: { variant: 'secondary', size: 'small' } })
+
+export const SmallFocus = meta.story({
+  args: { variant: 'primary', size: 'small' },
+  globals: { pseudo: { focusVisible: true } },
+})
+
+// Alto visible de cada tamaño, igual que en Figma (size/control/*).
+export const SizeHeights = meta.story({
+  render: (args) => (
+    <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-4)' }}>
+      <Button {...args} size="large" label="Large" />
+      <Button {...args} size="medium" label="Medium" />
+      <Button {...args} size="small" label="Small" />
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const height = (name: string) => canvas.getByRole('button', { name }).getBoundingClientRect().height
+    await expect(height('Large')).toBe(48)
+    await expect(height('Medium')).toBe(40)
+    await expect(height('Small')).toBe(32)
+  },
+})
+
+// Small se ve de 32 px, pero su área táctil mide 44 px de alto.
+export const TargetSizeSmall = meta.story({
+  args: { size: 'small' },
+  play: async ({ args, canvas, userEvent }) => {
+    const button = canvas.getByRole('button', { name: 'Continuar' })
+    // El área táctil (::before) mide size/target-min de alto.
+    await expect(getComputedStyle(button, '::before').blockSize).toBe('44px')
+    // Lo que se ve sigue siendo size/control/xs.
+    await expect(button.getBoundingClientRect().height).toBe(32)
+    await userEvent.click(button)
+    await expect(args.onClick).toHaveBeenCalledTimes(1)
+  },
+})
+
 // --- Matriz completa, para la documentación ---
 
 const states = [
@@ -67,6 +110,26 @@ export const Matrix = meta.story({
       focusVisible: '[data-cell="focus"] button',
     },
   },
+})
+
+const sizes = [
+  { key: 'large', label: 'Large' },
+  { key: 'medium', label: 'Medium' },
+  { key: 'small', label: 'Small' },
+] as const
+
+export const SizeMatrix = meta.story({
+  tags: ['!dev'],
+  render: (args) => (
+    <StateMatrix
+      caption="Button: tamaños"
+      columns={[...sizes]}
+      rows={(['primary', 'secondary'] as const).map((variant) => ({
+        label: variant === 'primary' ? 'Primary' : 'Secondary',
+        render: (size) => <Button {...args} variant={variant} size={size as (typeof sizes)[number]['key']} />,
+      }))}
+    />
+  ),
 })
 
 // --- Teclado: una story por fila del contrato (Button.a11y.ts) ---

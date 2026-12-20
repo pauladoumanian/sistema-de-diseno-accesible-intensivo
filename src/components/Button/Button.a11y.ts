@@ -32,7 +32,7 @@ export const contract: A11yContract = {
     { criterion: '2.1.1 Keyboard (A)', how: 'Se activa con Enter y con Space: lo da el <button> nativo.' },
     { criterion: '2.4.7 Focus Visible (AA)', how: 'Anillo de 2 px de border/focus con :focus-visible.' },
     { criterion: '2.5.3 Label in Name (A)', how: 'El nombre accesible es el texto visible o lo contiene.' },
-    { criterion: '2.5.8 Target Size (Minimum) (AA)', how: '48 px de alto: supera los 44 × 44 px del proyecto.' },
+    { criterion: '2.5.8 Target Size (Minimum) (AA)', how: 'Large mide 48 px de alto. Medium (40 px) y Small (32 px) se ven más bajos, pero su área táctil llega a 44 × 44 px, el mínimo del proyecto (más que los 24 × 24 px de la WCAG).' },
     { criterion: '4.1.2 Name, Role, Value (A)', how: '<button> nativo: rol, nombre y estado disabled sin ARIA.' },
   ],
   apgWarnings: [],
@@ -42,5 +42,6 @@ export const contract: A11yContract = {
     'Con zoom al 200 % y al 400 % el label no se corta ni se sale del button.',
     'En Windows con alto contraste (forced-colors) se ve el borde del button y el anillo de focus.',
     'Con espaciado de texto aumentado (WCAG 1.4.12) el label sigue entero.',
+    'En un móvil táctil, Medium y Small se pulsan bien tocando justo encima o debajo del borde, y su área táctil no se solapa con la de otro control cercano.',
   ],
 }

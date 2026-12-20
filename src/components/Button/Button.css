@@ -1,6 +1,7 @@
 /* Button. Solo tokens (ver AGENTS.md). Clases de la tarjeta Code de la ficha de Figma. */
 
 .btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -18,6 +19,38 @@
   letter-spacing: var(--typography-body-md-strong-letter-spacing);
   text-align: center;
   cursor: pointer;
+}
+
+/* Size. Large es el de por defecto (.btn). */
+.btn--medium {
+  gap: var(--space-2);
+  min-block-size: var(--size-control-sm);
+  padding: var(--space-2) var(--space-5);
+}
+
+.btn--small {
+  gap: var(--space-1);
+  min-block-size: var(--size-control-xs);
+  padding: var(--space-1) var(--space-4);
+  font-family: var(--typography-body-sm-strong-font-family);
+  font-weight: var(--typography-body-sm-strong-font-weight);
+  font-size: var(--typography-body-sm-strong-font-size);
+  line-height: var(--typography-body-sm-strong-line-height);
+  letter-spacing: var(--typography-body-sm-strong-letter-spacing);
+}
+
+/*
+ * Área táctil: Medium y Small se ven más bajos que size/target-min, pero el área que
+ * recibe el clic o el toque llega a 44 px de alto. El pseudo-elemento no tiene inset:
+ * como hijo absoluto de un flex centrado, queda centrado sobre el button.
+ */
+.btn--medium::before,
+.btn--small::before {
+  content: '';
+  position: absolute;
+  inline-size: 100%;
+  min-inline-size: var(--size-target-min);
+  block-size: var(--size-target-min);
 }
 
 /* Primary */
