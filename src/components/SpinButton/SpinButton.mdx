@@ -1,0 +1,186 @@
+import { Canvas, Controls, Meta, Source } from '@storybook/addon-docs/blocks'
+import * as SpinButtonStories from './SpinButton.stories'
+import { contract } from './SpinButton.a11y'
+import {
+  Anatomy,
+  AriaTable,
+  ContractList,
+  ContrastTable,
+  DocLinks,
+  DoDont,
+  KeyboardTable,
+  PatternNote,
+  WcagTable,
+} from '../docs/SpecBlocks'
+import { SpinButton } from './SpinButton'
+
+<Meta of={SpinButtonStories} />
+
+# Spin button
+
+Permite aumentar o disminuir un valor numérico sin escribirlo a mano. Úsalo cuando el rango de
+valores es corto y la persona se mueve pocos pasos desde un valor inicial: adultos, habitaciones,
+unidades. Para rangos muy amplios o datos complejos, usa un campo de texto, un slider o un
+selector específico.
+
+<DocLinks
+  figma="https://www.figma.com/design/iQsVtsnywiehO4ZO0g0xSk/?node-id=2207-18691"
+  apg="https://www.w3.org/WAI/ARIA/apg/patterns/spinbutton/"
+  pattern="Spinbutton"
+/>
+
+<div className="cd-playground">
+  <Canvas of={SpinButtonStories.Default} sourceState="none" />
+  <Controls of={SpinButtonStories.Default} />
+</div>
+
+Prueba los buttons − y +, o pulsa Tab y usa Arrow Up y Arrow Down con el campo.
+
+## Anatomy
+
+El Spin button está compuesto por tres partes.
+
+<Anatomy
+  markers={[
+    { x: '17%', y: '80%', side: 'bottom', length: 'var(--doc-space-9)' },
+    { x: '50%', y: '80%', side: 'bottom', length: 'var(--doc-space-9)' },
+    { x: '83%', y: '80%', side: 'bottom', length: 'var(--doc-space-9)' },
+  ]}
+  parts={[
+    {
+      name: 'Botón disminuir (−)',
+      description:
+        'Resta un paso. Área de 44 × 44 px (size/target-min) con un círculo de 32 px, borde border/accent y símbolo icon/accent. Se desactiva al llegar al mínimo. No entra en el orden de Tab.',
+    },
+    {
+      name: 'Valor',
+      description:
+        'Campo de texto con role="spinbutton" que muestra el número actual, en body/md. Es el único elemento que recibe el focus con Tab. Puede ser editable o solo lectura.',
+    },
+    {
+      name: 'Botón aumentar (+)',
+      description:
+        'Suma un paso. Mismas medidas que el botón disminuir. Se desactiva al llegar al máximo. No entra en el orden de Tab.',
+    },
+  ]}
+>
+  <SpinButton label="Adultos" value={2} min={0} max={8} />
+</Anatomy>
+
+## Layout and spacing
+
+Los buttons miden 44 × 44 px (size/target-min), aunque el círculo se vea de 32 px. Entre las tres
+partes hay un hueco de space/1 (4 px) y el valor ocupa como mínimo 24 px (space/6).
+
+## Behavior
+
+- **Incremento y decremento:** cada interacción con un button cambia el valor un paso (por defecto, 1), siempre dentro del mínimo y el máximo.
+- **Límites:** al llegar al mínimo o al máximo el componente no sigue bajando o subiendo, y el button correspondiente pasa a Disabled. El valor no da la vuelta.
+- **Edición directa (opcional):** si el valor es editable, se valida. Un número válido se aplica al escribirlo. Si queda fuera de rango, el campo se marca como no válido y, al salir de él, se corrige al límite más cercano, sin mensaje.
+- **Anuncio del cambio:** al pulsar − o +, el valor nuevo se anuncia a los lectores de pantalla sin mover el focus (la APG mantiene el focus en el campo).
+- **Pasos:** `step` es lo que suman los buttons y Arrow Up / Down. `largeStep` es lo que suman Page Up / Down (por defecto, cinco pasos).
+
+El valor se muestra en un campo de texto con `role="spinbutton"`, editable o solo lectura (`readOnly`),
+según el caso de uso.
+
+## States
+
+### Estados funcionales
+
+Con los límites del rango, el estado de los buttons cambia.
+
+<Canvas of={SpinButtonStories.Limits} />
+
+- **Enabled (sin restricción):** − y + activos (cursor pointer).
+- **Enabled (límite inferior):** − desactivado (cursor not-allowed), + activo.
+- **Enabled (límite superior):** + desactivado (cursor not-allowed), − activo.
+
+### Estados de interacción y feedback
+
+<Canvas of={SpinButtonStories.States} />
+
+- **Enabled:** estado normal, sin focus ni interacción.
+- **Focus-visible:** anillo de border/focus de 2 px alrededor de todo el componente cuando el campo tiene el focus con teclado.
+- **Hover / Pressed:** el fondo del círculo pasa a bg/subtle mientras se mantiene el cursor o el clic.
+- **Disabled:** buttons y campo desactivados, sin respuesta a ratón ni teclado y fuera del orden del focus.
+- **Error:** lo marca quien usa el componente con `error` cuando una regla externa invalida el valor, por ejemplo al menos 1 adulto por reserva: el campo admite 0, pero con 0 la reserva no es válida y el valor 0 da error. Escribir fuera de rango no lo activa con mensaje: se corrige solo al salir del campo. Anillo de feedback/error/content de 2 px y un mensaje explicativo debajo, enlazado con `aria-errormessage`.
+
+## Usage
+
+<DoDont
+  doExample={<SpinButton label="Adultos" defaultValue={2} min={0} max={8} />}
+  doText="Úsalo para un rango corto y acotado, donde la persona se mueve pocos pasos desde un valor inicial. Pon un label visible que diga qué se cuenta."
+  dontExample={<SpinButton label="Año de nacimiento" defaultValue={1990} min={1900} max={2026} />}
+  dontText="No lo uses para rangos muy amplios: llegar a un valor lejano a base de pasos cansa. Usa un campo de texto, un slider o un selector."
+/>
+
+## Accessibility & code
+
+<PatternNote contract={contract} />
+
+### Accessible name
+
+<p>{contract.accessibleName}</p>
+
+### Keyboard
+
+<KeyboardTable contract={contract} />
+
+### States
+
+<ContrastTable
+  rows={[
+    { part: 'Valor · Enabled', foreground: 'text/primary', background: 'bg/surface', kind: 'text' },
+    { part: 'Mensaje de error', foreground: 'feedback/error/content', background: 'bg/surface', kind: 'text' },
+    { part: 'Borde de los buttons · Enabled', foreground: 'border/accent', background: 'bg/surface', kind: 'non-text' },
+    { part: 'Símbolo de los buttons · Enabled', foreground: 'icon/accent', background: 'bg/surface', kind: 'non-text' },
+    { part: 'Símbolo de los buttons · Hover', foreground: 'icon/accent', background: 'bg/subtle', kind: 'non-text' },
+    { part: 'Anillo de Focus', foreground: 'border/focus', background: 'bg/surface', kind: 'non-text' },
+    { part: 'Anillo de Error', foreground: 'feedback/error/content', background: 'bg/surface', kind: 'non-text' },
+  ]}
+/>
+
+Disabled queda fuera de los criterios de contraste de la WCAG.
+
+#### Focus
+
+<ContractList contract={contract} list="focus" />
+
+### ARIA
+
+<AriaTable contract={contract} />
+
+### WCAG
+
+<WcagTable contract={contract} />
+
+### Decisiones
+
+<ContractList contract={contract} list="figmaDifferences" />
+
+### Code
+
+<Source
+  language="html"
+  code={`<label id="adultos">Adultos</label>
+<button type="button" tabindex="-1" aria-label="Disminuir Adultos" aria-controls="cantidad">
+  <svg aria-hidden="true">…</svg>
+</button>
+<input id="cantidad" type="text" role="spinbutton" inputmode="numeric"
+  aria-labelledby="adultos" aria-valuenow="2" aria-valuemin="0" aria-valuemax="8">
+<button type="button" tabindex="-1" aria-label="Aumentar Adultos" aria-controls="cantidad">
+  <svg aria-hidden="true">…</svg>
+</button>
+<span role="status"></span>`}
+/>
+
+Sigue el patrón Spinbutton de la APG: el campo lleva `role="spinbutton"` y mantiene `aria-valuenow`
+al cambiar. Los buttons llevan `tabindex="-1"` y `aria-label` con la acción y el label. En el mínimo y
+el máximo el button lleva `aria-disabled="true"`. `<input type="number">` solo vale si su aspecto
+encaja.
+
+### Pruebas manuales
+
+Lo que axe y los tests no comprueban. Repásalo antes de dar el componente por bueno.
+
+<ContractList contract={contract} list="manualChecks" />
