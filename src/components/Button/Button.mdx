@@ -1,4 +1,4 @@
-import { ArgTypes, Canvas, Meta, Source } from '@storybook/addon-docs/blocks'
+import { ArgTypes, Canvas, Controls, Meta, Source } from '@storybook/addon-docs/blocks'
 import * as ButtonStories from './Button.stories'
 import { contract } from './Button.a11y'
 import {
@@ -25,15 +25,20 @@ usa un enlace.
 [Patrón APG: Button](https://www.w3.org/WAI/ARIA/apg/patterns/button/)
 
 <Canvas of={ButtonStories.Primary} />
+<Controls of={ButtonStories.Primary} />
+
+## Variantes
+
+Dos variantes: Primary y Secondary. Propiedades de Figma: Variant, State y Label (texto del label).
+State no es una prop: los estados los da el navegador.
+
+### Primary
+
+<Canvas of={ButtonStories.Primary} />
+
+### Secondary
 
 <Canvas of={ButtonStories.Secondary} />
-
-## Variants
-
-Dos variantes, Primary y Secondary, cada una en cinco estados. Propiedades: Variant, State y Label
-(texto del label). State no es una prop: los estados los da el navegador.
-
-<Canvas of={ButtonStories.Variants} />
 
 ## Anatomy
 
@@ -128,3 +133,15 @@ Lo que axe y los tests no comprueban. Repásalo antes de dar el componente por b
 ## API
 
 <ArgTypes of={ButtonStories} />
+
+## Estados
+
+Enabled, Hover, Pressed, Focus y Disabled de cada variante.
+
+### Primary
+
+<Canvas of={ButtonStories.StatesPrimary} />
+
+### Secondary
+
+<Canvas of={ButtonStories.StatesSecondary} />

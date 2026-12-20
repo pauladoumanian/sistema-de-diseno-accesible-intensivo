@@ -1,6 +1,5 @@
 import preview from '../../../.storybook/preview'
 import { expect, fn } from 'storybook/test'
-import { StateMatrix } from '../docs/SpecBlocks'
 import { Button, type ButtonProps } from './Button'
 
 // Estado forzado desde los controles. State no es una prop de Button (los estados los da el
@@ -36,7 +35,7 @@ export const Secondary = meta.story({
 })
 
 // Disabled no recibe el focus ni el click: se comprueba, no se muestra aparte.
-// Los demás estados se ven en Variants (solo documentación).
+// Los demás estados se ven en la sección Estados de la documentación.
 export const Disabled = meta.story({
   tags: ['!dev'],
   args: { variant: 'primary', disabled: true },
@@ -49,35 +48,39 @@ export const Disabled = meta.story({
   },
 })
 
-// --- La matriz de Figma (Variant × State) en una sola story ---
+// --- Estados, para la sección Estados de la documentación (sin matriz: una fila por variante) ---
 
-const states = [
-  { key: 'enabled', label: 'Enabled' },
-  { key: 'hover', label: 'Hover' },
-  { key: 'pressed', label: 'Pressed' },
-  { key: 'focus', label: 'Focus' },
-  { key: 'disabled', label: 'Disabled' },
+const stateItems: { state: State; label: string }[] = [
+  { state: 'enabled', label: 'Enabled' },
+  { state: 'hover', label: 'Hover' },
+  { state: 'pressed', label: 'Pressed' },
+  { state: 'focus', label: 'Focus' },
 ]
 
-export const Variants = meta.story({
+const StatesRow = ({ variant, label }: { variant: 'primary' | 'secondary'; label: string }) => (
+  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-6)', alignItems: 'flex-end' }}>
+    {[...stateItems, { state: 'disabled' as const, label: 'Disabled' }].map((item) => (
+      <div key={item.state} style={{ display: 'grid', gap: 'var(--space-2)', justifyItems: 'start' }}>
+        <span>{item.label}</span>
+        <Button
+          label={label}
+          variant={variant}
+          disabled={item.state === 'disabled'}
+          className={item.state === 'enabled' || item.state === 'disabled' ? undefined : stateClass[item.state]}
+        />
+      </div>
+    ))}
+  </div>
+)
+
+export const StatesPrimary = meta.story({
   tags: ['!dev'],
-  render: (args) => (
-    <StateMatrix
-      caption="Button: variantes y estados"
-      columns={states}
-      rows={(['primary', 'secondary'] as const).map((variant) => ({
-        label: variant === 'primary' ? 'Primary' : 'Secondary',
-        render: (state) => <Button {...args} variant={variant} disabled={state === 'disabled'} />,
-      }))}
-    />
-  ),
-  globals: {
-    pseudo: {
-      hover: '[data-cell="hover"] button',
-      active: '[data-cell="pressed"] button',
-      focusVisible: '[data-cell="focus"] button',
-    },
-  },
+  render: (args) => <StatesRow variant="primary" label={args.label} />,
+})
+
+export const StatesSecondary = meta.story({
+  tags: ['!dev'],
+  render: (args) => <StatesRow variant="secondary" label={args.label} />,
 })
 
 // --- Teclado: una story por fila del contrato (Button.a11y.ts) ---
