@@ -390,9 +390,11 @@
   inline-size: auto;
 }
 
-/* Títulos de la documentación: los h2 van sin la línea divisoria de Storybook. */
+/* Títulos de la documentación: los h2 van sin la línea divisoria de Storybook y todos con el mismo
+   espacio por encima (40 px, el más generoso que había). */
 .sbdocs-content .sbdocs-h2.sbdocs-h2,
 .sbdocs-content h2:where(.sbdocs-h2, [id]) {
+  margin-block-start: var(--doc-space-8);
   border-block-end: none;
   padding-block-end: var(--doc-space-0);
 }
@@ -407,19 +409,29 @@
   letter-spacing: var(--doc-heading-letter-spacing);
 }
 
-/* Do y Don't: fondo verde y rojo muy suaves en toda la tarjeta. Los colores van a mano por
-   decisión de Paula: no hay tokens de fondo suave para correcto e incorrecto. */
-.cd-usage__card--do {
-  background: var(--doc-color-do-bg);
-}
-
+/* Do y Don't: el ejemplo va sobre blanco y el texto, sobre un verde o un rojo muy suaves. */
+.cd-usage__card--do,
 .cd-usage__card--dont {
-  background: var(--doc-color-dont-bg);
+  background: var(--doc-color-bg);
 }
 
 .cd-usage__card--do .cd-usage__scene,
 .cd-usage__card--dont .cd-usage__scene {
-  background: transparent;
+  background: var(--doc-color-bg);
+}
+
+.cd-usage__card--do .cd-usage__text,
+.cd-usage__card--dont .cd-usage__text {
+  flex: 1;
+  align-content: start;
+}
+
+.cd-usage__card--do .cd-usage__text {
+  background: var(--doc-color-do-bg);
+}
+
+.cd-usage__card--dont .cd-usage__text {
+  background: var(--doc-color-dont-bg);
 }
 
 /* Toda la documentación va en Roboto, igual que los estilos «doc/*» de Figma (la misma fuente que
