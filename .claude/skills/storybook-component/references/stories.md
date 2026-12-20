@@ -4,15 +4,18 @@ Las reglas generales de este Storybook salen de `npx storybook skills write-stor
 
 ## Qué stories hay que escribir
 
-| Story | Para qué | Cómo |
-|---|---|---|
-| Una por variante (`Primary`…) | Ver cada valor de la variante de Figma | `args`. El nombre exportado es el valor de Figma. |
-| Una por estado de la matriz (`Hover`, `Pressed`, `Focus`, `Disabled`, `Open`…) | Ver cada celda de la matriz de Figma y que axe la revise | Hover, Pressed y Focus con `globals.pseudo`; Disabled, Open y el resto con `args`. |
-| `Matrix` | La matriz completa para la documentación (sección Variants) | `render` con todas las combinaciones de variante y estado, como en la ficha. `tags: ['!dev']`. |
-| Una por fila de `keyboard` del contrato | Probar cada tecla | `play` que usa solo el teclado. El nombre exportado es el de `story` en el contrato. |
-| `AccessibleName` | Probar el nombre accesible | `play` que busca el elemento por su rol y su nombre. |
-| Casos de contenido (`LongLabel`…) | Texto largo, sin texto opcional, valores en el límite | `args`. Solo los que tengan sentido para el componente. |
-| Ejemplos de Usage (`UsageDo…`, `UsageDont…`) | Los escenarios Do y Don't de la documentación | `render` con el escenario. `tags: ['!dev']`. |
+**Pocas stories visibles.** La barra lateral enseña solo `Playground`, `Variants` y las stories de teclado. No hagas una story por variante, por estado ni por tamaño (`PrimaryHover`, `SecondaryDisabled`…): para eso está `Variants`, y axe revisa todas sus celdas de una vez.
+
+| Story | Visible | Para qué | Cómo |
+|---|---|---|---|
+| `Playground` | Sí | Una instancia con los controles de las props | `args` con la variante por defecto. La documentación la usa en `Canvas` y `Controls`. |
+| `Variants` | Sí | La matriz completa de Figma (sección Variants) | `render` con `StateMatrix`: variantes × estados, y un bloque por tamaño si el componente tiene `size`. Los estados con `globals.pseudo` apuntando a `data-cell`; Disabled y el resto con `args`. |
+| Una por fila de `keyboard` del contrato | Sí | Probar cada tecla (se ve en el panel Interactions) | `play` que usa solo el teclado. El nombre exportado es el de `story` en el contrato. |
+| `Disabled`, `AccessibleName` | No (`tags: ['!dev']`) | Probar el estado desactivado y el nombre accesible | `play` que busca el elemento por rol y nombre. |
+| Casos de contenido (`LongLabel`…) | No | Texto largo, sin texto opcional, valores en el límite | `args`. Solo los que tengan sentido para el componente. |
+| Ejemplos de Usage (`UsageDo…`, `UsageDont…`) | No | Los escenarios Do y Don't de la documentación | `render` con el escenario. |
+
+Con `tags: ['!dev']` la story sale de la barra lateral pero el CI sigue ejecutándola y la documentación puede mostrarla con `<Canvas of={...} />`.
 
 `npm run lint` comprueba que existe un `export const` para cada `story` del contrato.
 
@@ -22,22 +25,19 @@ Los nombres exportados van en inglés y en PascalCase (`KeyboardEnter`). Pon `na
 
 El addon `storybook-addon-pseudo-states` fuerza las pseudoclases del CSS, así una story enseña el Hover sin pasar el ratón y axe revisa el contraste de ese estado.
 
+Si un componente tiene un solo estado que necesita su propia story (un `Open` con `play`, por ejemplo), se fuerza igual:
+
 ```tsx
 export const Hover = meta.story({ globals: { pseudo: { hover: true } } })
-export const Pressed = meta.story({ globals: { pseudo: { active: true } } })
-export const Focus = meta.story({ globals: { pseudo: { focusVisible: true } } })
 ```
 
 **Siempre en `globals`, nunca en `parameters`.** Con `parameters.pseudo` el addon copia el estado a los globals compartidos y se queda pegado al cambiar de story (el anillo de Focus aparecía en todas, también en Disabled). Los `globals` de una story solo valen para ella.
 
-```tsx
-```
-
-En `Matrix`, cada celda lleva un atributo y el global apunta a él: `globals: { pseudo: { hover: '[data-cell="hover"]', active: '[data-cell="pressed"]', focusVisible: '[data-cell="focus"]' } }`.
+En `Variants`, cada celda lleva un atributo y el global apunta a él: `globals: { pseudo: { hover: '[data-cell="hover"]', active: '[data-cell="pressed"]', focusVisible: '[data-cell="focus"]' } }`.
 
 Si el componente se pinta fuera de `#storybook-root` (un `<dialog>` o un portal), añade `rootSelector: 'body'` dentro de `pseudo`.
 
-La story `Focus` solo enseña el anillo: que el focus llega de verdad con el teclado lo prueba la story de Tab.
+La celda Focus de `Variants` solo enseña el anillo: que el focus llega de verdad con el teclado lo prueba la story de Tab.
 
 ## Tests de teclado
 

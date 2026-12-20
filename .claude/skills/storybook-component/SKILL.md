@@ -9,7 +9,7 @@ El camino contrario a `/figma-component`: de la ficha y los maestros de Figma a 
 
 1. **Contrato de accesibilidad** (`<Nombre>.a11y.ts`): el patrón APG, el teclado, los roles, estados y propiedades ARIA y el focus. Se escribe **antes** que el código.
 2. **Componente** en `src/components/<Nombre>/`, con los nombres de Figma y solo tokens.
-3. **Stories**: una por variante y estado de la matriz de Figma, una por fila de teclado del contrato y sin fallos de axe.
+3. **Stories**: `Playground`, `Variants` (la matriz de Figma entera en una story) y una por fila de teclado del contrato, sin fallos de axe. Nada de una story por estado ni por tamaño.
 4. **Documentación**: una página MDX con la especificación del componente, igual que la ficha de Figma.
 5. **Una PR**, como dice `AGENTS.md`.
 
@@ -67,7 +67,7 @@ Sigue [componente.md](references/componente.md): estructura de carpetas, nombres
 
 ### 5. Escribe las stories
 
-Sigue [stories.md](references/stories.md): una story por variante y por estado, una story de teclado (`play`) por cada fila de `keyboard` del contrato y una para el nombre accesible. axe ya falla de verdad (`a11y.test: 'error'` en `.storybook/preview.tsx`).
+Sigue [stories.md](references/stories.md): `Playground` y `Variants` visibles, una story de teclado (`play`) visible por cada fila de `keyboard` del contrato, y las comprobaciones (`Disabled`, `AccessibleName`) ocultas con `tags: ['!dev']`. axe ya falla de verdad (`a11y.test: 'error'` en `.storybook/preview.tsx`).
 
 ### 6. Escribe la documentación
 

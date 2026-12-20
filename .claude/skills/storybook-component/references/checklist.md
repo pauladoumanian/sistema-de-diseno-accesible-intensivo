@@ -27,11 +27,10 @@ Pásala antes de abrir la PR. Si algo no se cumple, arréglalo o dilo en el resu
 
 ## Stories
 
-- [ ] Una story por variante y por cada celda de la matriz de Figma.
-- [ ] Hover, Pressed y Focus con `globals.pseudo`.
-- [ ] `Matrix` con la matriz completa.
-- [ ] Una story con `play` por cada tecla del contrato, solo con teclado, que comprueba el resultado.
-- [ ] `AccessibleName` busca por rol y nombre.
+- [ ] `Playground`: una sola instancia con controles. No hay una story por variante ni por estado.
+- [ ] `Variants`: la matriz completa de Figma en una story (variantes × estados, y un bloque por tamaño si hay `size`), con `globals.pseudo` apuntando a las celdas. Es visible.
+- [ ] Una story con `play` por cada tecla del contrato, solo con teclado, que comprueba el resultado. Son visibles.
+- [ ] Las comprobaciones sin interés visual (`Disabled`, `AccessibleName`, casos de contenido) llevan `tags: ['!dev']`; `AccessibleName` busca por rol y nombre.
 - [ ] axe no está desactivado en ningún sitio salvo, si acaso, una regla concreta en una story de Don't, con su comentario.
 
 ## Documentación

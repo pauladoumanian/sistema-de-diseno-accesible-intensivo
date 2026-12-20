@@ -8,14 +8,14 @@ const meta = preview.meta({
   args: { label: 'Continuar', onClick: fn() },
 })
 
-// --- Una story por celda de la matriz de Figma (Variant × State) ---
+// --- Visibles en la barra lateral: Playground, Variants y el teclado ---
 
-export const Primary = meta.story({ args: { variant: 'primary' } })
-export const PrimaryHover = meta.story({ args: { variant: 'primary' }, globals: { pseudo: { hover: true } } })
-export const PrimaryPressed = meta.story({ args: { variant: 'primary' }, globals: { pseudo: { active: true } } })
-export const PrimaryFocus = meta.story({ args: { variant: 'primary' }, globals: { pseudo: { focusVisible: true } } })
+export const Playground = meta.story({ args: { variant: 'primary' } })
 
-export const PrimaryDisabled = meta.story({
+// Disabled no recibe el focus ni el click: se comprueba, no se muestra aparte.
+// Los demás estados se ven en Variants.
+export const Disabled = meta.story({
+  tags: ['!dev'],
   args: { variant: 'primary', disabled: true },
   play: async ({ canvas, userEvent }) => {
     const button = canvas.getByRole('button', { name: 'Continuar' })
@@ -26,19 +26,7 @@ export const PrimaryDisabled = meta.story({
   },
 })
 
-export const Secondary = meta.story({ args: { variant: 'secondary' } })
-export const SecondaryHover = meta.story({ args: { variant: 'secondary' }, globals: { pseudo: { hover: true } } })
-export const SecondaryPressed = meta.story({ args: { variant: 'secondary' }, globals: { pseudo: { active: true } } })
-export const SecondaryFocus = meta.story({ args: { variant: 'secondary' }, globals: { pseudo: { focusVisible: true } } })
-
-export const SecondaryDisabled = meta.story({
-  args: { variant: 'secondary', disabled: true },
-  play: async ({ canvas }) => {
-    await expect(canvas.getByRole('button', { name: 'Continuar' })).toBeDisabled()
-  },
-})
-
-// --- Matriz completa, para la documentación ---
+// --- La matriz de Figma (Variant × State) en una sola story ---
 
 const states = [
   { key: 'enabled', label: 'Enabled' },
@@ -48,8 +36,7 @@ const states = [
   { key: 'disabled', label: 'Disabled' },
 ]
 
-export const Matrix = meta.story({
-  tags: ['!dev'],
+export const Variants = meta.story({
   render: (args) => (
     <StateMatrix
       caption="Button: variantes y estados"
@@ -108,12 +95,14 @@ export const KeyboardEnterSpace = meta.story({
 // --- Nombre accesible ---
 
 export const AccessibleName = meta.story({
+  tags: ['!dev'],
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('button', { name: 'Continuar' })).toBeVisible()
   },
 })
 
 export const HiddenText = meta.story({
+  tags: ['!dev'],
   args: { hiddenText: 'con la reserva' },
   play: async ({ canvas }) => {
     // El texto oculto amplía el nombre, que sigue empezando por el label visible (WCAG 2.5.3).
@@ -124,6 +113,7 @@ export const HiddenText = meta.story({
 // --- Contenido ---
 
 export const LongLabel = meta.story({
+  tags: ['!dev'],
   args: { label: 'Ver fechas disponibles para todas las habitaciones' },
 })
 

@@ -51,14 +51,14 @@ Si lleva a otra página, usa un enlace.
 [Ficha en Figma](https://www.figma.com/design/iQsVtsnywiehO4ZO0g0xSk/?node-id=2081-39045) ·
 [Patrón APG: Button](https://www.w3.org/WAI/ARIA/apg/patterns/button/)
 
-<Canvas of={ButtonStories.Primary} />
-<Controls of={ButtonStories.Primary} />
+<Canvas of={ButtonStories.Playground} />
+<Controls of={ButtonStories.Playground} />
 
 ## Variants
 
 Una variante, Primary, en cinco estados. Propiedades: Variant y Label.
 
-<Canvas of={ButtonStories.Matrix} />
+<Canvas of={ButtonStories.Variants} />
 
 ## Anatomy
 
