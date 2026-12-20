@@ -83,12 +83,12 @@ la página.
     {
       name: 'Title',
       description:
-        'Es el nombre accesible del drawer (aria-labelledby) y un heading. Estilo heading/md. Recibe el focus al abrir.',
+        'Es el nombre accesible del drawer (aria-labelledby) y un heading. Estilo heading/md.',
     },
     {
       name: 'Close button',
       description:
-        'Icon button de 44 × 44 px con el texto oculto «Cerrar». Icono en icon/secondary. Siempre visible: no dejes a nadie sin una forma clara de cerrar.',
+        'Icon button de 44 × 44 px con el texto oculto «Cerrar». Icono en icon/secondary. Recibe el focus al abrir. Siempre visible: no dejes a nadie sin una forma clara de cerrar.',
     },
     {
       name: 'Content',
@@ -172,7 +172,7 @@ para verlo entrar y salir.
 
 ### States
 
-El drawer no tiene estados visuales propios: está cerrado o abierto. Al abrir, el focus va al title y la página de detrás queda inerte y sin scroll. Al
+El drawer no tiene estados visuales propios: está cerrado o abierto. Al abrir, el focus va al button de cerrar y la página de detrás queda inerte y sin scroll. Al
 cambiar de paso, el focus pasa al title del paso. Al cerrar, el focus vuelve al button que lo abrió
 («Abrir drawer»). El scrim solo atenúa la página: no lleva información.
 
@@ -208,7 +208,7 @@ focus, cierra con Esc y vuelve inerte el resto de la página, así que `aria-mod
 usas un `div`, añade `role="dialog"` y `aria-modal="true"` y programa todo eso a mano.
 
 El title es un heading y `aria-labelledby` apunta a él. El button de cerrar lleva el texto oculto
-«Cerrar» y su icono, `aria-hidden`. Al abrir, el focus va al title; al cerrar, vuelve al button que lo
+«Cerrar» y su icono, `aria-hidden`. Al abrir, el focus va al button de cerrar; al cerrar, vuelve al button que lo
 abrió. La página de detrás queda sin scroll. Respeta `prefers-reduced-motion` en la animación de
 entrada y salida.
 

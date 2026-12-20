@@ -33,6 +33,7 @@ type DrawerPanelProps = {
   titleId: string
   title: string
   titleRef?: Ref<HTMLHeadingElement>
+  closeRef?: Ref<HTMLButtonElement>
   stepTitle?: string
   stepTitleRef?: Ref<HTMLHeadingElement>
   showClose?: boolean
@@ -41,14 +42,14 @@ type DrawerPanelProps = {
 }
 
 /** Lo que se ve dentro del drawer: header con title y button de cerrar, y el contenido del paso. */
-const DrawerPanel = ({ titleId, title, titleRef, stepTitle, stepTitleRef, showClose = true, onClose, children }: DrawerPanelProps) => (
+const DrawerPanel = ({ titleId, title, titleRef, closeRef, stepTitle, stepTitleRef, showClose = true, onClose, children }: DrawerPanelProps) => (
   <>
     <header className="drawer__header">
       <h2 id={titleId} ref={titleRef} tabIndex={-1} className="drawer__title">
         {title}
       </h2>
       {showClose && (
-        <button type="button" className="drawer__close" onClick={onClose}>
+        <button ref={closeRef} type="button" className="drawer__close" onClick={onClose}>
           <svg className="drawer__close-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
             <path
               d="M18.2197 4.71973C18.5126 4.42683 18.9874 4.42683 19.2803 4.71973C19.5506 4.99009 19.5715 5.41574 19.3428 5.70996L19.2803 5.78027L13.0605 12L19.2803 18.2197C19.5732 18.5126 19.5732 18.9874 19.2803 19.2803C19.0099 19.5506 18.5843 19.5715 18.29 19.3428L18.2197 19.2803L12 13.0605L5.78027 19.2803C5.48738 19.5732 5.01262 19.5732 4.71973 19.2803C4.44936 19.0099 4.42846 18.5843 4.65723 18.29L4.71973 18.2197L10.9395 12L4.71973 5.78027C4.42683 5.48738 4.42683 5.01262 4.71973 4.71973C4.99009 4.44936 5.41574 4.42846 5.70996 4.65723L5.78027 4.71973L12 10.9395L18.2197 4.71973Z"
@@ -73,7 +74,7 @@ const DrawerPanel = ({ titleId, title, titleRef, stepTitle, stepTitleRef, showCl
 /**
  * Panel modal que se desliza desde la derecha (desktop) o desde abajo (mobile) y deja la página
  * de detrás inerte. Es un `<dialog>` abierto con `showModal()`: el navegador da el rol, atrapa
- * el focus y bloquea lo de detrás; el componente lleva el focus al title, lo devuelve al button que
+ * el focus y bloquea lo de detrás; el componente lleva el focus al button de cerrar, lo devuelve al button que
  * lo abrió y anima la entrada y la salida.
  */
 export const Drawer = ({
@@ -95,6 +96,7 @@ export const Drawer = ({
   const titleId = useId()
   const dialogRef = useRef<HTMLDialogElement>(null)
   const titleRef = useRef<HTMLHeadingElement>(null)
+  const closeRef = useRef<HTMLButtonElement>(null)
   const stepTitleRef = useRef<HTMLHeadingElement>(null)
   const openerRef = useRef<HTMLElement | null>(null)
   const ownCloseRef = useRef(false)
@@ -134,7 +136,8 @@ export const Drawer = ({
       openerRef.current ??= document.activeElement instanceof HTMLElement ? document.activeElement : null
       dialog.removeAttribute('data-closing')
       dialog.showModal()
-      titleRef.current?.focus()
+      // El focus entra en el primer elemento enfocable: el button de cerrar. Sin él, en el title.
+      ;(closeRef.current ?? titleRef.current)?.focus()
     } else if (wanted && dialog.open) {
       // Se volvió a abrir mientras salía: cancela la salida.
       dialog.removeAttribute('data-closing')
@@ -238,6 +241,7 @@ export const Drawer = ({
         titleId={titleId}
         title={title}
         titleRef={titleRef}
+        closeRef={closeRef}
         stepTitle={stepTitle}
         stepTitleRef={stepTitleRef}
         showClose={showClose}

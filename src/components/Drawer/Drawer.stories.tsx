@@ -91,18 +91,15 @@ export const Teclado = meta.story({
     const trigger = canvas.getByRole('button', { name: TRIGGER })
     const closed = () => expect(canvas.queryByRole('dialog')).not.toBeInTheDocument()
 
-    // Tab lleva el focus al button que abre el drawer; Enter lo abre y el focus va al title.
+    // Tab lleva el focus al button que abre el drawer; Enter lo abre y el focus va al button de cerrar.
     await userEvent.tab()
     await expect(trigger).toHaveFocus()
     await userEvent.keyboard('{Enter}')
     const dialog = await canvas.findByRole('dialog', { name: 'Disponibilidad' })
-    const title = canvas.getByRole('heading', { name: 'Disponibilidad' })
-    await waitFor(() => expect(title).toHaveFocus())
+    const close = canvas.getByRole('button', { name: 'Cerrar' })
+    await waitFor(() => expect(close).toHaveFocus())
 
     // Tab recorre solo los elementos del drawer: con un único elemento, el focus no sale de él.
-    const close = canvas.getByRole('button', { name: 'Cerrar' })
-    await userEvent.tab()
-    await expect(close).toHaveFocus()
     await userEvent.tab()
     await expect(close).toHaveFocus()
 
@@ -119,15 +116,14 @@ export const Teclado = meta.story({
     // Enter y Space activan el button de cerrar y el focus vuelve otra vez al button que lo abrió.
     await userEvent.keyboard('{Enter}')
     await canvas.findByRole('dialog', { name: 'Disponibilidad' })
-    await userEvent.tab()
-    await expect(canvas.getByRole('button', { name: 'Cerrar' })).toHaveFocus()
+    await waitFor(() => expect(canvas.getByRole('button', { name: 'Cerrar' })).toHaveFocus())
     await userEvent.keyboard('{Enter}')
     await waitFor(closed)
     await waitFor(() => expect(trigger).toHaveFocus())
 
     await userEvent.keyboard('[Space]')
     await canvas.findByRole('dialog', { name: 'Disponibilidad' })
-    await userEvent.tab()
+    await waitFor(() => expect(canvas.getByRole('button', { name: 'Cerrar' })).toHaveFocus())
     await userEvent.keyboard('[Space]')
     await waitFor(closed)
     await waitFor(() => expect(trigger).toHaveFocus())
@@ -151,9 +147,9 @@ export const InitialFocus = meta.story({
   tags: ['!dev'],
   args: { defaultOpen: true },
   play: async ({ canvas }) => {
-    // Al abrir, el focus va al title, no al primer button.
+    // Al abrir, el focus va al button de cerrar, el primer elemento enfocable.
     await canvas.findByRole('dialog', { name: 'Disponibilidad' })
-    await waitFor(() => expect(canvas.getByRole('heading', { name: 'Disponibilidad' })).toHaveFocus())
+    await waitFor(() => expect(canvas.getByRole('button', { name: 'Cerrar' })).toHaveFocus())
   },
 })
 
@@ -172,6 +168,8 @@ export const WithoutClose = meta.story({
   play: async ({ canvas }) => {
     await canvas.findByRole('dialog', { name: 'Disponibilidad' })
     await expect(canvas.queryByRole('button', { name: 'Cerrar' })).not.toBeInTheDocument()
+    // Sin button de cerrar, el focus va al title.
+    await waitFor(() => expect(canvas.getByRole('heading', { name: 'Disponibilidad' })).toHaveFocus())
   },
 })
 

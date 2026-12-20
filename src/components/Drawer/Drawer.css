@@ -102,19 +102,11 @@ html:has(.drawer:modal) {
 }
 
 /* Focus: el anillo estándar, solo con teclado. Con outline se ve también en forced-colors. */
-.drawer__close:focus-visible {
+.drawer__close:focus-visible,
+.drawer .drawer__title:focus-visible,
+.drawer .drawer__step-title:focus-visible {
   outline: var(--border-width-2) solid var(--color-border-focus);
   outline-offset: var(--border-width-2);
-}
-
-/*
- * El title y el title del paso no son interactivos: reciben el focus por código (tabindex="-1")
- * para que el lector de pantalla los anuncie, pero no se pueden tabular ni activar, así que
- * no llevan anillo de focus.
- */
-.drawer .drawer__title:focus,
-.drawer .drawer__step-title:focus {
-  outline: none;
 }
 
 .drawer__close-icon {
