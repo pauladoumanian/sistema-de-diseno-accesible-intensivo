@@ -1,6 +1,6 @@
 # Componente maestro
 
-Reglas sacadas de los maestros que ya existen en la página Componentes: Button, Icon button, Stepper button, Stepper, Occupancy row, Occupancy trigger, Occupancy panel, Occupancy selector, Drawer slot y Drawer.
+Reglas sacadas de los maestros que ya existen en la página Componentes: Button, Icon button, Stepper button, Stepper, Occupancy row, Occupancy trigger, Occupancy panel, Occupancy selector, Drawer slot, Drawer content, Drawer, Slider thumb y Slider.
 
 ## Dónde va
 
@@ -25,9 +25,9 @@ Nunca dejes `Property 1` ni nombres por defecto (`Frame 12`, `Rectangle`). Los n
 ## Estados
 
 - **Interactivo y simple** (como un button): `State = Enabled | Hover | Pressed | Focus | Disabled`. Quita `Pressed` si no cambia nada respecto a Hover (Icon button y Stepper button no lo tienen).
-- **Disclosure / desplegable**: `State = Enabled | Hover | Open | Disabled` en el trigger, y `State = Closed | Open` en el compuesto. `Open` = expanded y con focus.
+- **Disclosure / desplegable**: `State = Enabled | Open | Disabled` en el trigger (el Occupancy trigger no tiene Hover), y `State = Closed | Open` en el compuesto. `Open` = expanded y con focus.
 - **Con límites**: una propiedad de variante aparte (`Limit = None | Min | Max`). En el límite, el control correspondiente queda `Disabled`.
-- **Con tipos**: `Type` delante de `State` (`Type=Primary, State=Hover`).
+- **Con tipos**: `Type` delante de `State` (`Type=Primary, State=Hover`; el Button tiene `Type = Primary | Secondary`).
 - Las variantes se nombran `Propiedad=Valor, Propiedad=Valor`, en el orden en que se declaran las propiedades.
 
 ## Construcción
@@ -49,17 +49,23 @@ Nunca dejes `Property 1` ni nombres por defecto (`Frame 12`, `Rectangle`). Los n
 
 Enlaza los fills y strokes a la colección «Color». Patrones que ya se usan:
 
+Leídos de los maestros de la página Componentes. Los nombres son los de la colección «Color», que son también los del código (`color/bg/action` → `--color-bg-action`).
+
 | Parte | Enabled | Hover | Pressed / Open | Focus | Disabled |
 |---|---|---|---|---|---|
-| Fondo de acción principal | `color/action/primary/bg` | `…/bg-hover` | `…/bg-pressed` | `…/bg` + anillo | `color/bg/disabled` |
-| Texto sobre acción principal | `color/action/primary/text` | = | = | = | `color/text/disabled` |
-| Campo / trigger | fill `color/bg/surface`, borde `color/border/strong` | borde `color/border/hover` | borde `color/border/focus` | — | fill `color/bg/disabled`, borde `color/border/default` |
-| Botón secundario o de icono | `color/bg/surface` o sin fill | fill `color/bg/hover` | — | `color/bg/surface` + anillo | — |
-| Control con borde (stepper) | borde `color/border/interactive` | fill `color/bg/hover` | — | anillo | borde `color/border/default` |
-| Iconos | `color/icon/secondary` o `color/icon/interactive` | `color/icon/primary` | `color/icon/interactive` | `color/icon/primary` | `color/icon/disabled` |
-| Label / valor | `color/text/secondary` / `color/text/primary` | = | label `color/text/link` | = | `color/text/disabled` |
+| Button Primary: fondo | `color/bg/action` | `color/bg/action-hover` | `color/bg/action-pressed` | `color/bg/action` + anillo | `color/bg/disabled` |
+| Button Primary: label | `color/text/inverse` | = | = | = | `color/text/disabled` |
+| Button Secondary: fondo y borde | fill `color/bg/action-secondary`, borde `color/border/action` | fill `color/bg/action-secondary-hover` | fill `color/bg/action-secondary-hover` | fill `color/bg/action-secondary` + anillo | borde `color/border/disabled` |
+| Button Secondary: label | `color/text/action` | = | = | = | `color/text/disabled` |
+| Campo / trigger | fill `color/bg/surface`, borde `color/border/strong` | — | (Open) borde `color/border/focus` | — | fill `color/bg/disabled`, borde `color/border/default` |
+| Label / valor del trigger | `color/text/secondary` / `color/text/primary` | — | (Open) label `color/text/accent` | — | `color/text/disabled` |
+| Icon button | sin fill | fill `color/bg/subtle` | — | fill `color/bg/surface` + anillo | — |
+| Control con borde (stepper) | fill `color/bg/surface`, borde `color/border/accent` | fill `color/bg/subtle` | — | anillo | borde `color/border/default` |
+| Iconos | `color/icon/secondary` (icon button, trigger) o `color/icon/accent` (stepper) | `color/icon/primary` | (Open) `color/icon/accent` | `color/icon/primary` | `color/icon/disabled` |
 
-Si necesitas un color que no está en «Color», **pregunta**. No uses primitivos (`Primitivos` está oculta a propósito).
+Un «—» significa que ese maestro no tiene ese estado. Si los maestros cambian, manda Figma: vuelve a leerlos y actualiza esta tabla.
+
+Si necesitas un color que no está en «Color», **pregunta**. No uses primitivos: la colección `Primitivos` no tiene ámbitos, así que no sale en los selectores de Figma, y es a propósito.
 
 ### Tipografía
 
@@ -74,13 +80,23 @@ Es el anillo estándar del Button `State=Focus`: dos `DROP_SHADOW` sin desenfoqu
 - Alto mínimo de un control: 44 px. Button mide 48, el trigger 56, y Icon button y Stepper button 44 × 44.
 - Si el elemento visible es más pequeño (el círculo de 32 px del stepper), va centrado dentro de un área de 44 × 44 sin fill.
 
-### Radios
+### Radios y bordes
 
-En el repo los radios todavía son «propuesta». En Figma hay dos variables, `border-radius/small` y `border-radius/medium` (scope CORNER_RADIUS), que vienen de la **librería externa «Tokens»**, no de este archivo.
+Están en la colección local **«Radios y bordes»**, con los mismos nombres y valores que en el código:
 
-1. Si el radio que necesitas coincide con el de una de esas variables, enlázalo. Para obtener la variable, busca un nodo que ya la tenga enlazada (por ejemplo `topLeftRadius` en las variantes de Occupancy trigger o en Drawer content), lee su `boundVariables` y usa `getVariableByIdAsync`.
-2. Pills y círculos (radio ≥ la mitad del alto: 100 en Button, 200 en Circle, 22 en Icon button) se escriben a mano. Así es como están.
-3. Cualquier otro valor se escribe a mano y **se avisa en el resumen final**.
+| Variable | Valor | Ámbito | Uso en los maestros |
+|---|---|---|---|
+| `radius/0` | 0 | CORNER_RADIUS | Esquinas rectas. |
+| `radius/4` | 4 | CORNER_RADIUS | — |
+| `radius/8` | 8 | CORNER_RADIUS | Occupancy trigger y `Field box` de Drawer content. |
+| `radius/12` | 12 | CORNER_RADIUS | — |
+| `radius/full` | 9999 | CORNER_RADIUS | Pills y círculos: Button, Icon button, `Circle` del Stepper button y del panel, `Handle` del Slider thumb. |
+| `border-width/1` | 1 | STROKE_FLOAT | Bordes de campos y controles. |
+| `border-width/2` | 2 | STROKE_FLOAT | Bordes gruesos. El anillo de focus no es un borde: son effects. |
+
+1. Enlaza el radio con `setBoundVariable('topLeftRadius', v)` (y las otras tres esquinas) y el grosor del trazo con `setBoundVariable('strokeWeight', v)` o los cuatro `stroke*Weight`.
+2. Pills y círculos van a `radius/full`, no a un número a mano.
+3. Si un radio o un grosor no está en la tabla, no lo inventes: escríbelo a mano y **avísalo en el resumen final**. Hoy solo quedan sin enlazar el `Track` y el `Fill` del Slider (2 px, que no está en la escala).
 
 ### Description
 

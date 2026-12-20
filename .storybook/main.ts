@@ -2,14 +2,25 @@ import { defineMain } from '@storybook/react-vite/node';
 
 export default defineMain({
   "stories": [
-    "../src/**/*.mdx",
-    "../src/**/*.stories.@(js|jsx|mjs|ts|tsx)"
+    // Fundamentos: rutas desde src/, así los títulos y los ids no cambian.
+    {
+      "directory": "../src",
+      "files": "foundations/**/*.@(mdx|stories.@(js|jsx|mjs|ts|tsx))"
+    },
+    // Cada componente sale en la barra lateral como «Componentes/<Nombre>».
+    {
+      "directory": "../src/components",
+      "titlePrefix": "Componentes",
+      "files": "**/*.@(mdx|stories.@(js|jsx|mjs|ts|tsx))"
+    }
   ],
   "addons": [
     "@chromatic-com/storybook",
     "@storybook/addon-vitest",
     "@storybook/addon-a11y",
-    "@storybook/addon-docs"
+    "@storybook/addon-docs",
+    // Fuerza :hover, :active y :focus-visible para enseñar los estados de Figma en las stories.
+    "storybook-addon-pseudo-states"
   ],
   "framework": "@storybook/react-vite",
   // public/ aporta el favicon; static/ las dos fuentes Roboto de la interfaz de Storybook.

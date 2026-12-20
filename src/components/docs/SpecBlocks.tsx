@@ -1,0 +1,340 @@
+// Bloques para la documentación de los componentes (<Nombre>.mdx).
+// Reproducen las secciones de la ficha de Figma: Variants, Anatomy, Usage y
+// Accessibility & code. Solo usan tokens (ver AGENTS.md): los estilos están en spec.css.
+import type { ReactNode } from 'react'
+import { Fragment } from 'react'
+import { ContrastBadge } from '../../foundations/components/DocBlocks'
+import { contrastRatio, findToken, resolveValue } from '../../foundations/components/tokens'
+import type { A11yContract } from './contract'
+import '../../foundations/components/foundations.css'
+import './spec.css'
+
+// --- Variants ---
+
+export type MatrixColumn = {
+  /** Valor de `data-cell` de cada celda, para apuntar a ella con `parameters.pseudo`. */
+  key: string
+  /** Estado o valor, como en Figma: «Enabled», «Hover»… */
+  label: string
+}
+
+export type MatrixRow = {
+  /** Variante, como en Figma: «Primary». */
+  label: string
+  /** Lo que va en la celda de cada columna. */
+  render: (column: string) => ReactNode
+}
+
+export type StateMatrixProps = {
+  /** Qué enseña la matriz: «Button: variantes y estados». */
+  caption: string
+  columns: MatrixColumn[]
+  rows: MatrixRow[]
+}
+
+/** Matriz de variantes y estados, como la de la ficha de Figma. Una instancia por celda. */
+export const StateMatrix = ({ caption, columns, rows }: StateMatrixProps) => (
+  <div className="fd-table-wrap">
+    <table className="cd-matrix">
+      <caption className="cd-visually-hidden">{caption}</caption>
+      <thead>
+        <tr>
+          <td />
+          {columns.map((c) => (
+            <th key={c.key} scope="col">
+              {c.label}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((row) => (
+          <tr key={row.label}>
+            <th scope="row">{row.label}</th>
+            {columns.map((c) => (
+              <td key={c.key}>
+                <div className="cd-matrix__cell" data-cell={c.key}>
+                  {row.render(c.key)}
+                </div>
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+)
+
+// --- Anatomy ---
+
+export type AnatomyPart = {
+  /** Nombre de la parte, igual que la capa de Figma: «Label», «Container», «Focus ring». */
+  name: string
+  /** Qué es, su medida o su token y el motivo de accesibilidad. */
+  description: string
+}
+
+export type AnatomyProps = {
+  /** El componente en su estado más completo (Focus u Open). */
+  children: ReactNode
+  parts: AnatomyPart[]
+}
+
+/** Anatomía: el componente y la leyenda numerada de sus partes. */
+export const Anatomy = ({ children, parts }: AnatomyProps) => (
+  <div className="cd-anatomy">
+    <div className="cd-anatomy__canvas">{children}</div>
+    <ol className="cd-anatomy__legend">
+      {parts.map((part, i) => (
+        <li key={part.name}>
+          <span className="cd-marker" aria-hidden="true">
+            {i + 1}
+          </span>
+          <span className="fd-cell-stack">
+            <strong>{part.name}</strong>
+            <span className="fd-muted">{part.description}</span>
+          </span>
+        </li>
+      ))}
+    </ol>
+  </div>
+)
+
+// --- Usage ---
+
+export type DoDontProps = {
+  /** Escenario correcto, con el componente de verdad. */
+  doExample: ReactNode
+  /** La regla en positivo, concreta. */
+  doText: string
+  /** Escenario que muestra el error. */
+  dontExample: ReactNode
+  /** El error y a quién perjudica. */
+  dontText: string
+}
+
+/** Pareja de tarjetas Do y Don't, como en la sección Usage de la ficha. */
+export const DoDont = ({ doExample, doText, dontExample, dontText }: DoDontProps) => (
+  <div className="cd-usage">
+    <UsageCard kind="do" example={doExample} text={doText} />
+    <UsageCard kind="dont" example={dontExample} text={dontText} />
+  </div>
+)
+
+const UsageCard = ({ kind, example, text }: { kind: 'do' | 'dont'; example: ReactNode; text: string }) => (
+  <figure className="cd-usage__card">
+    <div className="cd-usage__scene">{example}</div>
+    <figcaption className="cd-usage__text">
+      {/* El color no va solo: el símbolo y la palabra dicen si es correcto. */}
+      <strong className={`cd-usage__label cd-usage__label--${kind}`}>
+        <span aria-hidden="true">{kind === 'do' ? '✓' : '✕'}</span> {kind === 'do' ? 'Do' : "Don't"}
+      </strong>
+      <span>{text}</span>
+    </figcaption>
+  </figure>
+)
+
+// --- Accessibility & code ---
+
+export type ContractProps = {
+  contract: A11yContract
+}
+
+/** Patrón de la APG, elemento HTML y avisos de la APG. */
+export const PatternNote = ({ contract }: ContractProps) => (
+  <div className="cd-pattern">
+    <dl className="cd-pattern__facts">
+      <div>
+        <dt>Patrón APG</dt>
+        <dd>
+          {contract.pattern ? (
+            <a href={contract.pattern.url}>{contract.pattern.name}</a>
+          ) : (
+            <>Sin patrón APG. {contract.noPatternReason}</>
+          )}
+        </dd>
+      </div>
+      <div>
+        <dt>Elemento</dt>
+        <dd>
+          <code>{contract.element}</code>
+        </dd>
+      </div>
+    </dl>
+    {contract.apgWarnings.length > 0 && (
+      <div className="cd-callout cd-callout--warning">
+        <strong>Avisos de la APG</strong>
+        <ul>
+          {contract.apgWarnings.map((w) => (
+            <li key={w}>{w}</li>
+          ))}
+        </ul>
+      </div>
+    )}
+  </div>
+)
+
+/** «Shift + Tab» → Shift + Tab con cada tecla en su <kbd>; «/» separa alternativas. */
+const Keys = ({ keys }: { keys: string }) => (
+  <span className="cd-keys">
+    {keys.split(' / ').map((alt, i) => (
+      <Fragment key={alt}>
+        {i > 0 && <span className="fd-muted"> o </span>}
+        {alt.split(' + ').map((k, j) => (
+          <Fragment key={k}>
+            {j > 0 && ' + '}
+            <kbd className="cd-kbd">{k}</kbd>
+          </Fragment>
+        ))}
+      </Fragment>
+    ))}
+  </span>
+)
+
+/** Tabla de teclado del contrato. Cada fila tiene su test en las stories. */
+export const KeyboardTable = ({ contract }: ContractProps) =>
+  contract.keyboard.length === 0 ? (
+    <p className="fd-muted">No recibe el focus: no tiene interacción con teclado.</p>
+  ) : (
+    <div className="fd-table-wrap">
+      <table className="fd-table">
+        <caption className="cd-visually-hidden">Teclado de {contract.component}</caption>
+        <thead>
+          <tr>
+            <th scope="col">Tecla</th>
+            <th scope="col">Acción</th>
+            <th scope="col">Test</th>
+          </tr>
+        </thead>
+        <tbody>
+          {contract.keyboard.map((k) => (
+            <tr key={k.keys}>
+              <th scope="row">
+                <Keys keys={k.keys} />
+                {k.optional && <span className="cd-tag">Opcional en la APG</span>}
+              </th>
+              <td>{k.action}</td>
+              <td>
+                <code>{k.story}</code>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+
+/** Roles, estados y propiedades ARIA del contrato. */
+export const AriaTable = ({ contract }: ContractProps) => (
+  <div className="fd-table-wrap">
+    <table className="fd-table">
+      <caption className="cd-visually-hidden">Roles, estados y propiedades de {contract.component}</caption>
+      <thead>
+        <tr>
+          <th scope="col">Atributo</th>
+          <th scope="col">Elemento</th>
+          <th scope="col">Valor</th>
+        </tr>
+      </thead>
+      <tbody>
+        {contract.aria.map((a) => (
+          <tr key={`${a.element}-${a.attribute}`}>
+            <th scope="row">
+              <code>{a.attribute}</code>
+            </th>
+            <td>{a.element}</td>
+            <td>{a.value}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+)
+
+/** Criterios WCAG que aplican y cómo se cumplen. */
+export const WcagTable = ({ contract }: ContractProps) => (
+  <div className="fd-table-wrap">
+    <table className="fd-table">
+      <caption className="cd-visually-hidden">Criterios WCAG de {contract.component}</caption>
+      <thead>
+        <tr>
+          <th scope="col">Criterio</th>
+          <th scope="col">Cómo se cumple</th>
+        </tr>
+      </thead>
+      <tbody>
+        {contract.wcag.map((w) => (
+          <tr key={w.criterion}>
+            <th scope="row">{w.criterion}</th>
+            <td>{w.how}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+)
+
+export type ContractListProps = ContractProps & {
+  /** Qué lista del contrato: focus, figmaDifferences o manualChecks. */
+  list: 'focus' | 'figmaDifferences' | 'manualChecks'
+}
+
+/** Una de las listas del contrato. Las pruebas manuales salen como casillas para repasar. */
+export const ContractList = ({ contract, list }: ContractListProps) => {
+  const items = contract[list]
+  if (items.length === 0) return <p className="fd-muted">Ninguna.</p>
+  return (
+    <ul className={list === 'manualChecks' ? 'cd-list cd-list--checks' : 'cd-list'}>
+      {items.map((item) => (
+        <li key={item}>{item}</li>
+      ))}
+    </ul>
+  )
+}
+
+export type ContrastRow = {
+  /** Parte y estado: «Label · Enabled». */
+  part: string
+  /** Token del texto o del elemento, con el nombre de Figma: «text/inverse». */
+  foreground: string
+  /** Token del fondo: «bg/action». */
+  background: string
+  /** Texto (4.5:1) o elemento gráfico, borde o focus (3:1). */
+  kind: 'text' | 'non-text'
+}
+
+/** Contrastes de cada parte en cada estado, calculados con los valores de los tokens. */
+export const ContrastTable = ({ rows }: { rows: ContrastRow[] }) => (
+  <div className="fd-table-wrap">
+    <table className="fd-table">
+      <caption className="cd-visually-hidden">Contrastes</caption>
+      <thead>
+        <tr>
+          <th scope="col">Parte y estado</th>
+          <th scope="col">Color</th>
+          <th scope="col">Fondo</th>
+          <th scope="col">Contraste</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr key={r.part}>
+            <th scope="row">{r.part}</th>
+            <td>
+              <code>{r.foreground}</code>
+            </td>
+            <td>
+              <code>{r.background}</code>
+            </td>
+            <td>
+              <ContrastBadge
+                kind={r.kind}
+                ratio={contrastRatio(resolveValue(findToken(r.foreground)), resolveValue(findToken(r.background)))}
+              />
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+)

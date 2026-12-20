@@ -217,13 +217,6 @@
   border: var(--fd-measure) solid var(--color-border-strong);
 }
 
-.fd-proposal {
-  padding: var(--space-3) var(--space-4);
-  border-inline-start: var(--border-width-2) solid var(--color-badge-purple-text);
-  background: var(--color-badge-purple-bg);
-  color: var(--color-badge-purple-text);
-}
-
 /* Tipografía */
 .fd-type-primitives {
   display: grid;

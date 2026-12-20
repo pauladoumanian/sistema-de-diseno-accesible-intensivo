@@ -1,0 +1,23 @@
+name: Stories
+
+# Barrera de accesibilidad para cualquier agente o persona: un PR cuyas stories
+# fallan (un play de teclado que no funciona o un fallo de axe) no pasa.
+# axe falla de verdad porque .storybook/preview.tsx tiene `a11y.test: 'error'`.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  stories:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run tokens
+      - run: npx vitest run --project=storybook

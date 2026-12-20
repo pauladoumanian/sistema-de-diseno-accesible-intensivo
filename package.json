@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "lint": "npm run lint:js && npm run lint:css",
+    "lint": "npm run lint:js && npm run lint:css && npm run lint:a11y",
     "preview": "vite preview",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
@@ -16,7 +16,8 @@
     "prebuild": "npm run tokens",
     "predev": "npm run tokens",
     "lint:js": "oxlint",
-    "lint:css": "stylelint \"**/*.css\""
+    "lint:css": "stylelint \"**/*.css\"",
+    "lint:a11y": "node scripts/lint/check-a11y-contracts.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",
@@ -33,6 +34,7 @@
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
+    "@typescript/native": "npm:typescript@~7.0.2",
     "@vitejs/plugin-react": "^6.3.0",
     "@vitest/browser-playwright": "latest",
     "@vitest/coverage-v8": "latest",
@@ -41,8 +43,9 @@
     "postcss-value-parser": "^4.2.0",
     "react-docgen": "^8.0.2",
     "storybook": "^11.0.5",
+    "storybook-addon-pseudo-states": "11.0.5",
     "stylelint": "^18.2.0",
-    "typescript": "~7.0.2",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
     "vite": "^8.4.0",
     "vitest": "latest"
   }

@@ -1,0 +1,62 @@
+# Checklist final
+
+Pásala antes de abrir la PR. Si algo no se cumple, arréglalo o dilo en el resumen: nunca lo escondas.
+
+## Contrato (APG)
+
+- [ ] Has leído la página del patrón en la APG en esta sesión (no de memoria) y su ejemplo más cercano.
+- [ ] `<Nombre>.a11y.ts` existe y se escribió antes que el componente.
+- [ ] Tiene todas las teclas obligatorias de la APG, y las opcionales solo si están en la ficha de Figma.
+- [ ] Tiene cada rol, estado y propiedad ARIA, con su elemento y sus valores.
+- [ ] Dice a dónde va el focus en cada cambio (abrir, cerrar, borrar, deshabilitar).
+- [ ] Los avisos de la APG están en `apgWarnings` y en `manualChecks`.
+- [ ] Las diferencias con Figma se preguntaron y están en `figmaDifferences`.
+
+## Componente
+
+- [ ] Elemento nativo siempre que existe, y sin ARIA que repita lo que ya da.
+- [ ] Cada fila del contrato está en el código: teclas, `aria-*` y manejo del focus.
+- [ ] Props con los nombres de Figma en camelCase (la tabla de [componente.md](componente.md#props)), con JSDoc.
+- [ ] Ningún estado de interacción (Hover, Pressed, Focus) es una prop.
+- [ ] CSS solo con tokens. Si faltaba alguno, se ha preguntado.
+- [ ] `:focus-visible` con el anillo estándar en todo lo que recibe el focus.
+- [ ] Touch target de 44 × 44 px o más.
+- [ ] Sin alturas fijas en contenedores de texto; propiedades lógicas.
+- [ ] `prefers-reduced-motion` si hay animaciones, y `forced-colors` si un estado se ve solo con fondos o sombras.
+- [ ] Las piezas que ya existían se importan, no se rehacen.
+
+## Stories
+
+- [ ] Una story por variante y por cada celda de la matriz de Figma.
+- [ ] Hover, Pressed y Focus con `parameters.pseudo`.
+- [ ] `Matrix` con la matriz completa.
+- [ ] Una story con `play` por cada tecla del contrato, solo con teclado, que comprueba el resultado.
+- [ ] `AccessibleName` busca por rol y nombre.
+- [ ] axe no está desactivado en ningún sitio salvo, si acaso, una regla concreta en una story de Don't, con su comentario.
+
+## Documentación
+
+- [ ] Secciones en el orden de la ficha: Cabecera, Variants, (piezas), Anatomy, Usage, Accessibility & code, API.
+- [ ] Enlaces a la ficha de Figma y al patrón APG.
+- [ ] Teclado y ARIA salen del contrato; los contrastes se calculan con `ContrastTable`.
+- [ ] Todos los contrastes cumplen, o el que no cumple está en el resumen.
+- [ ] Do y Don't con el componente real; el Don't muestra el error.
+- [ ] Pruebas manuales al final de Accessibility & code.
+
+## Comprobaciones
+
+- [ ] `npm run lint` (tokens y contrato) sin errores.
+- [ ] `npm run build` sin errores.
+- [ ] `npx storybook tools test run <ficheros>`: todo pasa, sin fallos de axe.
+- [ ] En Storybook, cada story se parece a la captura de Figma: tamaños, colores, tipografía, radios y focus.
+- [ ] La página de documentación se ve bien, sin textos cortados ni tablas desbordadas.
+
+## Resumen para Paula
+
+- Enlace a la PR y a la versión de prueba de Vercel.
+- Patrón APG y enlace.
+- Props y su relación con Figma.
+- Decisiones: nombres, piezas, teclas opcionales.
+- Avisos: contrastes justos, tokens que faltaban, diferencias con Figma, avisos de la APG.
+- Pruebas manuales pendientes.
+- «Usa la skill /ui-review para ver los componentes cambiados en Storybook».
