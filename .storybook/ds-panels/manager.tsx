@@ -353,7 +353,14 @@ const SpeechPanel = ({ active }: { active: boolean }) => {
   )
 }
 
-addons.register('ds/panels', () => {
+addons.register('ds/panels', (api) => {
+  // Las stories que declaran pasos de lector de pantalla (`parameters.screenReader.steps`, como
+  // «Teclado») abren este panel solas: es donde se oye lo que anuncia la prueba.
+  api.on('storyPrepared', ({ parameters }: { parameters?: { screenReader?: { steps?: unknown[] } } }) => {
+    if (!parameters?.screenReader?.steps?.length) return
+    api.togglePanel(true)
+    api.setSelectedPanel('ds/speech')
+  })
   addons.add('ds/tokens', { type: types.PANEL, title: 'Tokens', render: ({ active }) => <TokensPanel active={!!active} /> })
   addons.add('ds/speech', {
     type: types.PANEL,
