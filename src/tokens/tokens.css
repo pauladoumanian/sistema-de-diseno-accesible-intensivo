@@ -202,7 +202,7 @@
   --size-control-lg: 56px;
   --size-target-min: 44px;
 
-  /* Movimiento (propuesta) */
+  /* Movimiento */
   --motion-duration-enter: 300ms;
   --motion-duration-exit: 200ms;
   --motion-duration-reduced: 100ms;

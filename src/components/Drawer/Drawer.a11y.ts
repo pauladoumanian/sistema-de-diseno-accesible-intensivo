@@ -68,7 +68,7 @@ export const contract: A11yContract = {
   figmaDifferences: [
     'Figma dice role="dialog" y aria-modal="true". En código no se escriben porque <dialog> abierto con showModal() ya los da; con un div sí hay que escribirlos.',
     'El focus inicial va al button de cerrar, el primer elemento enfocable, que es la opción por defecto de la APG. La ficha de Figma decía que iba al title y se ha actualizado.',
-    'La duración y la curva de la animación no tenían variable en Figma. Se han añadido como tokens propuestos (motion/*) y hay que crearlos en Figma. Los anchos (424, 880 y 1280 px) son valores fijos, sin token.',
+    'La duración y la curva de la animación no tenían variable en Figma. Se han creado en la colección «Movimiento» (motion/*) y se usan como tokens. Los anchos (424, 880 y 1280 px) son valores fijos, sin token.',
     'La ficha describe el scrim como bg/overlay y que el drawer se cierra también pulsando fuera; en código el clic en el scrim cierra, pero el button de cerrar sigue siendo la vía principal.',
   ],
   manualChecks: [
