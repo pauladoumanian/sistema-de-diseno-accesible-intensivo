@@ -61,8 +61,9 @@
   --doc-label-size: 12px;
   --doc-label-weight: 600;
   --doc-label-line-height: 18px;
-  --doc-heading-size: 20px;
+  /* Títulos h3 de la documentación */
+  --doc-heading-size: 18px;
   --doc-heading-weight: 600;
-  --doc-heading-line-height: 28px;
+  --doc-heading-line-height: 26px;
   --doc-heading-letter-spacing: -0.15px;
 }

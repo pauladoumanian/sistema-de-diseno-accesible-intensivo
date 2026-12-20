@@ -399,7 +399,7 @@
   padding-block-end: var(--doc-space-0);
 }
 
-/* Los h3 de la documentación usan el tamaño de heading/md (20 px), en la fuente de la documentación (Roboto). */
+/* Los h3 de la documentación: 18 px, en la fuente de la documentación (Roboto). */
 .sbdocs-content h3.sbdocs-h3,
 .sbdocs-content h3:where([id]) {
   font-family: inherit;
