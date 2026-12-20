@@ -264,3 +264,7 @@
 .cd-playground table.docblock-argstable {
   margin-block-start: var(--space-0);
 }
+
+.cd-playground table.docblock-argstable thead th {
+  background: var(--color-bg-subtle);
+}
