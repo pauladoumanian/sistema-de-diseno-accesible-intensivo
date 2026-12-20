@@ -17,6 +17,7 @@
   max-block-size: 100%;
   background: var(--color-bg-surface);
   color: var(--color-text-primary);
+  text-align: start;
   font-family: var(--typography-body-md-font-family);
   font-weight: var(--typography-body-md-font-weight);
   font-size: var(--typography-body-md-font-size);

@@ -57,12 +57,14 @@ const meta = preview.meta({
   parameters: {
     layout: 'centered',
     controls: { include: ['size', 'title', 'stepTitle', 'showClose'] },
-    // El drawer es modal y ocupa toda la pantalla: en la página de Docs se enseña dentro de su
-    // propio marco (iframe) para que no tape la página.
-    docs: { story: { inline: false, height: '520px' } },
   },
   render: (args) => <DrawerDemo {...args} />,
 })
+
+// El drawer es modal y ocupa toda la pantalla: en la página de Docs se enseña dentro de su propio
+// marco (iframe) para que no tape la página. Default es la excepción: va en línea, porque los
+// controles de la tabla de props no llegan a un marco y tienen que poder cambiar el tamaño.
+const inFrame = { docs: { story: { inline: false, height: '520px' } } }
 
 // --- Visibles en la barra lateral: el drawer con controles y el teclado ---
 // Pulsa «Abrir drawer» para abrirlo y ver cómo entra; ciérralo para ver cómo sale.
@@ -155,6 +157,7 @@ export const InitialFocus = meta.story({
 
 export const StepTitle = meta.story({
   tags: ['!dev'],
+  parameters: inFrame,
   args: { defaultOpen: true, stepTitle: 'Configura tu escapada' },
   play: async ({ canvas }) => {
     await expect(await canvas.findByRole('heading', { level: 3, name: 'Configura tu escapada' })).toBeVisible()
@@ -206,15 +209,18 @@ const SizesDemo = () => {
 
 export const Sizes = meta.story({
   tags: ['!dev'],
+  parameters: inFrame,
   render: () => <SizesDemo />,
 })
 
 export const StateClosed = meta.story({
   tags: ['!dev'],
+  parameters: inFrame,
   args: { size: 'small' },
 })
 
 export const StateOpen = meta.story({
   tags: ['!dev'],
+  parameters: inFrame,
   args: { size: 'small', defaultOpen: true },
 })
