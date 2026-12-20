@@ -29,14 +29,21 @@ const DrawerDemo = ({ triggerLabel = TRIGGER, defaultOpen = false, onOpenChange,
   )
 }
 
-// Contenido de ejemplo: texto y dos buttons, para tener algo que recorrer con Tab.
+// Hueco de contenido, como el de Figma (Drawer/slot): una caja punteada con «Contenido».
 const DemoContent = () => (
-  <div style={{ display: 'grid', gap: 'var(--space-4)' }}>
-    <p style={{ margin: 'var(--space-0)' }}>Elige las fechas y los viajeros para ver qué hay disponible.</p>
-    <div style={{ display: 'flex', gap: 'var(--space-2)' }}>
-      <Button variant="secondary" label="Volver" />
-      <Button label="Continuar" />
-    </div>
+  <div
+    style={{
+      flex: 1,
+      display: 'grid',
+      placeItems: 'center',
+      minBlockSize: 'calc(var(--size-control-lg) * 4)',
+      border: 'var(--border-width-1) dashed var(--color-border-strong)',
+      borderRadius: 'var(--radius-8)',
+      background: 'var(--color-bg-subtle)',
+      color: 'var(--color-text-secondary)',
+    }}
+  >
+    Contenido
   </div>
 )
 
@@ -88,24 +95,16 @@ export const Teclado = meta.story({
     const title = canvas.getByRole('heading', { name: 'Disponibilidad' })
     await waitFor(() => expect(title).toHaveFocus())
 
-    // Tab recorre solo los elementos del drawer y, desde el último, vuelve al primero.
+    // Tab recorre solo los elementos del drawer: con un único elemento, el focus no sale de él.
     const close = canvas.getByRole('button', { name: 'Cerrar' })
-    const back = canvas.getByRole('button', { name: 'Volver' })
-    const next = canvas.getByRole('button', { name: 'Continuar' })
     await userEvent.tab()
     await expect(close).toHaveFocus()
-    await userEvent.tab()
-    await expect(back).toHaveFocus()
-    await userEvent.tab()
-    await expect(next).toHaveFocus()
     await userEvent.tab()
     await expect(close).toHaveFocus()
 
-    // Shift + Tab, hacia atrás: desde el primero va al último.
+    // Shift + Tab, hacia atrás: desde el primero va al último, sin salir del drawer.
     await userEvent.tab({ shift: true })
-    await expect(next).toHaveFocus()
-    await userEvent.tab({ shift: true })
-    await expect(back).toHaveFocus()
+    await expect(close).toHaveFocus()
 
     // Esc cierra el drawer y el focus vuelve al button que lo abrió.
     await userEvent.keyboard('{Escape}')

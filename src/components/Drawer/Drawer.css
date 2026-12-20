@@ -143,7 +143,9 @@ html:has(.drawer:modal) {
 }
 
 .drawer__content {
+  display: flex;
   flex: 1;
+  flex-direction: column;
 }
 
 /* Texto que da nombre al button de cerrar sin verse. */
