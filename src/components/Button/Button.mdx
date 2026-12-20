@@ -1,4 +1,4 @@
-import { ArgTypes, Canvas, Controls, Meta, Source } from '@storybook/addon-docs/blocks'
+import { Canvas, Controls, Meta, Source } from '@storybook/addon-docs/blocks'
 import * as ButtonStories from './Button.stories'
 import { contract } from './Button.a11y'
 import {
@@ -49,6 +49,18 @@ el de por defecto. Medium, 40 px (size/control/sm). Small, 32 px (size/control/x
 body/sm-strong.
 
 <Canvas of={ButtonStories.Sizes} />
+
+## Estados
+
+Enabled, Hover, Pressed, Focus y Disabled de cada variante.
+
+### Primary
+
+<Canvas of={ButtonStories.StatesPrimary} />
+
+### Secondary
+
+<Canvas of={ButtonStories.StatesSecondary} />
 
 ## Anatomy
 
@@ -153,19 +165,3 @@ clase `btn--secondary`; Medium y Small, las clases `btn--medium` y `btn--small`.
 Lo que axe y los tests no comprueban. Repásalo antes de dar el componente por bueno.
 
 <ContractList contract={contract} list="manualChecks" />
-
-## API
-
-<ArgTypes of={ButtonStories} />
-
-## Estados
-
-Enabled, Hover, Pressed, Focus y Disabled de cada variante.
-
-### Primary
-
-<Canvas of={ButtonStories.StatesPrimary} />
-
-### Secondary
-
-<Canvas of={ButtonStories.StatesSecondary} />
