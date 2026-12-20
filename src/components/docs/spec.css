@@ -267,9 +267,14 @@
 
 .cd-playground .sbdocs-content table.docblock-argstable,
 .cd-playground table.docblock-argstable {
-  margin-block-start: var(--space-0);
+  margin-block: var(--space-0);
 }
 
 .cd-playground table.docblock-argstable thead th {
   background: var(--color-bg-subtle);
+}
+
+/* El botón de muestra, centrado en su zona. */
+.cd-playground .sb-story {
+  text-align: center;
 }
