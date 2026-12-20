@@ -24,8 +24,10 @@ usa un enlace.
 [Ficha en Figma](https://www.figma.com/design/iQsVtsnywiehO4ZO0g0xSk/?node-id=2081-39045) ·
 [Patrón APG: Button](https://www.w3.org/WAI/ARIA/apg/patterns/button/)
 
-<Canvas of={ButtonStories.Primary} />
-<Controls of={ButtonStories.Primary} />
+<div className="cd-playground">
+  <Canvas of={ButtonStories.Primary} sourceState="none" />
+  <Controls of={ButtonStories.Primary} />
+</div>
 
 ## Variantes
 
@@ -34,11 +36,11 @@ State no es una prop: los estados los da el navegador.
 
 ### Primary
 
-<Canvas of={ButtonStories.Primary} />
+<Canvas of={ButtonStories.VariantPrimary} />
 
 ### Secondary
 
-<Canvas of={ButtonStories.Secondary} />
+<Canvas of={ButtonStories.VariantSecondary} />
 
 ## Tamaños
 

@@ -249,3 +249,18 @@
   border: var(--border-width-2) solid var(--color-border-strong);
   border-radius: var(--radius-4);
 }
+
+/* Playground de la documentación: el botón queda como la primera fila de la tabla de props. */
+.cd-playground .sbdocs-preview.sbdocs-preview {
+  margin-block-end: var(--space-0);
+  border-end-start-radius: var(--radius-0);
+  border-end-end-radius: var(--radius-0);
+  box-shadow: none;
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-block-end: 0;
+}
+
+.cd-playground .sbdocs-content table.docblock-argstable,
+.cd-playground table.docblock-argstable {
+  margin-block-start: var(--space-0);
+}

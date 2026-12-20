@@ -35,6 +35,11 @@ export const Secondary = meta.story({
   args: { variant: 'secondary' },
 })
 
+// Ilustraciones fijas para la documentación: no comparten args con Primary, así que los
+// controles de la tabla de props de arriba no las cambian.
+export const VariantPrimary = meta.story({ tags: ['!dev'], args: { variant: 'primary' } })
+export const VariantSecondary = meta.story({ tags: ['!dev'], args: { variant: 'secondary' } })
+
 // Disabled no recibe el focus ni el click: se comprueba, no se muestra aparte.
 // Los demás estados se ven en la sección Estados de la documentación.
 export const Disabled = meta.story({
@@ -76,24 +81,24 @@ const StatesRow = ({ variant, label }: { variant: 'primary' | 'secondary'; label
 
 export const StatesPrimary = meta.story({
   tags: ['!dev'],
-  render: (args) => <StatesRow variant="primary" label={args.label} />,
+  render: () => <StatesRow variant="primary" label="Continuar" />,
 })
 
 export const StatesSecondary = meta.story({
   tags: ['!dev'],
-  render: (args) => <StatesRow variant="secondary" label={args.label} />,
+  render: () => <StatesRow variant="secondary" label="Continuar" />,
 })
 
 // --- Tamaños, para la sección Tamaños de la documentación: Primary, los tres tamaños en una fila ---
 
 export const Sizes = meta.story({
   tags: ['!dev'],
-  render: (args) => (
+  render: () => (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-6)', alignItems: 'flex-end' }}>
       {(['large', 'medium', 'small'] as const).map((size) => (
         <div key={size} style={{ display: 'grid', gap: 'var(--space-2)', justifyItems: 'start' }}>
           <span>{size[0].toUpperCase() + size.slice(1)}</span>
-          <Button label={args.label} variant="primary" size={size} />
+          <Button label="Continuar" variant="primary" size={size} />
         </div>
       ))}
     </div>
