@@ -15,7 +15,7 @@
 .cd-matrix,
 .cd-anatomy,
 .cd-usage {
-  font-family: var(--typography-body-md-font-family);
+  font-family: inherit;
   font-weight: var(--typography-body-md-font-weight);
   font-size: var(--typography-body-md-font-size);
   line-height: var(--typography-body-md-line-height);
@@ -367,7 +367,7 @@
   border-radius: var(--radius-8);
   background: var(--color-bg-surface);
   color: var(--color-text-primary);
-  font-family: var(--typography-body-sm-strong-font-family);
+  font-family: inherit;
   font-weight: var(--typography-body-sm-strong-font-weight);
   font-size: var(--typography-body-sm-strong-font-size);
   line-height: var(--typography-body-sm-strong-line-height);
@@ -396,12 +396,42 @@
   padding-block-end: var(--space-0);
 }
 
-/* Los h3 de la documentación usan el estilo heading/md (20 px). */
+/* Los h3 de la documentación usan el tamaño de heading/md (20 px), en la fuente de la documentación (Roboto). */
 .sbdocs-content h3.sbdocs-h3,
 .sbdocs-content h3:where([id]) {
-  font-family: var(--typography-heading-md-font-family);
+  font-family: inherit;
   font-weight: var(--typography-heading-md-font-weight);
   font-size: var(--typography-heading-md-font-size);
   line-height: var(--typography-heading-md-line-height);
   letter-spacing: var(--typography-heading-md-letter-spacing);
+}
+
+/* Do y Don't: fondo verde y rojo muy suaves en toda la tarjeta. Los colores van a mano por
+   decisión de Paula: no hay tokens de fondo suave para correcto e incorrecto. */
+/* stylelint-disable ds/use-tokens */
+.cd-usage__card--do {
+  background: #f0f9f1;
+}
+
+.cd-usage__card--dont {
+  background: #fdf1f1;
+}
+/* stylelint-enable ds/use-tokens */
+
+.cd-usage__card--do .cd-usage__scene,
+.cd-usage__card--dont .cd-usage__scene {
+  background: transparent;
+}
+
+/* Toda la documentación va en Roboto, igual que los estilos «doc/*» de Figma (la misma fuente que
+   el tema de Storybook en .storybook/preview.tsx). Roboto no es un token del sistema, que usa
+   Open Sans en los componentes. Los botones y campos de Storybook no heredan la fuente. */
+/* stylelint-disable ds/use-tokens */
+.sbdocs-content {
+  font-family: 'Roboto', sans-serif;
+}
+/* stylelint-enable ds/use-tokens */
+
+.sbdocs-content :is(button, input, textarea, select):not(.btn) {
+  font-family: inherit;
 }

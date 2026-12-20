@@ -9,6 +9,7 @@ Cada componente tiene una página `<Nombre>.mdx` con su especificación. Reprodu
 - **Las tablas de teclado y de ARIA salen del contrato** (`<KeyboardTable contract={contract} />`). No las copies a mano: así la documentación y los tests no se separan.
 - **Los contrastes se calculan** con `<ContrastTable>` a partir de los tokens, no se escriben.
 - **Textos**: Anatomy, Usage y Accessibility & code llevan el título en inglés, como en la ficha; Variantes, Tamaños y Estados, en español; el resto del texto en español, con las reglas de [redaccion.md](../../figma-component/references/redaccion.md). Los textos salen de la ficha de Figma: no los reescribas si no hace falta.
+- **Tipografía**: toda la página va en Roboto (la fija `spec.css` en `.sbdocs-content`), también las etiquetas que pongas dentro de las stories de la documentación (`fontFamily: 'inherit'`, nunca el token de Open Sans). Solo los componentes usan Open Sans, y el código, monoespaciada. Un texto suelto en la MDX sale en serifa: ponlo siempre dentro de un párrafo (`<p>{…}</p>`).
 - **La página también tiene que ser accesible**: un solo `#`, niveles de título sin saltos, tablas con `caption` (los bloques ya lo llevan), enlaces que dicen adónde van.
 - **Solo tokens** también aquí. Los bloques compartidos están en `src/components/docs/SpecBlocks.tsx`, con sus estilos en `spec.css` y sus stories. Si hace falta un bloque nuevo, añádelo ahí con su story (`tags: ['!dev']`), no en la MDX de un componente.
 
@@ -18,7 +19,7 @@ Cada componente tiene una página `<Nombre>.mdx` con su especificación. Reprodu
 |---|---|---|
 | `DocLinks` | Cabecera | Los dos enlaces de la cabecera como botoncitos: «Ficha en Figma» (con el logotipo de Figma en sus colores) y «Patrón APG» (con el logotipo W3C, el 3 en azul). Se abren en una pestaña nueva y lo dicen para lectores de pantalla. |
 | `Anatomy` | Anatomy | El componente en su estado más completo, con un punto, un palito y un número sobre cada parte (prop `markers`, como en el Lienzo de Figma) y la leyenda numerada. |
-| `DoDont` | Usage | La pareja de tarjetas Do y Don't, con el escenario real. |
+| `DoDont` | Usage | La pareja de tarjetas Do y Don't, con el escenario real y un fondo verde y rojo muy suaves (los únicos colores a mano de la documentación, por decisión de Paula). |
 | `PatternNote` | Accessibility & code | El patrón APG con su enlace, el elemento HTML y los avisos de la APG. |
 | `KeyboardTable` | Accessibility & code | Las teclas del contrato, con su acción y la story que las prueba. |
 | `AriaTable` | Accessibility & code | Roles, estados y propiedades ARIA del contrato. |
@@ -137,7 +138,7 @@ Enabled, Hover, Pressed, Focus y Disabled de cada variante.
 
 ### Accessible name
 
-{contract.accessibleName}
+<p>{contract.accessibleName}</p>
 
 ### Keyboard
 

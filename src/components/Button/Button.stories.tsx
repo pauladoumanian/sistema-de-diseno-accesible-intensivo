@@ -60,9 +60,9 @@ export const Disabled = meta.story({
 
 // --- Estados, para la sección Estados de la documentación (sin matriz: una fila por variante) ---
 
-// Etiquetas de las filas de la documentación: tipografía del sistema (body/md), no la serifa por defecto.
+// Etiquetas de las filas de la documentación: la fuente de la documentación (Roboto), con el tamaño de body/md.
 const labelStyle = {
-  fontFamily: 'var(--typography-body-md-font-family)',
+  fontFamily: 'inherit',
   fontSize: 'var(--typography-body-md-font-size)',
   fontWeight: 'var(--typography-body-md-font-weight)',
   lineHeight: 'var(--typography-body-md-line-height)',
