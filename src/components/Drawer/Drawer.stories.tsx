@@ -32,7 +32,7 @@ const DrawerDemo = ({ triggerLabel = TRIGGER, defaultOpen = false, onOpenChange,
 }
 
 // Hueco de contenido, como el de Figma (Drawer/slot): una caja punteada con «Contenido».
-const DemoContent = () => (
+const DemoContent = ({ label = 'Contenido' }: { label?: string }) => (
   <div
     style={{
       flex: 1,
@@ -45,7 +45,7 @@ const DemoContent = () => (
       color: 'var(--color-text-secondary)',
     }}
   >
-    Contenido
+    {label}
   </div>
 )
 
@@ -218,4 +218,10 @@ export const Animation = meta.story({
   tags: ['!dev'],
   parameters: inFrame,
   args: { size: 'small' },
+  // Sin texto en el hueco: lo que se mira es el movimiento.
+  render: (args) => (
+    <DrawerDemo {...args}>
+      <DemoContent label="" />
+    </DrawerDemo>
+  ),
 })
