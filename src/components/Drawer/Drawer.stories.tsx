@@ -3,6 +3,8 @@ import preview from '../../../.storybook/preview'
 import { expect, fn, waitFor } from 'storybook/test'
 import { Button } from '../Button'
 import { Drawer, type DrawerProps } from './Drawer'
+// Las ilustraciones se ven en su propio marco (iframe), que no carga los tokens de la documentación.
+import '../docs/doc-tokens.css'
 
 // El drawer se abre desde un button, como en producto: así se ve la animación de entrada y de
 // salida cada vez que se invoca, y se prueba que el focus vuelve a ese button al cerrar.
@@ -195,7 +197,7 @@ const SizesDemo = () => {
       {(['small', 'medium', 'large'] as const).map((value) => (
         <Button
           key={value}
-          variant="secondary"
+          variant="primary"
           label={value[0].toUpperCase() + value.slice(1)}
           onClick={() => setSize(value)}
         />
