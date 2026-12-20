@@ -12,11 +12,9 @@ const meta = preview.meta({
   component: Button,
   args: { label: 'Continuar', onClick: fn() },
   argTypes: {
-    variant: { control: 'radio', options: ['primary', 'secondary'], table: { category: 'Propiedades de Figma' } },
-    state: { control: 'radio', options: ['enabled', 'hover', 'pressed', 'focus'], table: { category: 'Propiedades de Figma' } },
-    disabled: { control: 'boolean', table: { category: 'Propiedades de Figma' } },
-    label: { table: { category: 'Contenido' } },
-    hiddenText: { table: { category: 'Contenido' } },
+    variant: { control: 'radio', options: ['primary', 'secondary'] },
+    state: { control: 'radio', options: ['enabled', 'hover', 'pressed', 'focus'] },
+    disabled: { control: 'boolean' },
   } as object,
   parameters: { controls: { include: ['variant', 'state', 'label', 'hiddenText', 'disabled'] } },
   render: (args) => {
