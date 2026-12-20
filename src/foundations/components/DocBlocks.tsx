@@ -164,13 +164,13 @@ export const FocusRingExample = () => (
 )
 
 export type MeasureScaleProps = {
-  /** Grupo de medidas: space, radius o border-width. */
-  group: 'space' | 'radius' | 'border-width'
+  /** Grupo de medidas: space, radius, border-width o size. */
+  group: 'space' | 'radius' | 'border-width' | 'size'
 }
 
 /** Escala visual de una familia de medidas. */
 export const MeasureScale = ({ group }: MeasureScaleProps) => {
-  const g = ['spacing', 'measures']
+  const g = ['spacing', 'measures', 'sizes']
     .flatMap((id) => getCollection(id).groups)
     .find((x) => x.name === group)
   if (!g) throw new Error(`No existe el grupo ${group}`)

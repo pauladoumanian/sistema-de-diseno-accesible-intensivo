@@ -9,7 +9,7 @@ Cómo se escriben los textos de la ficha y de las `description`. Los ejemplos so
 - **Los términos de interfaz van en inglés y en minúscula dentro del texto**, porque coinciden con los nombres de Figma y de código: button, focus, label, value, trigger, stepper, drawer, dialog, title, subtract, add, expanded, disclosure, touch target.
   - «Lleva el focus al button.»
   - «Buttons de 32 px dentro de un touch target de 44 × 44 px.»
-- Los nombres de propiedades y estados se escriben tal cual están en Figma, con mayúscula: Type, State, Label, Enabled, Hover, Open.
+- Los nombres de propiedades y estados se escriben tal cual están en Figma, con mayúscula: Variant, State, Label, Enabled, Hover, Open.
 - Los tokens y estilos se citan con su nombre de Figma sin el prefijo `color/`: «Fondo bg/action», «Estilo body/md-strong», «2 px de border/focus».
 
 ## Tipografía del texto

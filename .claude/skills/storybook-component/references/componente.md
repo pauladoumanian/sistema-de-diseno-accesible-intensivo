@@ -28,7 +28,7 @@ Cada propiedad de Figma pasa a código en camelCase. Los estados de interacción
 | Texto: `Label`, `Title`, `Value`, `Step title` | `label`, `title`, `value`, `stepTitle` | El mismo nombre, en camelCase. |
 | Booleana: `Show close`, `Show label` | `showClose`, `showLabel` | El mismo nombre, en camelCase. |
 | Instance swap: `Content` | `children` | En React, el contenido de un hueco va en `children`. Si hay más de un hueco, el nombre de Figma en camelCase. |
-| Variante `Type` | `variant` | `type` es un atributo de `<button>`. Pide que en Figma se llame `Variant`. |
+| Variante visual `Variant` | `variant` | El mismo nombre, en minúscula. Si un maestro antiguo la llama `Type`, pide que en Figma se renombre a `Variant`: `type` es un atributo de `<button>`. |
 | `State = Hover / Pressed / Focus` | ninguna | Los da el navegador: `:hover`, `:active`, `:focus-visible`. Se ven en Storybook con el addon pseudo-states. |
 | `State = Disabled` | `disabled` | El atributo nativo. |
 | `State = Open / Closed` (compuesto) | `open`, `defaultOpen`, `onOpenChange` | Estado de la interfaz que se puede controlar desde fuera o dejar que lo lleve el componente. |
@@ -47,7 +47,7 @@ import type { ComponentPropsWithRef } from 'react'
 import './Button.css'
 
 export type ButtonProps = ComponentPropsWithRef<'button'> & {
-  /** Variante de Figma (`Type`). */
+  /** Variante de Figma (`Variant`). */
   variant?: 'primary'
   /** Texto del button (`Label` en Figma). Di la acción con un verbo: «Continuar». */
   label: string
@@ -57,7 +57,7 @@ export type ButtonProps = ComponentPropsWithRef<'button'> & {
 export const Button = ({ variant = 'primary', label, type = 'button', className, ...props }: ButtonProps) => (
   <button
     type={type}
-    className={['ds-button', `ds-button--${variant}`, className].filter(Boolean).join(' ')}
+    className={['btn', `btn--${variant}`, className].filter(Boolean).join(' ')}
     {...props}
   >
     {label}
@@ -76,16 +76,16 @@ export const Button = ({ variant = 'primary', label, type = 'button', className,
 
 ## CSS
 
-- Un fichero `<Nombre>.css` importado por el componente. Las clases empiezan por `ds-` y siguen BEM: `ds-button`, `ds-button__icon`, `ds-button--primary`.
+- Un fichero `<Nombre>.css` importado por el componente. **Las clases son las de la tarjeta Code de la ficha de Figma** (Button: `btn`, `btn--primary`, `btn--secondary`). Las que no estén ahí siguen el mismo patrón BEM: `btn__icon`. Si la ficha no tiene clases, usa el nombre del componente en kebab-case (`occupancy-trigger`) y dilo en el resumen.
 - **Solo tokens** (`var(--color-…)`, `var(--space-…)`, `var(--radius-…)`, `var(--border-width-…)`, `var(--typography-…)`). Lo comprueban el hook al editar y `npm run lint`. Si no hay token para algo, **para y pregunta**: no escribas el valor.
-  - Hoy no hay token de tamaño para el touch target de 44 px ni para alturas de control. Si el componente los necesita, pregunta antes de seguir.
+  - Alturas y touch target: `var(--size-control-md)` (48), `var(--size-control-lg)` (56) y `var(--size-target-min)` (44), de la colección «Tamaños» de Figma. Siempre como mínimo (`min-block-size`, `min-inline-size`), nunca como `height` fijo, y con un padding que quepa dentro: así el control crece si el texto lo necesita. Si el maestro tiene un alto sin variable, pregunta.
   - Radios y bordes: `var(--radius-*)` y `var(--border-width-*)`, los de la colección «Radios y bordes» de Figma. Pills y círculos, `var(--radius-full)`. Si el maestro tiene un radio sin enlazar a una variable, usa el token del mismo valor y avísalo; si no hay ninguno, pregunta.
 - Tipografía: las cinco variables del estilo de texto de Figma, siempre juntas (ver la página Fundamentos).
 - Estados con pseudoclases, en este orden: `:hover`, `:active` (Pressed), `:focus-visible`, `:disabled` (o `[aria-disabled='true']` si el contrato lo pide).
 - Focus: el anillo estándar de Fundamentos, con `outline`, que sigue viéndose en `forced-colors`. Nada de `outline: none` sin otro indicador.
 
   ```css
-  .ds-button:focus-visible {
+  .btn:focus-visible {
     outline: var(--border-width-2) solid var(--color-border-focus);
     outline-offset: var(--border-width-2);
   }

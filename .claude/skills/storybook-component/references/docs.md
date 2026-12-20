@@ -16,7 +16,7 @@ Cada componente tiene una página `<Nombre>.mdx` con su especificación. Reprodu
 
 | Bloque | Sección | Qué enseña |
 |---|---|---|
-| `StateMatrix` | Variants | La matriz de variantes y estados, una instancia por celda. Cada celda lleva `data-cell` para apuntarle con `parameters.pseudo`. |
+| `StateMatrix` | Variants | La matriz de variantes y estados, una instancia por celda. Cada celda lleva `data-cell` para apuntarle con `globals.pseudo`. Con más de `maxColumns` columnas (3 por defecto) se parte en varias tablas, como en la ficha de Figma: bájalo si las piezas son anchas. |
 | `Anatomy` | Anatomy | El componente en su estado más completo y la leyenda numerada de sus partes. |
 | `DoDont` | Usage | La pareja de tarjetas Do y Don't, con el escenario real. |
 | `PatternNote` | Accessibility & code | El patrón APG con su enlace, el elemento HTML y los avisos de la APG. |

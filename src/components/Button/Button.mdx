@@ -1,0 +1,129 @@
+import { ArgTypes, Canvas, Controls, Meta, Source } from '@storybook/addon-docs/blocks'
+import * as ButtonStories from './Button.stories'
+import { contract } from './Button.a11y'
+import {
+  Anatomy,
+  AriaTable,
+  ContractList,
+  ContrastTable,
+  DoDont,
+  KeyboardTable,
+  PatternNote,
+  WcagTable,
+} from '../docs/SpecBlocks'
+import { Button } from './Button'
+
+<Meta of={ButtonStories} />
+
+# Button
+
+Lanza una acción. Primary, para la acción principal de la vista: continuar, aplicar, ver disponibilidad.
+Secondary, para acciones alternativas al lado del principal: volver, modificar. Si lleva a otra página,
+usa un enlace.
+
+[Ficha en Figma](https://www.figma.com/design/iQsVtsnywiehO4ZO0g0xSk/?node-id=2081-39045) ·
+[Patrón APG: Button](https://www.w3.org/WAI/ARIA/apg/patterns/button/)
+
+<Canvas of={ButtonStories.Primary} />
+<Controls of={ButtonStories.Primary} />
+
+## Variants
+
+Dos variantes, Primary y Secondary, cada una en cinco estados. Propiedades: Variant, State y Label
+(texto del label). State no es una prop: los estados los da el navegador.
+
+<Canvas of={ButtonStories.Matrix} />
+
+## Anatomy
+
+<Anatomy
+  parts={[
+    {
+      name: 'Label',
+      description:
+        'Un verbo que dice qué pasa al pulsar: «Continuar», «Ver fechas disponibles». Mayúscula inicial, nunca todo en mayúsculas. Estilo body/md-strong, en text/inverse (Primary) o text/action (Secondary).',
+    },
+    {
+      name: 'Container',
+      description:
+        'Alto mínimo size/control/md (48 px), así el touch target supera los 44 × 44 px; crece si el texto lo necesita. Primary: fondo bg/action. Secondary: fondo bg/action-secondary con borde de 1 px en border/action. El fondo cambia en Hover, Pressed y Disabled.',
+    },
+    {
+      name: 'Focus ring',
+      description:
+        '2 px de border/focus separados 2 px del button. Solo aparece cuando se llega con teclado y tiene 4.5:1 con el fondo blanco.',
+    },
+  ]}
+>
+  <Button label="Continuar" />
+</Anatomy>
+
+## Usage
+
+<DoDont
+  doExample={<Button label="Ver fechas disponibles" />}
+  doText="Una sola acción principal por vista, con un verbo que diga lo que pasa al pulsar."
+  dontExample={<Button label="CONTINUAR" />}
+  dontText="No escribas el label en mayúsculas: se lee peor, sobre todo con dislexia o baja visión, y algunos lectores de pantalla la deletrean."
+/>
+
+## Accessibility & code
+
+<PatternNote contract={contract} />
+
+### Accessible name
+
+{contract.accessibleName}
+
+<Canvas of={ButtonStories.HiddenText} />
+
+### Keyboard
+
+<KeyboardTable contract={contract} />
+
+### States
+
+Enabled, Hover, Pressed, Focus y Disabled. El desactivado no recibe el focus ni explica por qué:
+si puedes, deja el button activo y explica qué falta al pulsar. Su texto (text/disabled) está
+exento del mínimo de contraste, por eso no aparece en la tabla.
+
+<ContrastTable
+  rows={[
+    { part: 'Label · Primary · Enabled y Focus', foreground: 'text/inverse', background: 'bg/action', kind: 'text' },
+    { part: 'Label · Primary · Hover', foreground: 'text/inverse', background: 'bg/action-hover', kind: 'text' },
+    { part: 'Label · Primary · Pressed', foreground: 'text/inverse', background: 'bg/action-pressed', kind: 'text' },
+    { part: 'Label · Secondary · Enabled y Focus', foreground: 'text/action', background: 'bg/action-secondary', kind: 'text' },
+    { part: 'Label · Secondary · Hover y Pressed', foreground: 'text/action', background: 'bg/action-secondary-hover', kind: 'text' },
+    { part: 'Borde · Secondary', foreground: 'border/action', background: 'bg/surface', kind: 'non-text' },
+    { part: 'Focus ring', foreground: 'border/focus', background: 'bg/surface', kind: 'non-text' },
+  ]}
+/>
+
+#### Focus
+
+<ContractList contract={contract} list="focus" />
+
+### ARIA
+
+<AriaTable contract={contract} />
+
+### WCAG
+
+<WcagTable contract={contract} />
+
+### Code
+
+<Source language="html" code={`<button type="button" class="btn btn--primary">Continuar</button>`} />
+
+Usa el elemento `<button>` nativo: ya es enfocable y responde a Enter y Space. Secondary usa la
+clase `btn--secondary`. Si lleva a otra página, es un enlace `<a>`, no un button.
+
+### Pruebas manuales
+
+Lo que axe y los tests no comprueban. Repásalo antes de dar el componente por bueno.
+
+<ContractList contract={contract} list="manualChecks" />
+
+## API
+
+<ArgTypes of={ButtonStories} />

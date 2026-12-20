@@ -23,8 +23,14 @@
 }
 
 /* Variants: matriz de estados */
+.cd-matrix-group {
+  display: grid;
+  gap: var(--space-4);
+}
+
 .cd-matrix {
   inline-size: 100%;
+  table-layout: fixed;
   border-collapse: separate;
   border-spacing: var(--space-4);
 }

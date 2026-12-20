@@ -13,7 +13,7 @@ Reglas sacadas de los maestros que ya existen en la página Componentes: Button,
 | Qué | Regla | Ejemplos reales |
 |---|---|---|
 | Componente / set | Inglés, Sentence case | `Button`, `Stepper button`, `Occupancy trigger`, `Drawer slot` |
-| Propiedad de variante | Inglés, Title case, una palabra si se puede | `Type`, `State`, `Limit`, `Icon`, `Back` |
+| Propiedad de variante | Inglés, Title case, una palabra si se puede | `Variant`, `State`, `Limit`, `Icon`, `Back` |
 | Valores de variante | Inglés, Title case | `Primary`; `Enabled`, `Hover`, `Pressed`, `Focus`, `Disabled`; `Open`, `Closed`; `Subtract`, `Add`; `None`, `Min`, `Max`; `True`, `False` |
 | Propiedad de texto | Lo que contiene | `Label`, `Value`, `Title`, `Step title`, `Description` |
 | Propiedad booleana | `Show …` | `Show label`, `Show close` |
@@ -27,7 +27,7 @@ Nunca dejes `Property 1` ni nombres por defecto (`Frame 12`, `Rectangle`). Los n
 - **Interactivo y simple** (como un button): `State = Enabled | Hover | Pressed | Focus | Disabled`. Quita `Pressed` si no cambia nada respecto a Hover (Icon button y Stepper button no lo tienen).
 - **Disclosure / desplegable**: `State = Enabled | Open | Disabled` en el trigger (el Occupancy trigger no tiene Hover), y `State = Closed | Open` en el compuesto. `Open` = expanded y con focus.
 - **Con límites**: una propiedad de variante aparte (`Limit = None | Min | Max`). En el límite, el control correspondiente queda `Disabled`.
-- **Con tipos**: `Type` delante de `State` (`Type=Primary, State=Hover`; el Button tiene `Type = Primary | Secondary`).
+- **Con variantes visuales**: `Variant` delante de `State` (`Variant=Primary, State=Hover`; el Button tiene `Variant = Primary | Secondary`). Se llama `Variant` y no `Type` porque en código `type` es un atributo de `<button>`: así la propiedad tiene el mismo nombre en Figma y en código (`variant`). Una propiedad que no es visual sino de función puede tener otro nombre, como `Type = Subtract | Add` en el Stepper button.
 - Las variantes se nombran `Propiedad=Valor, Propiedad=Valor`, en el orden en que se declaran las propiedades.
 
 ## Construcción
@@ -73,12 +73,21 @@ Usa los estilos de texto de producto (`heading/xl…sm`, `body/lg`, `body/md`, `
 
 ### Focus
 
-Es el anillo estándar del Button `State=Focus`: dos `DROP_SHADOW` sin desenfoque ni desplazamiento, una con spread 2 en `color/bg/surface` (la separación) y otra con spread 4 en `color/border/focus` (el anillo). El resultado es un anillo de 2 px separado 2 px. Lo más seguro es copiar los `effects` de la variante `Type=Primary, State=Focus` (`2094:37297`) y conservar el enlace a las variables. Se aplica al elemento que recibe el focus (en el stepper, al `Circle`).
+Es el anillo estándar del Button `State=Focus`: dos `DROP_SHADOW` sin desenfoque ni desplazamiento, una con spread 2 en `color/bg/surface` (la separación) y otra con spread 4 en `color/border/focus` (el anillo). El resultado es un anillo de 2 px separado 2 px. Lo más seguro es copiar los `effects` de la variante `Variant=Primary, State=Focus` (`2094:37297`) y conservar el enlace a las variables. Se aplica al elemento que recibe el focus (en el stepper, al `Circle`).
 
 ### Tamaño y touch target
 
-- Alto mínimo de un control: 44 px. Button mide 48, el trigger 56, y Icon button y Stepper button 44 × 44.
-- Si el elemento visible es más pequeño (el círculo de 32 px del stepper), va centrado dentro de un área de 44 × 44 sin fill.
+Los tamaños están en la colección **«Tamaños»** (ámbito WIDTH_HEIGHT), con los mismos nombres que en el código:
+
+| Variable | Valor | Uso |
+|---|---|---|
+| `size/control/md` | 48 | Alto mínimo de los controles medianos: Button. |
+| `size/control/lg` | 56 | Alto mínimo de los controles grandes: el trigger de los selectores. |
+| `size/target-min` | 44 | Touch target mínimo: Icon button, Stepper button y cualquier área táctil. |
+
+- El alto del control va en **hug** con `minHeight` enlazado a su `size/*`, nunca con alto fijo: así el componente crece si el texto lo necesita, igual que en código. El padding vertical tiene que caber dentro del mínimo: en el Button, `space/3` (12 + 20 de interlineado + 12 = 44 ≤ 48).
+- Si el elemento visible es más pequeño (el círculo de 32 px del stepper), va centrado dentro de un área sin fill con `minWidth` y `minHeight` en `size/target-min`.
+- Hoy solo el Button usa estos tokens. El trigger (56), el Icon button y el Stepper button (44) todavía tienen el tamaño a mano: al tocarlos, enlázalos.
 
 ### Radios y bordes
 
