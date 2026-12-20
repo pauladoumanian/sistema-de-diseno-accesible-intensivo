@@ -342,3 +342,10 @@
 .cd-playground .sb-story {
   text-align: center;
 }
+
+/* Sin sombra: el sistema no tiene token de sombra, así que los recuadros de la documentación
+   llevan solo borde, no la sombra por defecto de Storybook. */
+.sbdocs-content .sbdocs-preview {
+  box-shadow: none;
+  border: var(--border-width-1) solid var(--color-border-default);
+}
