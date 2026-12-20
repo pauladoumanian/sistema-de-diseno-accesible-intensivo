@@ -57,7 +57,7 @@
   --color-bg-accent: var(--color-blue-500);
   --color-bg-overlay: var(--color-alpha-neutral-900-50);
   --color-bg-overlay-strong: var(--color-alpha-neutral-900-70);
-  --color-bg-disabled: var(--color-neutral-200);
+  --color-bg-disabled: var(--color-neutral-100);
   --color-bg-action: var(--color-red-600);
   --color-bg-action-hover: var(--color-red-700);
   --color-bg-action-pressed: var(--color-red-900);
@@ -65,7 +65,7 @@
   --color-bg-action-secondary-hover: var(--color-neutral-50);
   --color-border-default: var(--color-neutral-200);
   --color-border-strong: var(--color-neutral-600);
-  --color-border-disabled: var(--color-neutral-100);
+  --color-border-disabled: var(--color-neutral-200);
   --color-border-accent: var(--color-blue-500);
   --color-border-action: var(--color-red-700);
   --color-border-focus: var(--color-blue-500);
