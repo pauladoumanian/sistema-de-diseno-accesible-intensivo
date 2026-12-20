@@ -104,6 +104,66 @@
   color: var(--color-text-inverse);
 }
 
+/* Anatomy: marcadores sobre el componente (punto, palito y número), como en la ficha de Figma. */
+.cd-anatomy__stage {
+  display: inline-flex;
+  padding-block: var(--space-10);
+}
+
+/* Los porcentajes de los marcadores se miden sobre el componente, no sobre el margen. */
+.cd-anatomy__target {
+  position: relative;
+  display: inline-flex;
+}
+
+.cd-pointer {
+  position: absolute;
+  inline-size: var(--space-0);
+  block-size: var(--space-0);
+  pointer-events: none;
+}
+
+.cd-pointer__dot {
+  position: absolute;
+  inset-inline-start: var(--space-0);
+  inset-block-start: var(--space-0);
+  inline-size: var(--space-1);
+  block-size: var(--space-1);
+  border-radius: var(--radius-full);
+  background: var(--color-bg-inverse);
+  transform: translate(-50%, -50%);
+}
+
+.cd-pointer__line {
+  position: absolute;
+  inset-inline-start: var(--space-0);
+  inset-block-start: var(--space-0);
+  display: flex;
+  justify-content: center;
+  inline-size: var(--border-width-1);
+  block-size: var(--pointer-length);
+  background: var(--color-bg-inverse);
+}
+
+.cd-pointer--bottom .cd-pointer__line {
+  align-items: flex-end;
+  transform: translateX(-50%);
+}
+
+.cd-pointer--top .cd-pointer__line {
+  align-items: flex-start;
+  transform: translate(-50%, -100%);
+}
+
+/* El número va en el extremo libre del palito, centrado sobre él. */
+.cd-pointer--bottom .cd-pointer__marker {
+  transform: translateY(50%);
+}
+
+.cd-pointer--top .cd-pointer__marker {
+  transform: translateY(-50%);
+}
+
 /* Usage: Do y Don't */
 .cd-usage {
   display: grid;

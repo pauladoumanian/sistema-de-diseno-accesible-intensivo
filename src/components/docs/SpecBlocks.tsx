@@ -96,16 +96,48 @@ export type AnatomyPart = {
   description: string
 }
 
+export type AnatomyMarker = {
+  /** Dónde está el punto sobre el componente, en % de su ancho: «50%». */
+  x: string
+  /** Dónde está el punto sobre el componente, en % de su alto: «25%». */
+  y: string
+  /** Hacia dónde sale el palito desde el punto. */
+  side: 'top' | 'bottom'
+  /** Largo del palito, con tokens: «var(--space-10)». */
+  length: string
+}
+
 export type AnatomyProps = {
   /** El componente en su estado más completo (Focus u Open). */
   children: ReactNode
   parts: AnatomyPart[]
+  /** Un marcador por parte, en el mismo orden: punto sobre el componente, palito y número. */
+  markers?: AnatomyMarker[]
 }
 
 /** Anatomía: el componente y la leyenda numerada de sus partes. */
-export const Anatomy = ({ children, parts }: AnatomyProps) => (
+export const Anatomy = ({ children, parts, markers = [] }: AnatomyProps) => (
   <div className="cd-anatomy">
-    <div className="cd-anatomy__canvas">{children}</div>
+    <div className="cd-anatomy__canvas">
+      <div className="cd-anatomy__stage">
+        <div className="cd-anatomy__target">
+        {children}
+        {markers.map((m, i) => (
+          <span
+            key={parts[i]?.name ?? i}
+            className={`cd-pointer cd-pointer--${m.side}`}
+            style={{ insetInlineStart: m.x, insetBlockStart: m.y, '--pointer-length': m.length } as React.CSSProperties}
+            aria-hidden="true"
+          >
+            <span className="cd-pointer__dot" />
+            <span className="cd-pointer__line">
+              <span className="cd-marker cd-pointer__marker">{i + 1}</span>
+            </span>
+          </span>
+        ))}
+        </div>
+      </div>
+    </div>
     <ol className="cd-anatomy__legend">
       {parts.map((part, i) => (
         <li key={part.name}>
@@ -184,7 +216,7 @@ export const PatternNote = ({ contract }: ContractProps) => (
       </div>
     </dl>
     {contract.apgWarnings.length > 0 && (
-      <div className="cd-callout cd-callout--warning">
+      <div className="cd-pointer cd-pointer--warning">
         <strong>Avisos de la APG</strong>
         <ul>
           {contract.apgWarnings.map((w) => (

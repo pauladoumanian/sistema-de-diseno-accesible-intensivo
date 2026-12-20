@@ -56,6 +56,14 @@ export const Disabled = meta.story({
 
 // --- Estados, para la sección Estados de la documentación (sin matriz: una fila por variante) ---
 
+// Etiquetas de las filas de la documentación: tipografía del sistema (body/md), no la serifa por defecto.
+const labelStyle = {
+  fontFamily: 'var(--typography-body-md-font-family)',
+  fontSize: 'var(--typography-body-md-font-size)',
+  fontWeight: 'var(--typography-body-md-font-weight)',
+  lineHeight: 'var(--typography-body-md-line-height)',
+} as const
+
 const stateItems: { state: State; label: string }[] = [
   { state: 'enabled', label: 'Enabled' },
   { state: 'hover', label: 'Hover' },
@@ -67,7 +75,7 @@ const StatesRow = ({ variant, label }: { variant: 'primary' | 'secondary'; label
   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-6)', alignItems: 'flex-end' }}>
     {[...stateItems, { state: 'disabled' as const, label: 'Disabled' }].map((item) => (
       <div key={item.state} style={{ display: 'grid', gap: 'var(--space-2)', justifyItems: 'start' }}>
-        <span>{item.label}</span>
+        <span style={labelStyle}>{item.label}</span>
         <Button
           label={label}
           variant={variant}
@@ -96,10 +104,7 @@ export const Sizes = meta.story({
   render: () => (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-6)', alignItems: 'flex-end' }}>
       {(['large', 'medium', 'small'] as const).map((size) => (
-        <div key={size} style={{ display: 'grid', gap: 'var(--space-2)', justifyItems: 'start' }}>
-          <span>{size[0].toUpperCase() + size.slice(1)}</span>
-          <Button label="Continuar" variant="primary" size={size} />
-        </div>
+        <Button key={size} label={size[0].toUpperCase() + size.slice(1)} variant="primary" size={size} />
       ))}
     </div>
   ),

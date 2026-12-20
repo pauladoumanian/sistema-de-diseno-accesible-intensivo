@@ -53,6 +53,11 @@ body/sm-strong.
 ## Anatomy
 
 <Anatomy
+  markers={[
+    { x: '50%', y: '25%', side: 'top', length: 'var(--space-10)' },
+    { x: '14%', y: '83%', side: 'bottom', length: 'calc(var(--space-9) + var(--space-2))' },
+    { x: '95%', y: '106%', side: 'bottom', length: 'calc(var(--space-10) + var(--space-3))' },
+  ]}
   parts={[
     {
       name: 'Label',
@@ -71,7 +76,7 @@ body/sm-strong.
     },
   ]}
 >
-  <Button label="Continuar" />
+  <Button label="Continuar" className="pseudo-focus-visible" />
 </Anatomy>
 
 ## Usage
