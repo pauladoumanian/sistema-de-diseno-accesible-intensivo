@@ -46,13 +46,6 @@ y Content es `children`.
 
 <Canvas of={DrawerStories.VariantNextStep} />
 
-## Tamaños
-
-Tres anchos, que son un máximo: en pantallas más estrechas el panel ocupa todo el ancho. Small, 424 px:
-el de por defecto. Medium, 880 px. Large, 1280 px.
-
-<Canvas of={DrawerStories.Sizes} />
-
 ## Estados
 
 Closed y Open. Cerrado, solo se ve el button que lo abre. Al abrir, el focus entra en el drawer y la
@@ -153,8 +146,6 @@ página de detrás queda inerte; al cerrar, el focus vuelve al button que lo abr
 
 <p>{contract.accessibleName}</p>
 
-<Canvas of={DrawerStories.AccessibleName} />
-
 ### Keyboard
 
 <KeyboardTable contract={contract} />
@@ -180,9 +171,9 @@ el focus pasa al Step title. Al cerrar, el focus vuelve al button que lo abrió 
 
 #### Target size
 
-Los buttons de cerrar y volver miden 44 × 44 px (size/target-min), aunque el icono se ve de 32 px.
+El drawer mide 424 px de ancho. Los buttons de cerrar y volver miden 44 × 44 px (size/target-min), aunque el icono se ve de 32 px.
 
-<Canvas of={DrawerStories.SizeWidths} />
+<Canvas of={DrawerStories.Measures} />
 
 ### ARIA
 

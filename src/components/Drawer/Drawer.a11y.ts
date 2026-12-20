@@ -36,7 +36,7 @@ export const contract: A11yContract = {
   wcag: [
     { criterion: '1.3.1 Info and Relationships (A)', how: 'El dialog tiene nombre (aria-labelledby) y los títulos son headings: title de nivel 2 y Step title de nivel 3.' },
     { criterion: '1.4.3 Contrast (Minimum) (AA)', how: 'Title, Step title y texto del contenido son text/primary sobre bg/surface (ver States).' },
-    { criterion: '1.4.10 Reflow (AA)', how: 'El ancho es un máximo: en pantallas estrechas el panel ocupa todo el ancho y el contenido hace scroll dentro.' },
+    { criterion: '1.4.10 Reflow (AA)', how: 'El ancho (424 px) es un máximo: en pantallas estrechas el panel ocupa todo el ancho y el contenido hace scroll dentro.' },
     { criterion: '1.4.11 Non-text Contrast (AA)', how: 'Los iconos de cerrar y volver (text/secondary) y el anillo de focus superan 3:1 con bg/surface.' },
     { criterion: '2.1.1 Keyboard (A)', how: 'Todo se hace con teclado: cerrar con Esc o con Enter / Space en el button de cerrar, volver con el button de volver.' },
     { criterion: '2.1.2 No Keyboard Trap (A)', how: 'El focus queda dentro a propósito mientras está abierto, y siempre hay salida: Esc y el button de cerrar.' },
@@ -51,7 +51,6 @@ export const contract: A11yContract = {
     'La APG recomienda que la secuencia de Tab de todo dialog incluya un button visible que lo cierre: por eso Show close es true por defecto y no conviene quitarlo.',
   ],
   figmaDifferences: [
-    'El ancho del drawer no es una propiedad de la ficha de Figma (el maestro mide 424 px). Se añaden tres tamaños con ancho fijo, sin tokens (decisión de Paula: no se reutilizan): Small, 424 px; Medium, 880 px; Large, 1280 px. Falta crear la propiedad Size en Figma.',
     'El button de cerrar y el de volver solo tienen el estado Enabled en Figma. En código llevan además el anillo de focus estándar; no hay Hover ni Pressed porque Figma no los define.',
     'La ficha dice que al abrir el focus va «al title o al primer control». Se elige el title, que es lo que pide la nota de la APG sobre el focus inicial y lo que hace showModal() con el primer elemento enfocable.',
   ],

@@ -9,7 +9,7 @@ const slot = <div className="drawer-slot">Contenido del paso</div>
 
 // Un button abre el drawer y el drawer devuelve el focus a ese button al cerrar.
 // `open` es el estado inicial (State = Open / Closed en Figma) y se puede cambiar con el control.
-const Demo = ({ open: openArg = true, onOpenChange, ...props }: DrawerProps) => {
+const Demo = ({ open: openArg = false, onOpenChange, ...props }: DrawerProps) => {
   const [open, setOpen] = useState(openArg)
   return (
     <>
@@ -31,8 +31,8 @@ const Demo = ({ open: openArg = true, onOpenChange, ...props }: DrawerProps) => 
 const meta = preview.meta({
   component: Drawer,
   args: {
-    open: true,
-    size: 'small',
+    // Empieza cerrado: el button «Ver disponibilidad» abre el drawer lateral con su scrim.
+    open: false,
     title: 'Disponibilidad',
     stepTitle: 'Configura tu escapada',
     showClose: true,
@@ -41,24 +41,30 @@ const meta = preview.meta({
   },
   argTypes: {
     open: { control: 'boolean' },
-    size: { control: 'radio', options: ['small', 'medium', 'large'] },
     back: { control: 'boolean' },
     showClose: { control: 'boolean' },
   },
   parameters: {
     // El drawer ocupa toda la altura: la story usa todo el espacio.
     layout: 'fullscreen',
-    controls: { include: ['open', 'size', 'back', 'showClose', 'title', 'stepTitle'] },
+    controls: { include: ['open', 'back', 'showClose', 'title', 'stepTitle'] },
   },
-  // La key reinicia el estado cuando el control `open` cambia. En la página de documentación el
-  // panel se pinta en su sitio (no modal): si no, taparía la propia página.
-  render: (args, { viewMode }) => <Demo key={String(args.open)} {...args} modal={viewMode !== 'docs'} />,
+  // La key reinicia el estado cuando el control `open` cambia.
+  render: (args) => <Demo key={String(args.open)} {...args} />,
 })
 
 // --- Visibles en la barra lateral: primer paso y paso siguiente (Back de Figma), y el teclado ---
 
 export const FirstStep = meta.story({
   args: { back: false },
+  // El button abre el drawer lateral, modal y con scrim.
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Ver disponibilidad' }))
+    const dialog = await canvas.findByRole('dialog', { name: 'Disponibilidad' })
+    await expect(dialog).toBeVisible()
+    // Es modal: está en la capa superior, con el scrim (::backdrop) detrás.
+    await expect(dialog.matches(':modal')).toBe(true)
+  },
 })
 
 export const NextStep = meta.story({
@@ -67,13 +73,6 @@ export const NextStep = meta.story({
 
 // --- Ilustraciones fijas para la documentación: no cambian con los controles ---
 // Pintan el panel en su sitio (`modal={false}`), sin scrim y sin atrapar el focus de la página.
-
-const labelStyle = {
-  fontFamily: 'var(--doc-font-family)',
-  fontSize: 'var(--doc-body-size)',
-  fontWeight: 'var(--doc-body-weight)',
-  lineHeight: 'var(--doc-body-line-height)',
-} as const
 
 const nextStepProps = { back: true, stepTitle: 'Elige horario', backLabel: 'Volver a Configura tu escapada' }
 
@@ -92,29 +91,6 @@ export const VariantNextStep = meta.story({
     <Drawer open modal={false} title="Disponibilidad" {...nextStepProps}>
       {slot}
     </Drawer>
-  ),
-})
-
-// Tamaños: los tres anchos, uno debajo de otro (el de 1280 px no cabe al lado).
-export const Sizes = meta.story({
-  tags: ['!dev'],
-  render: () => (
-    <div style={{ display: 'grid', gap: 'var(--doc-space-6)' }}>
-      {(
-        [
-          ['small', 'Small · 424 px'],
-          ['medium', 'Medium · 880 px'],
-          ['large', 'Large · 1280 px'],
-        ] as const
-      ).map(([size, label]) => (
-        <div key={size} style={{ display: 'grid', gap: 'var(--doc-space-2)', justifyItems: 'start' }}>
-          <span style={labelStyle}>{label}</span>
-          <Drawer open modal={false} size={size} title="Disponibilidad" stepTitle="Configura tu escapada">
-            {slot}
-          </Drawer>
-        </div>
-      ))}
-    </div>
   ),
 })
 
@@ -137,7 +113,7 @@ export const StatesOpen = meta.story({
 
 export const AccessibleName = meta.story({
   tags: ['!dev'],
-  args: { back: true, stepTitle: 'Elige horario', backLabel: 'Volver a Configura tu escapada' },
+  args: { open: true, back: true, stepTitle: 'Elige horario', backLabel: 'Volver a Configura tu escapada' },
   play: async ({ canvas }) => {
     // El dialog se llama como su title; los buttons de icono, por su aria-label.
     const dialog = await canvas.findByRole('dialog', { name: 'Disponibilidad' })
@@ -149,24 +125,18 @@ export const AccessibleName = meta.story({
   },
 })
 
-// Medidas: ancho máximo de cada tamaño, 44 × 44 px de los buttons de icono.
-export const SizeWidths = meta.story({
+// Medidas: ancho del panel (424 px, el de Figma) y 44 × 44 px de los buttons de icono.
+export const Measures = meta.story({
   tags: ['!dev'],
   render: () => (
-    <>
-      {(['small', 'medium', 'large'] as const).map((size) => (
-        <Drawer key={size} open modal={false} size={size} title={`Drawer ${size}`} stepTitle="Paso">
-          {slot}
-        </Drawer>
-      ))}
-    </>
+    <Drawer open modal={false} title="Disponibilidad" stepTitle="Configura tu escapada">
+      {slot}
+    </Drawer>
   ),
   play: async ({ canvas }) => {
-    const maxWidth = (name: string) => getComputedStyle(canvas.getByRole('dialog', { name })).maxInlineSize
-    await expect(maxWidth('Drawer small')).toBe('424px')
-    await expect(maxWidth('Drawer medium')).toBe('880px')
-    await expect(maxWidth('Drawer large')).toBe('1280px')
-    const close = canvas.getAllByRole('button', { name: 'Cerrar' })[0].getBoundingClientRect()
+    const dialog = canvas.getByRole('dialog', { name: 'Disponibilidad' })
+    await expect(getComputedStyle(dialog).maxInlineSize).toBe('424px')
+    const close = canvas.getByRole('button', { name: 'Cerrar' }).getBoundingClientRect()
     await expect(close.width).toBe(44)
     await expect(close.height).toBe(44)
   },
@@ -175,7 +145,7 @@ export const SizeWidths = meta.story({
 // Sin button de cerrar (Show close = false): el drawer sigue teniendo nombre y contenido.
 export const WithoutClose = meta.story({
   tags: ['!dev'],
-  args: { showClose: false },
+  args: { open: true, showClose: false },
   play: async ({ canvas }) => {
     await expect(canvas.queryByRole('button', { name: 'Cerrar' })).toBeNull()
     await expect(canvas.getByRole('dialog', { name: 'Disponibilidad' })).toBeVisible()

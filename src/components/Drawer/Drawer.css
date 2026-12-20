@@ -7,7 +7,7 @@
   padding: var(--space-0);
   border: none;
   inline-size: 100%;
-  /* Ancho fijo del drawer Small: medida del diseño, no un token (decisión de Paula). */
+  /* Ancho fijo del drawer: la medida de Figma, no un token (decisión de Paula). */
   /* stylelint-disable-next-line ds/use-tokens */
   max-inline-size: 424px;
   block-size: 100%;
@@ -21,16 +21,6 @@
 .drawer[open] {
   display: flex;
   flex-direction: column;
-}
-
-.drawer--medium {
-  /* stylelint-disable-next-line ds/use-tokens */
-  max-inline-size: 880px;
-}
-
-.drawer--large {
-  /* stylelint-disable-next-line ds/use-tokens */
-  max-inline-size: 1280px;
 }
 
 /* Scrim: bg/overlay sobre la página. */

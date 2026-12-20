@@ -14,11 +14,6 @@ export type DrawerProps = Omit<ComponentPropsWithRef<'dialog'>, 'children' | 'ti
   defaultOpen?: boolean
   /** Se llama al abrir o cerrar: con Esc, con el button de cerrar o pulsando el scrim. */
   onOpenChange?: (open: boolean) => void
-  /**
-   * Tamaño (`Size`). `small`: 424 px, el de por defecto. `medium`: 880 px. `large`: 1280 px.
-   * Es un ancho máximo: en pantallas estrechas el panel ocupa todo el ancho.
-   */
-  size?: 'small' | 'medium' | 'large'
   /** Título del drawer (`Title` en Figma). Es su nombre accesible: «Disponibilidad». */
   title: string
   /** Título del paso (`Step title` en Figma). Al cambiarlo, el focus pasa a él: «Configura tu escapada». */
@@ -51,7 +46,6 @@ export const Drawer = ({
   open: openProp,
   defaultOpen = false,
   onOpenChange,
-  size = 'small',
   title,
   stepTitle,
   back = false,
@@ -98,7 +92,7 @@ export const Drawer = ({
     }
   }, [stepTitle, open])
 
-  const classes = ['drawer', size !== 'small' && `drawer--${size}`, !modal && 'drawer--inline', className]
+  const classes = ['drawer', !modal && 'drawer--inline', className]
     .filter(Boolean)
     .join(' ')
 
