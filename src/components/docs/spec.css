@@ -250,14 +250,19 @@
   border-radius: var(--radius-4);
 }
 
-/* Playground de la documentación: el botón queda como la primera fila de la tabla de props. */
-.cd-playground .sbdocs-preview.sbdocs-preview {
-  margin-block-end: var(--space-0);
-  border-end-start-radius: var(--radius-0);
-  border-end-end-radius: var(--radius-0);
-  box-shadow: none;
+/* Playground de la documentación: el botón queda como la primera fila de la tabla de props,
+   y todo va en una sola caja con borde. */
+.cd-playground {
+  overflow: hidden;
   border: var(--border-width-1) solid var(--color-border-default);
-  border-block-end: 0;
+  border-radius: var(--radius-12);
+}
+
+.cd-playground .sbdocs-preview.sbdocs-preview {
+  margin-block: var(--space-0);
+  border: none;
+  border-radius: var(--radius-0);
+  box-shadow: none;
 }
 
 .cd-playground .sbdocs-content table.docblock-argstable,
