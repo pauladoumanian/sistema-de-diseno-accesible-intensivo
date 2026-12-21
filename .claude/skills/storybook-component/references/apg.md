@@ -132,12 +132,12 @@ Reglas del formato (el lint las lee como texto, así que no las cambies):
 
 ## Figma y la APG
 
-Compara el contrato con la ficha de Figma (Accessibility & code y Anatomy) **antes** de escribir código. Son diferencias:
+Compara el contrato con la ficha de Figma (Accesibilidad y código y Anatomía) **antes** de escribir código. Son diferencias:
 
 - La APG pide una tecla obligatoria que la ficha no tiene, o la ficha tiene una tecla con otra acción.
 - El rol o el elemento no coinciden (la ficha dice `<div>` clicable y la APG pide `<button>`).
 - El focus va a otro sitio (al abrir, la ficha lo deja en el trigger y la APG lo lleva al panel).
-- Falta un estado que la APG necesita ver (un Focus, un Expanded, un Checked que se distinga sin color).
+- Falta un estado que la APG necesita ver (un Focus, un Open, un Checked que se distinga sin color).
 - El nombre accesible de la ficha no contiene el texto visible.
 
 Cuando hay una diferencia:

@@ -1,0 +1,92 @@
+import { Canvas, Controls, Meta, Source } from '@storybook/addon-docs/blocks'
+import * as SelectStories from './Select.stories'
+import { contract } from './Select.a11y'
+import { AriaTable, ContractList, ContrastTable, DocLinks, KeyboardTable, PatternNote, WcagTable } from '../docs/SpecBlocks'
+
+<Meta of={SelectStories} />
+
+# Select
+
+Elige una opción de una lista corta, como la edad de un menor. Es siempre un `<select>` nativo: el
+navegador da el teclado, la lista y su versión táctil. Se documenta en la ficha del Occupancy
+selector, donde se usa.
+
+<DocLinks figma="https://www.figma.com/design/iQsVtsnywiehO4ZO0g0xSk/?node-id=2081-39481" />
+
+<div className="cd-playground">
+  <Canvas of={SelectStories.Default} sourceState="none" />
+  <Controls of={SelectStories.Default} />
+</div>
+
+## Estados
+
+Enabled, Focus y Disabled. La lista abierta es la del sistema: cambia en cada navegador y en el
+móvil es una rueda o una hoja.
+
+<Canvas of={SelectStories.States} />
+
+## Accesibilidad y código
+
+<PatternNote contract={contract} />
+
+### Nombre accesible
+
+<p>{contract.accessibleName}</p>
+
+### Teclado
+
+<KeyboardTable contract={contract} />
+
+### Estados
+
+<ContrastTable
+  rows={[
+    { part: 'Texto del campo', foreground: 'text/secondary', background: 'bg/surface', kind: 'text' },
+    { part: 'Ayuda', foreground: 'text/secondary', background: 'bg/surface', kind: 'text' },
+    { part: 'Borde', foreground: 'border/strong', background: 'bg/surface', kind: 'non-text' },
+    { part: 'Chevron', foreground: 'icon/secondary', background: 'bg/surface', kind: 'non-text' },
+    { part: 'Anillo de focus', foreground: 'border/focus', background: 'bg/surface', kind: 'non-text' },
+  ]}
+/>
+
+Disabled queda fuera de los criterios de contraste de la WCAG.
+
+#### Focus
+
+<ContractList contract={contract} list="focus" />
+
+### ARIA
+
+<AriaTable contract={contract} />
+
+### WCAG
+
+<WcagTable contract={contract} />
+
+### Decisiones
+
+<ContractList contract={contract} list="figmaDifferences" />
+
+### Código
+
+<Source
+  language="html"
+  code={`<select aria-label="Añadir menor (de 0 a 17 años)" aria-describedby="edad-ayuda">
+  <option value="">Añadir menor (de 0 a 17 años)</option>
+  <optgroup label="Bebés (de 0 a 23 meses)">
+    <option value="0">Menos de 1 año</option>
+    <option value="1">1 año</option>
+  </optgroup>
+  <optgroup label="Niños (de 2 a 17 años)">…</optgroup>
+</select>
+<p id="edad-ayuda">Selecciona la edad que tendrá al final de la estancia.</p>`}
+/>
+
+Es un `<select>` nativo con `appearance: none` solo para dibujar el campo de Figma: el teclado, la
+lista y el selector del móvil siguen siendo los del sistema.
+
+### Pruebas manuales
+
+Lo que axe y los tests no comprueban. Repásalo antes de dar el componente por bueno.
+
+<ContractList contract={contract} list="manualChecks" />

@@ -2,7 +2,7 @@
 
 Especificación medida sobre la ficha del **Button** (`2081:39045`), la plantilla que se duplica. Las del **Occupancy selector** (`2081:39481`) y el **Drawer** (`2109:405`) siguen el mismo patrón y añaden subsecciones.
 
-Los nombres de capa van en español, salvo los títulos visibles de sección, que van en inglés. Mantén los nombres de capa exactos: la estructura se reconoce por ellos.
+Los nombres de capa y los títulos visibles van en castellano; el frame de cada sección se llama como su título («Variantes», «Anatomía»…). Mantén los nombres de capa exactos: la estructura se reconoce por ellos.
 
 ## Raíz
 
@@ -25,11 +25,11 @@ Vertical, gap 16.
 | descripción (texto) | una frase: para qué sirve y, si hace falta, cuándo usar otro componente | `doc/body-lg` | `color/text/secondary` |
 | `Nota` (padding 8/16, radio 6, hug) | «El componente maestro está a la derecha de esta página.» Si hay varios: «Los componentes maestros (A, B y C) están a la derecha de esta página.» | `doc/body` | fill `color/bg/subtle`, texto `color/text/primary` |
 
-### 2. `Variants`
+### 2. `Variantes`
 
 Vertical, gap 24.
 
-1. Título «Variants»: `doc/section`, `color/text/primary`.
+1. Título «Variantes»: `doc/section`, `color/text/primary`.
 2. Texto: cuántas variantes y estados tiene, y la lista de propiedades. `doc/body-lg`, `color/text/secondary`.
    - «Una variante, Primary, en cinco estados. Propiedades: Variant, State y Label (texto del label).»
    - «Dos variantes: primer paso y paso siguiente, que añade el button de volver. Propiedades: Back, Title, Step title, Show close y Content (el contenido de cada paso).»
@@ -37,19 +37,19 @@ Vertical, gap 24.
    - `Columnas`: horizontal, gap 16. Primero `espacio` (frame vacío de 140 × 1) y después un texto por columna (estado o valor), con ancho FILL, `doc/caption` y `color/text/secondary`.
    - Una fila por variante: horizontal, gap 16, alineada al centro en vertical. La capa se llama `Principal` en el Button; para otras filas usa el nombre de la variante en español. Lleva la etiqueta de la fila (texto de 140 px, `doc/caption`, `color/text/secondary`) y una `Celda` por columna.
    - `Celda`: horizontal, padding 32/16, radio 12, fill `color/bg/subtle`, FILL × FILL, contenido centrado. Dentro va **una instancia** del maestro en esa combinación.
-   - Si hay más de ~5 columnas o las piezas son anchas, parte la matriz en dos `Matriz` seguidas (como el trigger del Occupancy selector: Enabled/Hover y Open/Disabled).
+   - Si hay más de ~5 columnas o las piezas son anchas, parte la matriz en dos `Matriz` seguidas (como el trigger del Occupancy selector).
 
 ### 2b. Subsecciones (solo en componentes compuestos)
 
-Una por pieza, entre `Variants` y `Anatomy`. La capa va en español (`Disparador`, `Botón de paso y contador`) y es vertical con gap 24.
+Una por pieza, entre `Variantes` y `Anatomía`. La capa va en español (`Disparador`, `Botón de paso y contador`) y es vertical con gap 24.
 
-- Título visible en inglés con el nombre de la pieza: «Trigger», «Spin button/button y spin button». Estilo `doc/subsection`, `color/text/primary`.
+- Título visible con el nombre de la pieza: el del componente si lo es («Trigger», «Select»), y si no, en castellano («Menores»). Estilo `doc/subsection`, `color/text/primary`.
 - Texto: qué es la pieza, qué estados tiene, qué propiedades y alguna medida clave. `doc/body-lg`, `color/text/secondary`.
-- Una o varias `Matriz` con la misma estructura que en Variants.
+- Una o varias `Matriz` con la misma estructura que en Variantes.
 
-### 3. `Anatomy`
+### 3. `Anatomía`
 
-Vertical, gap 24. Título «Anatomy» (`doc/section`).
+Vertical, gap 24. Título «Anatomía» (`doc/section`).
 
 `Anatomía`: horizontal, gap 48, centrada en vertical.
 
@@ -76,30 +76,30 @@ Vertical, gap 24. Título «Anatomy» (`doc/section`).
 5. Pon arriba las partes de la mitad superior y abajo el resto. Ordena los números de izquierda a derecha y, dentro de cada fila, deja al menos 32 px entre marcadores.
 6. Borra las plantillas.
 
-### 4. `Usage`
+### 4. `Uso`
 
-Vertical, gap 24. Título «Usage» (`doc/section`).
+Vertical, gap 24. Título «Uso» (`doc/section`).
 
 `Uso`: horizontal, gap 32. Contiene dos tarjetas, `Haz` y `No hagas` (añade más parejas en otra fila `Uso` si hace falta):
 
 - La tarjeta es vertical, sin padding, radio 12, borde 1 px `color/border/default`, FILL × FILL.
-- `Escenario`: horizontal, padding 48/24, gap 12, alto fijo de 200, fill `color/bg/subtle`, contenido centrado. Dentro, instancias del componente en una situación realista. En Don't, el escenario **muestra el error**: el label en mayúsculas, el trigger sin label…
+- `Escenario`: horizontal, padding 48/24, gap 12, alto fijo de 200, fill `color/bg/subtle`, contenido centrado. Dentro, instancias del componente en una situación realista. En No hagas, el escenario **muestra el error**: el label en mayúsculas, el trigger sin label…
 - `Texto`: vertical, padding 16/24/24/24, gap 8.
-  - «Do» en `color/feedback/success/content` o «Don't» en `color/feedback/error/content`, con `doc/body-strong`;
+  - «Haz» en `color/feedback/success/content` o «No hagas» en `color/feedback/error/content`, con `doc/body-strong`;
   - la regla en `doc/body`, `color/text/primary`, ancho FILL.
 
-### 5. `Accessibility & code`
+### 5. `Accesibilidad y código`
 
-Vertical, gap 24. Título «Accessibility & code» (`doc/section`).
+Vertical, gap 24. Título «Accesibilidad y código» (`doc/section`).
 
-`Guía`: horizontal **con wrap**, gap 32, y cuatro tarjetas de 720 de ancho fijo (2 × 2). Cada tarjeta es vertical, padding 24, gap 12, radio 12 y fill `color/bg/subtle`. El título visible de cada una va en inglés (`doc/body-strong`, `color/text/primary`) y el cuerpo en `doc/body`, `color/text/secondary`.
+`Guía`: horizontal **con wrap**, gap 32, y cuatro tarjetas de 720 de ancho fijo (2 × 2). Cada tarjeta es vertical, padding 24, gap 12, radio 12 y fill `color/bg/subtle`. El título visible de cada una va en castellano (`doc/body-strong`, `color/text/primary`) y el cuerpo en `doc/body`, `color/text/secondary`.
 
 | Capa | Título | Contenido |
 |---|---|---|
-| `Nombre accesible` | Accessible name | De dónde sale el nombre (texto visible, `aria-labelledby`, `aria-label`), con un ejemplo entre «», y qué hacer cuando falta contexto. |
-| `Teclado` | Keyboard | Una fila `Tecla` por tecla o combinación: horizontal, gap 16, FILL, centrada en vertical. A la izquierda, un frame `Tecla` de 150 de ancho con el chip de la tecla (borde, `doc/caption`): «Tab», «Shift + Tab», «Enter or Space», «Esc», «Arrow Up / Down». A la derecha, la acción en `doc/body`. |
-| `Estados` | States | La lista de estados y lo que pasa en cada uno, los **contrastes medidos** (4.77:1…) y el comportamiento del focus al abrir o cerrar. |
-| `En código` | Code | `Código`: horizontal, padding 8/12, radio 6, fill `color/bg/surface`, borde 1 px `color/border/strong`. Dentro, el HTML mínimo en una línea (`doc/caption`, `color/text/primary`). Debajo, una nota en `doc/caption` y `color/text/secondary` sobre el elemento nativo y lo que hay que programar a mano si no se usa. |
+| `Nombre accesible` | Nombre accesible | De dónde sale el nombre (texto visible, `aria-labelledby`, `aria-label`), con un ejemplo entre «», y qué hacer cuando falta contexto. |
+| `Teclado` | Teclado | Una fila `Tecla` por tecla o combinación: horizontal, gap 16, FILL, centrada en vertical. A la izquierda, un frame `Tecla` de 150 de ancho con el chip de la tecla (borde, `doc/caption`): «Tab», «Shift + Tab», «Enter or Space», «Esc», «Arrow Up / Down». A la derecha, la acción en `doc/body`. |
+| `Estados` | Estados | La lista de estados y lo que pasa en cada uno, los **contrastes medidos** (4.77:1…) y el comportamiento del focus al abrir o cerrar. |
+| `En código` | Código | `Código`: horizontal, padding 8/12, radio 6, fill `color/bg/surface`, borde 1 px `color/border/strong`. Dentro, el HTML mínimo en una línea (`doc/caption`, `color/text/primary`). Debajo, una nota en `doc/caption` y `color/text/secondary` sobre el elemento nativo y lo que hay que programar a mano si no se usa. |
 
 ## Espaciado
 
@@ -120,7 +120,7 @@ Los paddings y gaps de la ficha se escriben a mano en la plantilla, pero todos l
 
 Se enlaza con `node.setBoundVariable('paddingTop', variable)`. Si aparece un valor que no está en la tabla, no lo cambies: avísalo en el resumen.
 
-Ya se sabe que el chip de cada tecla (el `Frame` dentro de `Tecla`, en Keyboard) tiene padding vertical 2, que no está en la escala. Se deja como está y se avisa, hasta que Paula decida.
+Ya se sabe que el chip de cada tecla (el `Frame` dentro de `Tecla`, en Teclado) tiene padding vertical 2, que no está en la escala. Se deja como está y se avisa, hasta que Paula decida.
 
 Los radios de la ficha son 6 y 12. El 12 se enlaza a `radius/12`; el 6 no está en la escala, así que se deja a mano, como en las fichas que ya existen, y se avisa.
 

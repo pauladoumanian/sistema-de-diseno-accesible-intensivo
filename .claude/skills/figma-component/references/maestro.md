@@ -1,6 +1,6 @@
 # Componente maestro
 
-Reglas sacadas de los maestros que ya existen en la página Componentes: Button, Icon button, Spin button/button, Spin button, Occupancy row, Occupancy trigger, Occupancy panel, Occupancy selector, Drawer slot, Drawer content, Drawer, Slider thumb y Slider.
+Reglas sacadas de los maestros que ya existen en la página Componentes: Button, Icon button, Spin button/button, Spin button/value, Spin button, Select, Occupancy selector/message, Occupancy selector/trigger, Occupancy selector/panel, Occupancy selector, Drawer/slot, Drawer content, Drawer, Slider thumb y Slider.
 
 ## Dónde va
 
@@ -12,7 +12,7 @@ Reglas sacadas de los maestros que ya existen en la página Componentes: Button,
 
 | Qué | Regla | Ejemplos reales |
 |---|---|---|
-| Componente / set | Inglés, Sentence case | `Button`, `Spin button/button`, `Occupancy trigger`, `Drawer slot` |
+| Componente / set | Inglés, Sentence case | `Button`, `Spin button`, `Select`; las piezas de un compuesto, con barra y en minúscula: `Spin button/button`, `Occupancy selector/trigger`, `Drawer/slot` |
 | Propiedad de variante | Inglés, Title case, una palabra si se puede | `Variant`, `State`, `Limit`, `Icon`, `Back` |
 | Valores de variante | Inglés, Title case | `Primary`; `Enabled`, `Hover`, `Pressed`, `Focus`, `Disabled`; `Open`, `Closed`; `Subtract`, `Add`; `None`, `Min`, `Max`; `True`, `False` |
 | Propiedad de texto | Lo que contiene | `Label`, `Value`, `Title`, `Step title`, `Description` |
@@ -20,12 +20,12 @@ Reglas sacadas de los maestros que ya existen en la página Componentes: Button,
 | Instance swap | Lo que se cambia | `Content` |
 | Capas internas | Inglés, nombre de la parte | `Label`, `Value`, `Circle`, `State layer`, `Field box` |
 
-Nunca dejes `Property 1` ni nombres por defecto (`Frame 12`, `Rectangle`). Los nombres de la anatomía de la ficha tienen que coincidir con las capas.
+Nunca dejes `Property 1` ni nombres por defecto (`Frame 12`, `Rectangle`). Cada parte de la anatomía corresponde a una capa, pero en la ficha va en castellano: la capa `Close button` es «Botón de cerrar».
 
 ## Estados
 
 - **Interactivo y simple** (como un button): `State = Enabled | Hover | Pressed | Focus | Disabled`. Quita `Pressed` si no cambia nada respecto a Hover (Icon button y Spin button/button no lo tienen).
-- **Disclosure / desplegable**: `State = Enabled | Open | Disabled` en el trigger (el Occupancy trigger no tiene Hover), y `State = Closed | Open` en el compuesto. `Open` = expanded y con focus.
+- **Disclosure / desplegable**: el focus y el estado abierto son independientes, como en código (`:focus-visible` y `aria-expanded`). En el trigger, dos propiedades: `State = Enabled | Focus | Disabled` y `Panel = Closed | Open` (Disabled solo con Closed). En el compuesto, `State = Closed | Open`. Abierto y cerrado siempre se llaman Open y Closed, en todas las piezas; «expanded» solo aparece como el atributo de código `aria-expanded`. El Occupancy selector/trigger no tiene Hover.
 - **Con límites**: una propiedad de variante aparte (`Limit = None | Min | Max`). En el límite, el control correspondiente queda `Disabled`.
 - **Con variantes visuales**: `Variant` delante de `State` (`Variant=Primary, State=Hover`; el Button tiene `Variant = Primary | Secondary`). Se llama `Variant` y no `Type` porque en código `type` es un atributo de `<button>`: así la propiedad tiene el mismo nombre en Figma y en código (`variant`). Una propiedad que no es visual sino de función puede tener otro nombre, como `Type = Subtract | Add` en el Spin button/button.
 - Las variantes se nombran `Propiedad=Valor, Propiedad=Valor`, en el orden en que se declaran las propiedades.
@@ -33,7 +33,7 @@ Nunca dejes `Property 1` ni nombres por defecto (`Frame 12`, `Rectangle`). Los n
 ## Construcción
 
 - Auto layout en todos los contenedores. Paddings y gaps **enlazados a `space/*`** (colección «Espaciado»: `space/0`=0, `/1`=4, `/2`=8, `/3`=12, `/4`=16, `/5`=20, `/6`=24, `/7`=32, `/8`=40, `/9`=48, `/10`=64). Incluye los ceros (`space/0`), como en Icon button y Spin button/button. Si un valor no está en la escala, **para y pregunta**.
-- Usa instancias de los maestros que ya existen: Drawer usa Icon button y Drawer slot; Occupancy selector usa Occupancy trigger y Occupancy panel, que a su vez usa Occupancy row → Spin button → Spin button/button.
+- Usa instancias de los maestros que ya existen: Drawer usa Icon button y Drawer slot; Occupancy selector usa Occupancy selector/trigger y Occupancy selector/panel, que a su vez usa Spin button, Select, Button e Icon button.
 - Si una pieza recibe contenido variable, crea un componente *slot* (`Drawer slot`: «Hueco para el contenido…») y exponlo con una propiedad instance swap `Content`.
 - Los textos editables se exponen como propiedades de texto, y las partes opcionales como booleanas.
 - Si una opción cambia la estructura (añade una pieza y mueve otras), es una **variante**, no una booleana. Ejemplo: `Range = False | True` en el Slider, que añade un segundo thumb y cambia el fill.
@@ -60,7 +60,7 @@ Leídos de los maestros de la página Componentes. Los nombres son los de la col
 | Campo / trigger | fill `color/bg/surface`, borde `color/border/strong` | — | (Open) borde `color/border/focus` | — | fill `color/bg/disabled`, borde `color/border/default` |
 | Label / valor del trigger | `color/text/secondary` / `color/text/primary` | — | (Open) label `color/text/accent` | — | `color/text/disabled` |
 | Icon button | sin fill | fill `color/bg/subtle` | — | fill `color/bg/surface` + anillo | — |
-| Control con borde (spin button) | fill `color/bg/surface`, borde `color/border/accent` | fill `color/bg/subtle` | — | anillo | borde `color/border/default` |
+| Control con borde (Spin button/button) | fill `color/bg/surface`, borde `color/border/accent` | fill `color/bg/subtle` | — | anillo | borde `color/border/default` |
 | Iconos | `color/icon/secondary` (icon button, trigger) o `color/icon/accent` (spin button) | `color/icon/primary` | (Open) `color/icon/accent` | `color/icon/primary` | `color/icon/disabled` |
 
 Un «—» significa que ese maestro no tiene ese estado. Si los maestros cambian, manda Figma: vuelve a leerlos y actualiza esta tabla.
@@ -73,7 +73,7 @@ Usa los estilos de texto de producto (`heading/xl…sm`, `body/lg`, `body/md`, `
 
 ### Focus
 
-Es el anillo estándar del Button `State=Focus`: dos `DROP_SHADOW` sin desenfoque ni desplazamiento, una con spread 2 en `color/bg/surface` (la separación) y otra con spread 4 en `color/border/focus` (el anillo). El resultado es un anillo de 2 px separado 2 px. Lo más seguro es copiar los `effects` de la variante `Variant=Primary, State=Focus` (`2094:37297`) y conservar el enlace a las variables. Se aplica al elemento que recibe el focus (en el spin button, al `Circle`).
+Es el anillo estándar del Button `State=Focus`: dos `DROP_SHADOW` sin desenfoque ni desplazamiento, una con spread 2 en `color/bg/surface` (la separación) y otra con spread 4 en `color/border/focus` (el anillo). El resultado es un anillo de 2 px separado 2 px. Lo más seguro es copiar los `effects` de la variante `Variant=Primary, State=Focus` (`2094:37297`) y conservar el enlace a las variables. Se aplica al elemento que recibe el focus (en el Spin button/button, al `Circle`).
 
 ### Tamaño y touch target
 
@@ -86,7 +86,7 @@ Los tamaños están en la colección **«Tamaños»** (ámbito WIDTH_HEIGHT), co
 | `size/target-min` | 44 | Touch target mínimo: Icon button, Spin button/button y cualquier área táctil. |
 
 - El alto del control va en **hug** con `minHeight` enlazado a su `size/*`, nunca con alto fijo: así el componente crece si el texto lo necesita, igual que en código. El padding vertical tiene que caber dentro del mínimo: en el Button, `space/3` (12 + 20 de interlineado + 12 = 44 ≤ 48).
-- Si el elemento visible es más pequeño (el círculo de 32 px del spin button), va centrado dentro de un área sin fill con `minWidth` y `minHeight` en `size/target-min`.
+- Si el elemento visible es más pequeño (el círculo de 32 px del Spin button/button), va centrado dentro de un área sin fill con `minWidth` y `minHeight` en `size/target-min`.
 - Hoy solo el Button usa estos tokens. El trigger (56), el Icon button y el Spin button/button (44) todavía tienen el tamaño a mano: al tocarlos, enlázalos.
 
 ### Radios y bordes
@@ -97,9 +97,9 @@ Están en la colección local **«Radios y bordes»**, con los mismos nombres y 
 |---|---|---|---|
 | `radius/0` | 0 | CORNER_RADIUS | Esquinas rectas. |
 | `radius/4` | 4 | CORNER_RADIUS | — |
-| `radius/8` | 8 | CORNER_RADIUS | Occupancy trigger y `Field box` de Drawer content. |
+| `radius/8` | 8 | CORNER_RADIUS | Occupancy selector/trigger, `Field box` del Select y de Drawer content. |
 | `radius/12` | 12 | CORNER_RADIUS | — |
-| `radius/full` | 9999 | CORNER_RADIUS | Pills y círculos: Button, Icon button, `Circle` del Spin button/button y del panel, `Handle` del Slider thumb. |
+| `radius/full` | 9999 | CORNER_RADIUS | Pills y círculos: Button, Icon button, `Circle` del Spin button/button, `Handle` del Slider thumb. |
 | `border-width/1` | 1 | STROKE_FLOAT | Bordes de campos y controles. |
 | `border-width/2` | 2 | STROKE_FLOAT | Bordes gruesos. El anillo de focus no es un borde: son effects. |
 
