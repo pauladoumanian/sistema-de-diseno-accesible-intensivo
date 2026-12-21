@@ -1,0 +1,211 @@
+/* Occupancy selector. Solo tokens (ver AGENTS.md). La ficha no tiene clases: nombre en kebab-case. */
+
+.occupancy-selector {
+  /* En bloque, no flex: así el panel (absolute) se coloca justo debajo del trigger. */
+  position: relative;
+  display: block;
+  inline-size: 100%;
+}
+
+/* --- Trigger: button con icono, label, value y chevron --- */
+
+.occupancy-selector__trigger {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  inline-size: 100%;
+  /* Mínimo, no alto fijo: crece si el texto lo necesita (WCAG 1.4.4 y 1.4.12). */
+  min-block-size: var(--size-control-lg);
+  margin: var(--space-0);
+  padding: var(--space-1) var(--space-4);
+  border: var(--border-width-1) solid var(--color-border-strong);
+  border-radius: var(--radius-8);
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  text-align: start;
+  cursor: pointer;
+}
+
+.occupancy-selector__icon,
+.occupancy-selector__chevron {
+  flex: none;
+  color: var(--color-icon-secondary);
+}
+
+.occupancy-selector__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-inline-size: var(--space-0);
+}
+
+.occupancy-selector__label {
+  color: var(--color-text-secondary);
+  font-family: var(--typography-body-sm-strong-font-family);
+  font-weight: var(--typography-body-sm-strong-font-weight);
+  font-size: var(--typography-body-sm-strong-font-size);
+  line-height: var(--typography-body-sm-strong-line-height);
+  letter-spacing: var(--typography-body-sm-strong-letter-spacing);
+}
+
+.occupancy-selector__value {
+  font-family: var(--typography-body-lg-font-family);
+  font-weight: var(--typography-body-lg-font-weight);
+  font-size: var(--typography-body-lg-font-size);
+  line-height: var(--typography-body-lg-line-height);
+  letter-spacing: var(--typography-body-lg-letter-spacing);
+}
+
+/* Panel=Open: borde de 2 px, label y iconos en azul y chevron hacia arriba (no solo color). */
+.occupancy-selector__trigger[aria-expanded='true'] {
+  /* El borde crece hacia dentro: el padding baja lo mismo para que nada se mueva. */
+  padding-inline: calc(var(--space-4) - var(--border-width-1));
+  padding-block: calc(var(--space-1) - var(--border-width-1));
+  border: var(--border-width-2) solid var(--color-border-focus);
+}
+
+.occupancy-selector__trigger[aria-expanded='true'] .occupancy-selector__label {
+  color: var(--color-text-accent);
+}
+
+.occupancy-selector__trigger[aria-expanded='true'] .occupancy-selector__icon,
+.occupancy-selector__trigger[aria-expanded='true'] .occupancy-selector__chevron {
+  color: var(--color-icon-accent);
+}
+
+.occupancy-selector__trigger[aria-expanded='true'] .occupancy-selector__chevron {
+  rotate: 180deg;
+}
+
+/* State=Focus: el anillo estándar, solo con teclado. Con outline se ve también en forced-colors. */
+.occupancy-selector__trigger:focus-visible {
+  outline: var(--border-width-2) solid var(--color-border-focus);
+  outline-offset: var(--border-width-2);
+}
+
+.occupancy-selector__trigger:disabled {
+  border-color: var(--color-border-default);
+  background: var(--color-bg-disabled);
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+.occupancy-selector__trigger:disabled .occupancy-selector__label {
+  color: var(--color-text-disabled);
+}
+
+.occupancy-selector__trigger:disabled .occupancy-selector__icon,
+.occupancy-selector__trigger:disabled .occupancy-selector__chevron {
+  color: var(--color-icon-disabled);
+}
+
+/* --- Panel en desktop: debajo del trigger, encima del resto de la página --- */
+
+.occupancy-selector__panel {
+  position: absolute;
+  /* Sin inset vertical: se queda en su sitio, justo debajo del trigger, y sale del flujo. */
+  inset-inline-start: var(--space-0);
+  margin-block-start: var(--space-2);
+  z-index: 1;
+  inline-size: 100%;
+  padding: var(--space-6);
+  /* Figma usa una sombra, pero no hay token de sombra: de momento, un borde. */
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--radius-8);
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  box-sizing: border-box;
+}
+
+/* --- Contenido del panel (igual en desktop y dentro del Drawer) --- */
+
+.occupancy-selector__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+/* La región del mensaje no ocupa sitio cuando está vacía. */
+.occupancy-selector__status:empty {
+  display: none;
+}
+
+.occupancy-selector__message {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin: var(--space-0);
+  padding: var(--space-3);
+  border-radius: var(--radius-8);
+  background: var(--color-feedback-info-bg);
+  color: var(--color-feedback-info-content);
+  font-family: var(--typography-body-md-font-family);
+  font-weight: var(--typography-body-md-font-weight);
+  font-size: var(--typography-body-md-font-size);
+  line-height: var(--typography-body-md-line-height);
+  letter-spacing: var(--typography-body-md-letter-spacing);
+}
+
+.occupancy-selector__message-icon {
+  flex: none;
+}
+
+.occupancy-selector__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.occupancy-selector__label-group {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-inline-size: var(--space-0);
+}
+
+.occupancy-selector__row-label {
+  color: var(--color-text-primary);
+  font-family: var(--typography-body-md-strong-font-family);
+  font-weight: var(--typography-body-md-strong-font-weight);
+  font-size: var(--typography-body-md-strong-font-size);
+  line-height: var(--typography-body-md-strong-line-height);
+  letter-spacing: var(--typography-body-md-strong-letter-spacing);
+}
+
+.occupancy-selector__row-description {
+  color: var(--color-text-secondary);
+  font-family: var(--typography-body-sm-font-family);
+  font-weight: var(--typography-body-sm-font-weight);
+  font-size: var(--typography-body-sm-font-size);
+  line-height: var(--typography-body-sm-line-height);
+  letter-spacing: var(--typography-body-sm-letter-spacing);
+}
+
+.occupancy-selector__minors {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  margin: var(--space-0);
+  padding: var(--space-0);
+  list-style: none;
+}
+
+.occupancy-selector__apply {
+  inline-size: 100%;
+}
+
+.occupancy-selector__hidden {
+  position: absolute;
+  inline-size: var(--border-width-1);
+  block-size: var(--border-width-1);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (forced-colors: active) {
+  .occupancy-selector__icon,
+  .occupancy-selector__chevron {
+    color: CanvasText;
+  }
+}
