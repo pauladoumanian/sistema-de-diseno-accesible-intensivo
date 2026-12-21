@@ -27,12 +27,12 @@ Nunca dejes `Property 1` ni nombres por defecto (`Frame 12`, `Rectangle`). Cada 
 - **Interactivo y simple** (como un button): `State = Enabled | Hover | Pressed | Focus | Disabled`. Quita `Pressed` si no cambia nada respecto a Hover (Icon button y Spin button/button no lo tienen).
 - **Disclosure / desplegable**: el focus y el estado abierto son independientes, como en código (`:focus-visible` y `aria-expanded`). En el trigger, dos propiedades: `State = Enabled | Focus | Disabled` y `Panel = Closed | Open` (Disabled solo con Closed). En el compuesto, `State = Closed | Open`. Abierto y cerrado siempre se llaman Open y Closed, en todas las piezas; «expanded» solo aparece como el atributo de código `aria-expanded`. El Occupancy selector/trigger no tiene Hover.
 - **Con límites**: una propiedad de variante aparte (`Limit = None | Min | Max`). En el límite, el control correspondiente queda `Disabled`.
-- **Con variantes visuales**: `Variant` delante de `State` (`Variant=Primary, State=Hover`; el Button tiene `Variant = Primary | Secondary`). Se llama `Variant` y no `Type` porque en código `type` es un atributo de `<button>`: así la propiedad tiene el mismo nombre en Figma y en código (`variant`). Una propiedad que no es visual sino de función puede tener otro nombre, como `Type = Subtract | Add` en el Stepper button.
+- **Con variantes visuales**: `Variant` delante de `State` (`Variant=Primary, State=Hover`; el Button tiene `Variant = Primary | Secondary`). Se llama `Variant` y no `Type` porque en código `type` es un atributo de `<button>`: así la propiedad tiene el mismo nombre en Figma y en código (`variant`). Una propiedad que no es visual sino de función puede tener otro nombre, como `Type = Subtract | Add` en el Spin button/button.
 - Las variantes se nombran `Propiedad=Valor, Propiedad=Valor`, en el orden en que se declaran las propiedades.
 
 ## Construcción
 
-- Auto layout en todos los contenedores. Paddings y gaps **enlazados a `space/*`** (colección «Espaciado»: `space/0`=0, `/1`=4, `/2`=8, `/3`=12, `/4`=16, `/5`=20, `/6`=24, `/7`=32, `/8`=40, `/9`=48, `/10`=64). Incluye los ceros (`space/0`), como en Icon button y Stepper button. Si un valor no está en la escala, **para y pregunta**.
+- Auto layout en todos los contenedores. Paddings y gaps **enlazados a `space/*`** (colección «Espaciado»: `space/0`=0, `/1`=4, `/2`=8, `/3`=12, `/4`=16, `/5`=20, `/6`=24, `/7`=32, `/8`=40, `/9`=48, `/10`=64). Incluye los ceros (`space/0`), como en Icon button y Spin button/button. Si un valor no está en la escala, **para y pregunta**.
 - Usa instancias de los maestros que ya existen: Drawer usa Icon button y Drawer slot; Occupancy selector usa Occupancy selector/trigger y Occupancy selector/panel, que a su vez usa Spin button, Select, Button e Icon button.
 - Si una pieza recibe contenido variable, crea un componente *slot* (`Drawer slot`: «Hueco para el contenido…») y exponlo con una propiedad instance swap `Content`.
 - Los textos editables se exponen como propiedades de texto, y las partes opcionales como booleanas.
@@ -73,7 +73,7 @@ Usa los estilos de texto de producto (`heading/xl…sm`, `body/lg`, `body/md`, `
 
 ### Focus
 
-Es el anillo estándar del Button `State=Focus`: dos `DROP_SHADOW` sin desenfoque ni desplazamiento, una con spread 2 en `color/bg/surface` (la separación) y otra con spread 4 en `color/border/focus` (el anillo). El resultado es un anillo de 2 px separado 2 px. Lo más seguro es copiar los `effects` de la variante `Variant=Primary, State=Focus` (`2094:37297`) y conservar el enlace a las variables. Se aplica al elemento que recibe el focus (en el stepper, al `Circle`).
+Es el anillo estándar del Button `State=Focus`: dos `DROP_SHADOW` sin desenfoque ni desplazamiento, una con spread 2 en `color/bg/surface` (la separación) y otra con spread 4 en `color/border/focus` (el anillo). El resultado es un anillo de 2 px separado 2 px. Lo más seguro es copiar los `effects` de la variante `Variant=Primary, State=Focus` (`2094:37297`) y conservar el enlace a las variables. Se aplica al elemento que recibe el focus (en el Spin button/button, al `Circle`).
 
 ### Tamaño y touch target
 
