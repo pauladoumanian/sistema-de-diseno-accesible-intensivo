@@ -15,10 +15,10 @@ import './spec.css'
 export type DocLinksProps = {
   /** URL de la ficha del componente en Figma. */
   figma: string
-  /** URL de la página del patrón en la APG (la misma de `contract.pattern.url`). */
-  apg: string
+  /** URL de la página del patrón en la APG (la misma de `contract.pattern.url`). Sin patrón, no se pone. */
+  apg?: string
   /** Nombre del patrón, para el texto del enlace: «Button». */
-  pattern: string
+  pattern?: string
 }
 
 // Logotipo de Figma con sus cinco colores de marca (son los de la marca, no del sistema).
@@ -57,11 +57,13 @@ export const DocLinks = ({ figma, apg, pattern }: DocLinksProps) => (
       Ficha en Figma
       <span className="cd-visually-hidden"> (se abre en una pestaña nueva)</span>
     </a>
-    <a className="cd-link-button" href={apg} target="_blank" rel="noreferrer">
-      <W3cIcon />
-      Patrón APG: {pattern}
-      <span className="cd-visually-hidden"> (se abre en una pestaña nueva)</span>
-    </a>
+    {apg && (
+      <a className="cd-link-button" href={apg} target="_blank" rel="noreferrer">
+        <W3cIcon />
+        Patrón APG: {pattern}
+        <span className="cd-visually-hidden"> (se abre en una pestaña nueva)</span>
+      </a>
+    )}
   </nav>
 )
 

@@ -1,0 +1,218 @@
+import { Canvas, Controls, Meta, Source } from '@storybook/addon-docs/blocks'
+import * as OccupancySelectorStories from './OccupancySelector.stories'
+import { contract } from './OccupancySelector.a11y'
+import {
+  Anatomy,
+  AriaTable,
+  ContractList,
+  ContrastTable,
+  DocLinks,
+  DoDont,
+  KeyboardTable,
+  PatternNote,
+  WcagTable,
+} from '../docs/SpecBlocks'
+import { OccupancyPanelContent, OccupancySelector } from './OccupancySelector'
+
+<Meta of={OccupancySelectorStories} />
+
+# Occupancy selector
+
+Permite elegir cuántas personas viajan (adultos y menores, con su edad) y cuántas habitaciones
+necesitan. Cerrado, muestra el resumen; abierto, un panel para cambiarlo. El reparto de personas
+por habitación no se hace aquí: se elige en un paso posterior.
+
+<DocLinks
+  figma="https://www.figma.com/design/iQsVtsnywiehO4ZO0g0xSk/?node-id=2081-39481"
+  apg="https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/"
+  pattern="Disclosure (Show/Hide)"
+/>
+
+<div className="cd-playground">
+  <Canvas of={OccupancySelectorStories.Default} sourceState="none" />
+  <Controls of={OccupancySelectorStories.Default} />
+</div>
+
+Pulsa el trigger, cambia los números y pulsa «Aplicar». Por debajo de 768 px el panel es un Drawer.
+
+## Variantes
+
+Dos estados: Closed (solo el trigger) y Open (trigger y panel). Está hecho con piezas del sistema:
+Spin button, Select, Button y, en mobile, Drawer. State=Open es la prop `open`; Breakpoint no es una
+prop, depende del ancho de la pantalla.
+
+### Closed
+
+<Canvas of={OccupancySelectorStories.VariantClosed} />
+
+### Open
+
+<Canvas of={OccupancySelectorStories.VariantOpen} />
+
+## Estados
+
+### Trigger
+
+Dos propiedades independientes: State (Enabled, Focus o Disabled) y Panel (Closed u Open). Focus
+añade el anillo; Open cambia el borde a 2 px, el label y la dirección del chevron (se ve arriba, en
+Open). Usa Disabled solo si no se puede elegir la ocupación, y explica el motivo con texto.
+
+<Canvas of={OccupancySelectorStories.TriggerStates} />
+
+### Panel
+
+Adultos, menores y habitaciones, y un button «Aplicar». Es igual en desktop y en mobile. Los menores
+se separan como en la lista de edades: «Bebé de 0 a 23 meses» y «Niño/a de N años». El mensaje sale
+solo al llegar a un límite.
+
+<Canvas of={OccupancySelectorStories.PanelStates} />
+
+## Anatomía
+
+### Trigger
+
+<Anatomy
+  markers={[
+    { x: '7%', y: '60%', side: 'bottom', length: 'var(--doc-space-9)' },
+    { x: '16%', y: '30%', side: 'top', length: 'var(--doc-space-9)' },
+    { x: '35%', y: '70%', side: 'bottom', length: 'var(--doc-space-9)' },
+    { x: '93%', y: '50%', side: 'bottom', length: 'var(--doc-space-9)' },
+  ]}
+  parts={[
+    { name: 'Icono', description: 'Decorativo (aria-hidden): el label ya dice de qué se trata. Color icon/secondary.' },
+    { name: 'Label', description: '«Viajeros». Siempre visible: sin él, el resumen no dice qué se está eligiendo. Estilo body/sm-strong.' },
+    { name: 'Value', description: 'El resumen de lo elegido: «2 personas, 1 habitación». Cambia al pulsar «Aplicar». Estilo body/lg.' },
+    { name: 'Chevron', description: 'Hacia abajo, cerrado; hacia arriba, abierto. Es decorativo: el estado lo comunica aria-expanded.' },
+  ]}
+>
+  <div style={{ inlineSize: 'calc(var(--doc-space-10) * 6 - var(--doc-space-2))' }}>
+    <OccupancySelector />
+  </div>
+</Anatomy>
+
+### Panel
+
+<Anatomy
+  markers={[
+    { kind: 'chip', x: '0%', y: '10%' },
+    { kind: 'chip', x: '0%', y: '25%' },
+    { kind: 'chip', x: '0%', y: '38%' },
+    { kind: 'chip', x: '0%', y: '52%' },
+    { kind: 'chip', x: '0%', y: '71%' },
+    { kind: 'chip', x: '0%', y: '90%' },
+  ]}
+  parts={[
+    { name: 'Mensaje', description: 'Explica por qué no se puede sumar o restar más. Aparece solo cuando hace falta y se anuncia sin mover el focus (role="status").' },
+    { name: 'Adultos', description: 'Label, descripción de la edad y spin button. El label da nombre al spin button y la descripción se enlaza con aria-describedby.' },
+    { name: 'Niños y bebés', description: 'Una fila por menor, con «Edad al final de la estancia» y un button «Eliminar» cuyo nombre dice a quién elimina: «Eliminar niño/a de 10 años».' },
+    { name: 'Añadir menor', description: 'Select nativo. Al elegir una edad, el menor se añade a la lista y el campo vuelve a «Añadir menor (de 0 a 17 años)».' },
+    { name: 'Habitaciones', description: 'Label y spin button. Como máximo, una por adulto: al llegar, el mensaje lo explica.' },
+    { name: 'Botón Aplicar', description: '«Aplicar» guarda los cambios, cierra el panel y actualiza el value del trigger.' },
+  ]}
+>
+  <div className="occupancy-selector__panel" style={{ position: 'static', inlineSize: 'calc(var(--doc-space-10) * 6 - var(--doc-space-2))' }}>
+    <OccupancyPanelContent
+      initial={{ adults: 8, minors: [10], rooms: 1 }}
+      maxPeople={9}
+      onApply={() => {}}
+      initialMessage="Máximo 9 personas por reserva."
+    />
+  </div>
+</Anatomy>
+
+## Comportamiento
+
+Tres acciones: abrir el panel, cambiar los números y aplicar. Nada cambia fuera del panel hasta
+pulsar «Aplicar».
+
+- **Abrir:** al pulsar el trigger, el panel aparece debajo (desktop) o sube desde abajo como un Drawer (mobile).
+- **Aplicar:** «Aplicar» guarda los cambios, cierra el panel y actualiza el value del trigger.
+- **Cerrar sin aplicar:** con Esc; en desktop, también al pulsar otra vez el trigger, al pulsar fuera o al salir con Tab; en mobile, con el button de cerrar o el scrim. Al volver a abrir se ve lo último aplicado.
+- **Límites:** de 1 a 8 personas en total, al menos 1 adulto, y como máximo una habitación por adulto. Al llegar, el button que ya no se puede usar pasa a Disabled y el mensaje lo explica. Si al quitar un adulto sobran habitaciones, bajan a la vez.
+- **Menores:** se añaden al elegir la edad en la lista nativa, que los separa en Bebés (de 0 a 23 meses) y Niños (de 2 a 17 años). Eliminar no pide confirmación, porque se puede volver a añadir.
+
+## Uso
+
+<DoDont
+  doExample={<div style={{ inlineSize: 'calc(var(--doc-space-10) * 6 - var(--doc-space-2))' }}><OccupancySelector /></div>}
+  doText="Muestra siempre el label «Viajeros» junto al resumen. Así se entiende qué se elige antes de abrir el panel, y es lo que lee el lector de pantalla."
+  dontExample={<div style={{ inlineSize: 'calc(var(--doc-space-10) * 6 - var(--doc-space-2))' }}><OccupancySelector showLabel={false} /></div>}
+  dontText="No dejes el trigger solo con el resumen: «2 personas, 1 habitación» no dice qué se está eligiendo ni que se puede cambiar."
+/>
+
+## Accesibilidad y código
+
+<PatternNote contract={contract} />
+
+### Nombre accesible
+
+<p>{contract.accessibleName}</p>
+
+### Teclado
+
+<KeyboardTable contract={contract} />
+
+### Estados
+
+<ContrastTable
+  rows={[
+    { part: 'Value del trigger', foreground: 'text/primary', background: 'bg/surface', kind: 'text' },
+    { part: 'Label del trigger · Closed', foreground: 'text/secondary', background: 'bg/surface', kind: 'text' },
+    { part: 'Label del trigger · Open', foreground: 'text/accent', background: 'bg/surface', kind: 'text' },
+    { part: 'Mensaje', foreground: 'feedback/info/content', background: 'feedback/info/bg', kind: 'text' },
+    { part: 'Descripción de las filas', foreground: 'text/secondary', background: 'bg/surface', kind: 'text' },
+    { part: 'Borde del trigger · Closed', foreground: 'border/strong', background: 'bg/surface', kind: 'non-text' },
+    { part: 'Borde del trigger · Open', foreground: 'border/focus', background: 'bg/surface', kind: 'non-text' },
+    { part: 'Anillo de focus', foreground: 'border/focus', background: 'bg/surface', kind: 'non-text' },
+  ]}
+/>
+
+Disabled queda fuera de los criterios de contraste de la WCAG; por eso los límites se explican con texto.
+
+#### Focus
+
+<ContractList contract={contract} list="focus" />
+
+### ARIA
+
+<AriaTable contract={contract} />
+
+### WCAG
+
+<WcagTable contract={contract} />
+
+### Decisiones
+
+<ContractList contract={contract} list="figmaDifferences" />
+
+### Código
+
+<Source
+  language="html"
+  code={`<button type="button" aria-expanded="true" aria-controls="ocupacion">
+  <svg aria-hidden="true">…</svg> Viajeros 2 personas, 1 habitación <svg aria-hidden="true">…</svg>
+</button>
+<div id="ocupacion" role="group" aria-label="Viajeros">
+  <div role="status"></div>
+  <!-- Adultos: Spin button con aria-labelledby y aria-describedby -->
+  <ul aria-label="Menores">
+    <li>Niño/a de 10 años
+      <button type="button">Eliminar<span class="hidden"> niño/a de 10 años</span></button>
+    </li>
+  </ul>
+  <select aria-label="Añadir menor (de 0 a 17 años)" aria-describedby="edad-ayuda">…</select>
+  <!-- Habitaciones: Spin button -->
+  <button type="button">Aplicar</button>
+</div>`}
+/>
+
+En desktop es un Disclosure: el `<button>` con `aria-expanded` y el panel justo después en el
+código, sin atrapar el focus. Esc, cerrar al pulsar fuera y cerrar al salir con Tab se programan a
+mano. En mobile el panel va dentro del Drawer (`<dialog>` con `showModal()`), que ya atrapa el focus
+y deja la página inerte. Las piezas siguen sus fichas: Spin button, Select y Button.
+
+### Pruebas manuales
+
+Lo que axe y los tests no comprueban. Repásalo antes de dar el componente por bueno.
+
+<ContractList contract={contract} list="manualChecks" />

@@ -1,0 +1,85 @@
+/* Select. Solo tokens (ver AGENTS.md). La ficha no tiene clases: nombre del componente en kebab-case. */
+
+.select {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.select__field {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/*
+ * El <select> sigue siendo nativo (teclado y lista del sistema); solo se le quita el aspecto del
+ * navegador para dibujar el campo de Figma. El chevron va encima y no recibe clics.
+ */
+.select__control {
+  appearance: none;
+  inline-size: 100%;
+  /* Mínimo, no alto fijo: el campo crece si el texto lo necesita. */
+  min-block-size: var(--size-control-md);
+  margin: var(--space-0);
+  padding-block: var(--space-3);
+  /* A la derecha deja sitio al chevron: 16 px de margen, 24 de icono y 8 de separación. */
+  padding-inline: var(--space-4) calc(var(--space-4) + var(--space-6) + var(--space-2));
+  border: var(--border-width-1) solid var(--color-border-strong);
+  border-radius: var(--radius-8);
+  background: var(--color-bg-surface);
+  color: var(--color-text-secondary);
+  font-family: var(--typography-body-lg-font-family);
+  font-weight: var(--typography-body-lg-font-weight);
+  font-size: var(--typography-body-lg-font-size);
+  line-height: var(--typography-body-lg-line-height);
+  letter-spacing: var(--typography-body-lg-letter-spacing);
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+/* Las opciones de la lista abierta, con el texto normal del sistema. */
+.select__control option,
+.select__control optgroup {
+  color: var(--color-text-primary);
+}
+
+/* Focus: el anillo estándar, solo con teclado. Con outline se ve también en forced-colors. */
+.select__control:focus-visible {
+  outline: var(--border-width-2) solid var(--color-border-focus);
+  outline-offset: var(--border-width-2);
+}
+
+.select__control:disabled {
+  border-color: var(--color-border-default);
+  background: var(--color-bg-disabled);
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+.select__chevron {
+  position: absolute;
+  inset-inline-end: var(--space-4);
+  color: var(--color-icon-secondary);
+  pointer-events: none;
+}
+
+.select__control:disabled + .select__chevron {
+  color: var(--color-icon-disabled);
+}
+
+.select__helper {
+  margin: var(--space-0);
+  color: var(--color-text-secondary);
+  font-family: var(--typography-body-sm-font-family);
+  font-weight: var(--typography-body-sm-font-weight);
+  font-size: var(--typography-body-sm-font-size);
+  line-height: var(--typography-body-sm-line-height);
+  letter-spacing: var(--typography-body-sm-letter-spacing);
+}
+
+@media (forced-colors: active) {
+  .select__chevron {
+    color: CanvasText;
+  }
+}
