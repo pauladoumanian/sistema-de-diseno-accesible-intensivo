@@ -102,7 +102,10 @@ export const OccupancyPanelContent = ({ initial, maxPeople, onApply, initialMess
   const id = useId()
   const [draft, setDraft] = useState(initial)
   const [message, setMessage] = useState(initialMessage)
-  const [announcement, setAnnouncement] = useState('')
+  // Aviso de la lista de menores. Un espacio duro al final, uno sí y otro no, hace que el texto
+  // cambie siempre: así el lector lo anuncia aunque se repita (dos menores de la misma edad seguidos).
+  const [announcement, setAnnouncement] = useState({ text: '', id: 0 })
+  const announce = (text: string) => setAnnouncement((prev) => ({ text, id: prev.id + 1 }))
   const focusAfterRemove = useRef<number | null>(null)
   const listRef = useRef<HTMLUListElement>(null)
   const selectRef = useRef<HTMLSelectElement>(null)
@@ -137,14 +140,14 @@ export const OccupancyPanelContent = ({ initial, maxPeople, onApply, initialMess
   const addMinor = (age: number) => {
     const minors = [...draft.minors, age]
     setDraft({ ...draft, minors })
-    setAnnouncement(`${minorLabel(age)}, añadido.`)
+    announce(`${minorLabel(age)}, añadido. ${plural(draft.adults + minors.length, 'persona', 'personas')} en total.`)
     setMessage(draft.adults + minors.length >= maxPeople ? maxMessage : '')
   }
 
   const removeMinor = (index: number) => {
     const age = draft.minors[index]
     setDraft({ ...draft, minors: draft.minors.filter((_, i) => i !== index) })
-    setAnnouncement(`${minorLabel(age)}, eliminado.`)
+    announce(`${minorLabel(age)}, eliminado. ${plural(draft.adults + draft.minors.length - 1, 'persona', 'personas')} en total.`)
     setMessage('')
     focusAfterRemove.current = index
   }
@@ -180,7 +183,7 @@ export const OccupancyPanelContent = ({ initial, maxPeople, onApply, initialMess
         )}
       </div>
       <span role="status" className="occupancy-selector__hidden">
-        {announcement}
+        {announcement.text && announcement.text + (announcement.id % 2 ? '\u00a0' : '')}
       </span>
 
       <div className="occupancy-selector__row">
@@ -192,6 +195,7 @@ export const OccupancyPanelContent = ({ initial, maxPeople, onApply, initialMess
           value={draft.adults}
           min={1}
           max={maxPeople - draft.minors.length}
+          valueText={plural(draft.adults, 'adulto', 'adultos')}
           decreaseLabel="Quitar adulto"
           increaseLabel="Añadir adulto"
           onValueChange={changeAdults}
@@ -252,6 +256,7 @@ export const OccupancyPanelContent = ({ initial, maxPeople, onApply, initialMess
           value={draft.rooms}
           min={1}
           max={draft.adults}
+          valueText={plural(draft.rooms, 'habitación', 'habitaciones')}
           decreaseLabel="Quitar habitación"
           increaseLabel="Añadir habitación"
           onValueChange={changeRooms}

@@ -46,7 +46,7 @@ export const contract: A11yContract = {
     { attribute: 'tabindex="-1"', element: 'button − y +', value: 'Los saca del orden de Tab (el teclado ya lo cubre el campo) pero siguen siendo enfocables al tocarlos o con control por voz.' },
     { attribute: 'aria-disabled="true"', element: 'button − y +', value: 'El − en el mínimo y el + en el máximo. No es disabled: así siguen siendo enfocables y no se pierde el focus al llegar al límite. Con Disabled del componente sí se usa disabled.' },
     { attribute: 'aria-hidden="true"', element: 'símbolo − y +', value: 'Son decorativos: el nombre lo da aria-label.' },
-    { attribute: 'role="status" (aria-live="polite")', element: 'región oculta', value: 'Anuncia el valor nuevo cuando cambia con los buttons, porque el focus no está en el campo. Se vacía a los 2 s.' },
+    { attribute: 'role="status" (aria-live="polite")', element: 'región oculta', value: 'Anuncia el valor nuevo cuando cambia con los buttons, porque el focus no está en el campo: con su unidad si hay valueText («3 adultos»), o solo el número. Se vacía a los 2 s.' },
   ],
   focus: [
     'El único elemento que recibe el focus con Tab es el campo; en la APG el focus permanece en el campo durante la operación.',

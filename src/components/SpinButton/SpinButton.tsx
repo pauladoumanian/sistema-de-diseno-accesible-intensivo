@@ -25,7 +25,10 @@ export type SpinButtonProps = Omit<
   step?: number
   /** Cuánto suman o restan Page Up y Page Down. Por defecto, cinco pasos. */
   largeStep?: number
-  /** Valor con su unidad cuando el número solo no se entiende («2 adultos»): aria-valuetext. */
+  /**
+   * Valor con su unidad cuando el número solo no se entiende («2 adultos»): aria-valuetext. Es
+   * también lo que se anuncia al pulsar − o +. Calcúlalo con el valor actual.
+   */
   valueText?: string
   /** Nombre del button de restar. Por defecto, «Disminuir» y el label. */
   decreaseLabel?: string
@@ -81,7 +84,9 @@ export const SpinButton = ({
   const errorId = `${id}-error`
   const [inner, setInner] = useState(defaultValue ?? min ?? 0)
   const [draft, setDraft] = useState<string | null>(null)
-  const [announcement, setAnnouncement] = useState('')
+  // Valor que acaban de dejar los buttons − y +: se anuncia cuando el componente ya lo muestra,
+  // con valueText si lo hay («3 adultos»), que quien lo usa calcula con el valor nuevo.
+  const [announced, setAnnounced] = useState<number | null>(null)
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
   const value = valueProp ?? inner
   const bigStep = largeStep ?? step * 5
@@ -103,9 +108,9 @@ export const SpinButton = ({
     setDraft(null)
     const next = commit(round(value + delta, value, delta))
     if (announce && next !== value) {
-      setAnnouncement(String(next))
+      setAnnounced(next)
       clearTimeout(timer.current)
-      timer.current = setTimeout(() => setAnnouncement(''), 2000)
+      timer.current = setTimeout(() => setAnnounced(null), 2000)
     }
   }
 
@@ -220,7 +225,7 @@ export const SpinButton = ({
         </p>
       )}
       <span role="status" className="spin-button__status">
-        {announcement}
+        {announced !== null && announced === value ? (valueText ?? String(value)) : ''}
       </span>
     </div>
   )

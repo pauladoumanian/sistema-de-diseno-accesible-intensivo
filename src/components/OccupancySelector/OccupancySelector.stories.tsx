@@ -187,11 +187,11 @@ export const AddAndRemoveMinors = meta.story({
     await expect(select).toHaveValue('')
     await userEvent.selectOptions(select, '1')
     await expect(canvas.getByText('Bebé de 0 a 23 meses')).toBeVisible()
-    await expect(canvas.getByText('Bebé de 0 a 23 meses, añadido.')).toBeInTheDocument()
+    await expect(canvas.getByText(/Bebé de 0 a 23 meses, añadido\. 4 personas en total\./)).toBeInTheDocument()
 
     // Eliminar el primero: el focus va al «Eliminar» del siguiente; luego, al select.
     await userEvent.click(canvas.getByRole('button', { name: 'Eliminar niño/a de 10 años' }))
-    await expect(canvas.getByText('Niño/a de 10 años, eliminado.')).toBeInTheDocument()
+    await expect(canvas.getByText(/Niño\/a de 10 años, eliminado\. 3 personas en total\./)).toBeInTheDocument()
     await waitFor(() => expect(canvas.getByRole('button', { name: 'Eliminar bebé de 0 a 23 meses' })).toHaveFocus())
     await userEvent.click(canvas.getByRole('button', { name: 'Eliminar bebé de 0 a 23 meses' }))
     await waitFor(() => expect(select).toHaveFocus())
@@ -199,6 +199,34 @@ export const AddAndRemoveMinors = meta.story({
 
     // Nada cambia fuera hasta pulsar «Aplicar».
     await expect(canvas.getByRole('button', { name: 'Viajeros 2 personas, 1 habitación' })).toBeInTheDocument()
+  },
+})
+
+// Lo que anuncia el lector sin mover el focus: el valor de los spin buttons con su unidad, y cada
+// menor añadido, también dos seguidos de la misma edad.
+export const Announcements = meta.story({
+  tags: ['!dev'],
+  args: { defaultOpen: true },
+  play: async ({ canvas, userEvent }) => {
+    const statuses = () => canvas.getAllByRole('status').map((s) => s.textContent ?? '')
+    await userEvent.click(canvas.getByRole('button', { name: 'Añadir adulto' }))
+    await expect(canvas.getByRole('spinbutton', { name: 'Adultos' })).toHaveAttribute('aria-valuetext', '3 adultos')
+    await expect(statuses()).toContain('3 adultos')
+    await userEvent.click(canvas.getByRole('button', { name: 'Añadir habitación' }))
+    await expect(statuses()).toContain('2 habitaciones')
+
+    const select = canvas.getByRole('combobox', { name: 'Añadir menor (de 0 a 17 años)' })
+    const announced = () => statuses().map((s) => s.replace(/\u00a0/g, ''))
+    await userEvent.selectOptions(select, '10')
+    const first = statuses().find((s) => s.startsWith('Niño/a'))
+    await expect(announced()).toContain('Niño/a de 10 años, añadido. 4 personas en total.')
+    await userEvent.selectOptions(select, '10')
+    await expect(announced()).toContain('Niño/a de 10 años, añadido. 5 personas en total.')
+    // Con dos avisos iguales seguidos, el texto también cambia (un espacio duro sí y otro no).
+    // Dos niños de la misma edad tienen el mismo «Eliminar»: da igual cuál se pulse.
+    await userEvent.click(canvas.getAllByRole('button', { name: 'Eliminar niño/a de 10 años' })[0])
+    await userEvent.selectOptions(select, '10')
+    await expect(statuses().find((s) => s.startsWith('Niño/a'))).not.toBe(first)
   },
 })
 

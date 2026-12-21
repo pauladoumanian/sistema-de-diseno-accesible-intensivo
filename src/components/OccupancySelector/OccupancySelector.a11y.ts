@@ -30,7 +30,8 @@ export const contract: A11yContract = {
     { attribute: 'aria-hidden', element: 'icono y chevron del trigger', value: 'true: son decorativos; el estado lo dice aria-expanded.' },
     { attribute: 'role="group"', element: 'panel (desktop)', value: 'Agrupa los controles, con aria-label igual al label del trigger: «Viajeros».' },
     { attribute: 'aria-describedby', element: 'spin buttons', value: 'El id de la descripción de la fila: «A partir de 18 años».' },
-    { attribute: 'role="status"', element: 'mensaje', value: 'Región que ya está en la página: anuncia los límites («Máximo 8 personas por reserva») y los cambios de la lista («Niño/a de 10 años, añadido») sin mover el focus.' },
+    { attribute: 'role="status"', element: 'mensaje', value: 'Regiones que ya están en la página: anuncian los límites («Máximo 8 personas por reserva») y los cambios de la lista con el total («Niño/a de 10 años, añadido. 3 personas en total.») sin mover el focus. El aviso de la lista acaba en un espacio duro uno sí y otro no, así el texto siempre cambia y se anuncia aunque se repita.' },
+    { attribute: 'aria-valuetext', element: 'spin buttons', value: 'El valor con su unidad: «3 adultos», «1 habitación». Es también lo que se anuncia al pulsar − o +.' },
   ],
   focus: [
     'Al abrir en desktop, el focus se queda en el trigger. El panel va justo después en el código, así que el siguiente Tab entra en él.',
@@ -68,7 +69,7 @@ export const contract: A11yContract = {
   ],
   manualChecks: [
     'VoiceOver y NVDA anuncian «Viajeros 2 personas, 1 habitación, botón, contraído» y, al abrir, «expandido».',
-    'Al añadir y eliminar un menor y al llegar a un límite se anuncia el mensaje sin mover el focus.',
+    'Al pulsar − o + se anuncia «3 adultos» o «2 habitaciones»; al añadir o eliminar un menor, el aviso con el total, también si se añaden dos de la misma edad seguidos; al llegar a un límite, el mensaje. Todo sin mover el focus.',
     'En Chrome y Edge de Windows, las flechas sobre el select cerrado no añaden un menor por cada edad recorrida (ver la ficha del Select).',
     'En mobile (menos de 768 px) el panel sube como un Drawer; VoiceOver iOS y TalkBack anuncian «Viajeros, diálogo» y no leen lo de detrás.',
     'Con zoom al 200 % y al 400 % el panel no se corta y no hay scroll horizontal.',
