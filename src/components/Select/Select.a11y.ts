@@ -53,7 +53,6 @@ export const contract: A11yContract = {
   figmaDifferences: [
     'En Figma el texto del campo es la propiedad Value. En código se llama label, porque value es el valor del <select> (la opción elegida) y no el texto que se ve.',
     'Show helper no es una prop: la ayuda se ve si hay helperText.',
-    'En Disabled, Figma pone la ayuda en text/disabled (2.84:1 sobre blanco). Es un texto aparte, no el control desactivado, así que la excepción de contraste de la WCAG no lo cubre: en código sigue en text/secondary. Hay que corregirlo en Figma.',
     'Figma no dibuja la lista abierta: es la del sistema (Select/native list es solo una ilustración).',
   ],
   manualChecks: [
