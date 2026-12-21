@@ -36,7 +36,7 @@ selector específico.
 
 Prueba los buttons − y +, o pulsa Tab y usa Arrow Up y Arrow Down con el campo.
 
-## Anatomy
+## Anatomía
 
 El Spin button está compuesto por tres partes.
 
@@ -67,12 +67,12 @@ El Spin button está compuesto por tres partes.
   <SpinButton label="Adultos" value={2} min={0} max={8} />
 </Anatomy>
 
-## Layout and spacing
+## Disposición y espaciado
 
 Los buttons miden 44 × 44 px (size/target-min), aunque el círculo se vea de 32 px. Entre las tres
 partes hay un hueco de space/1 (4 px) y el valor ocupa como mínimo 24 px (space/6).
 
-## Behavior
+## Comportamiento
 
 - **Incremento y decremento:** cada interacción con un button cambia el valor un paso (por defecto, 1), siempre dentro del mínimo y el máximo.
 - **Límites:** al llegar al mínimo o al máximo el componente no sigue bajando o subiendo, y el button correspondiente pasa a Disabled. El valor no da la vuelta.
@@ -83,7 +83,7 @@ partes hay un hueco de space/1 (4 px) y el valor ocupa como mínimo 24 px (space
 El valor se muestra en un campo de texto con `role="spinbutton"`, editable o solo lectura (`readOnly`),
 según el caso de uso.
 
-## States
+## Estados
 
 ### Estados funcionales
 
@@ -105,7 +105,7 @@ Con los límites del rango, el estado de los buttons cambia.
 - **Disabled:** buttons y campo desactivados, sin respuesta a ratón ni teclado y fuera del orden del focus.
 - **Error:** lo marca quien usa el componente con `error` cuando una regla externa invalida el valor, por ejemplo al menos 1 adulto por reserva: el campo admite 0, pero con 0 la reserva no es válida y el valor 0 da error. Escribir fuera de rango no lo activa con mensaje: se corrige solo al salir del campo. Anillo de feedback/error/content de 2 px y un mensaje explicativo debajo, enlazado con `aria-errormessage`.
 
-## Usage
+## Uso
 
 <DoDont
   doExample={<SpinButton label="Adultos" defaultValue={2} min={0} max={8} />}
@@ -114,19 +114,19 @@ Con los límites del rango, el estado de los buttons cambia.
   dontText="No lo uses para rangos muy amplios: llegar a un valor lejano a base de pasos cansa. Usa un campo de texto, un slider o un selector."
 />
 
-## Accessibility & code
+## Accesibilidad y código
 
 <PatternNote contract={contract} />
 
-### Accessible name
+### Nombre accesible
 
 <p>{contract.accessibleName}</p>
 
-### Keyboard
+### Teclado
 
 <KeyboardTable contract={contract} />
 
-### States
+### Estados
 
 <ContrastTable
   rows={[
@@ -158,7 +158,7 @@ Disabled queda fuera de los criterios de contraste de la WCAG.
 
 <ContractList contract={contract} list="figmaDifferences" />
 
-### Code
+### Código
 
 <Source
   language="html"

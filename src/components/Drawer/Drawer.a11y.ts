@@ -3,7 +3,7 @@ import type { A11yContract } from '../docs/contract'
 /**
  * Contrato de accesibilidad del Drawer.
  * Fuente: https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/ (leída el 20/12/2026), su
- * ejemplo «Modal Dialog Example» y la ficha del Drawer en Figma (Accessibility & code).
+ * ejemplo «Modal Dialog Example» y la ficha del Drawer en Figma (Accesibilidad y código).
  * Un panel que se superpone y deja la página inerte es un Dialog (Modal), salga por el lado que salga.
  * Su button de cerrar sigue el patrón Button.
  */

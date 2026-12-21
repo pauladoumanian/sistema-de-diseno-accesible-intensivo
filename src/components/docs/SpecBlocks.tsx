@@ -1,6 +1,6 @@
 // Bloques para la documentación de los componentes (<Nombre>.mdx).
-// Reproducen las secciones de la ficha de Figma: Variants, Anatomy, Usage y
-// Accessibility & code. Solo usan tokens (ver AGENTS.md): los estilos están en spec.css.
+// Reproducen las secciones de la ficha de Figma: Variantes, Anatomía, Uso y
+// Accesibilidad y código. Solo usan tokens (ver AGENTS.md): los estilos están en spec.css.
 import type { CSSProperties, ReactNode } from 'react'
 import { Fragment, useLayoutEffect, useRef, useState } from 'react'
 import { ContrastBadge } from '../../foundations/components/DocBlocks'
@@ -67,7 +67,7 @@ export const DocLinks = ({ figma, apg, pattern }: DocLinksProps) => (
   </nav>
 )
 
-// --- Variants ---
+// --- Variantes ---
 
 export type MatrixColumn = {
   /** Valor de `data-cell` de cada celda, para apuntar a ella con `globals.pseudo`. */
@@ -145,7 +145,7 @@ export const StateMatrix = ({ caption, columns, rows, maxColumns = 3 }: StateMat
   )
 }
 
-// --- Anatomy ---
+// --- Anatomía ---
 
 export type AnatomyPart = {
   name: string
@@ -273,7 +273,7 @@ export const Anatomy = ({ children, parts, markers = [], stacked = false }: Anat
   </div>
 )
 
-// --- Usage ---
+// --- Uso ---
 
 export type DoDontProps = {
   /** Escenario correcto, con el componente de verdad. */
@@ -286,7 +286,7 @@ export type DoDontProps = {
   dontText: string
 }
 
-/** Pareja de tarjetas Do y Don't, como en la sección Usage de la ficha. */
+/** Pareja de tarjetas Haz y No hagas, como en la sección Uso de la ficha. */
 export const DoDont = ({ doExample, doText, dontExample, dontText }: DoDontProps) => (
   <div className="cd-usage">
     <UsageCard kind="do" example={doExample} text={doText} />
@@ -300,14 +300,14 @@ const UsageCard = ({ kind, example, text }: { kind: 'do' | 'dont'; example: Reac
     <figcaption className="cd-usage__text">
       {/* El color no va solo: el símbolo y la palabra dicen si es correcto. */}
       <strong className={`cd-usage__label cd-usage__label--${kind}`}>
-        <span aria-hidden="true">{kind === 'do' ? '✓' : '✕'}</span> {kind === 'do' ? 'Do' : "Don't"}
+        <span aria-hidden="true">{kind === 'do' ? '✓' : '✕'}</span> {kind === 'do' ? 'Haz' : 'No hagas'}
       </strong>
       <span>{text}</span>
     </figcaption>
   </figure>
 )
 
-// --- Accessibility & code ---
+// --- Accesibilidad y código ---
 
 export type ContractProps = {
   contract: A11yContract

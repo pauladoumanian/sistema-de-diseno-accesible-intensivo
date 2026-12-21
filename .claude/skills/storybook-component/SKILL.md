@@ -10,7 +10,7 @@ El camino contrario a `/figma-component`: de la ficha y los maestros de Figma a 
 1. **Contrato de accesibilidad** (`<Nombre>.a11y.ts`): el patrón APG, el teclado, los roles, estados y propiedades ARIA y el focus. Se escribe **antes** que el código.
 2. **Componente** en `src/components/<Nombre>/`, con los nombres de Figma y solo tokens.
 3. **Stories**: una visible por cada valor de `Variant` (`Primary`, `Secondary`…), cada una con controles para jugar con las props, y una sola story `Teclado` con todas las filas del contrato. Sin fallos de axe. Nada de una story por estado ni por tamaño: esos se ven con los controles y en la documentación.
-4. **Documentación**: una página MDX con la especificación del componente: botón con la tabla de props arriba, Variantes, Tamaños, Estados, Anatomy, Usage y Accessibility & code.
+4. **Documentación**: una página MDX con la especificación del componente: botón con la tabla de props arriba, Variantes, Tamaños, Estados, Anatomía, Uso y Accesibilidad y código.
 5. **Una PR**, como dice `AGENTS.md`.
 
 Lee antes `AGENTS.md`: Figma es la fuente de verdad, mismos nombres, solo tokens y, si el código y Figma no coinciden, se pregunta.
@@ -71,7 +71,7 @@ Sigue [stories.md](references/stories.md): una story visible por valor de `Varia
 
 ### 6. Escribe la documentación
 
-Sigue [docs.md](references/docs.md): `<Nombre>.mdx` con el botón y la tabla de props arriba (una sola caja), y después Variantes, Tamaños, Estados, Anatomy, Usage y Accessibility & code. No hay sección API ni matriz de variantes × estados. La tabla de teclado y la de ARIA salen del contrato, así la documentación y los tests no se separan.
+Sigue [docs.md](references/docs.md): `<Nombre>.mdx` con el botón y la tabla de props arriba (una sola caja), y después Variantes, Tamaños, Estados, Anatomía, Uso y Accesibilidad y código. No hay sección API ni matriz de variantes × estados. La tabla de teclado y la de ARIA salen del contrato, así la documentación y los tests no se separan.
 
 ### 7. Comprueba
 

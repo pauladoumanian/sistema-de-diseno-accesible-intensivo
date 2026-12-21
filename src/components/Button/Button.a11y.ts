@@ -3,7 +3,7 @@ import type { A11yContract } from '../docs/contract'
 /**
  * Contrato de accesibilidad del Button.
  * Fuente: https://www.w3.org/WAI/ARIA/apg/patterns/button/ (leída el 19/12/2026)
- * y la ficha del Button en Figma (Accessibility & code).
+ * y la ficha del Button en Figma (Accesibilidad y código).
  */
 export const contract: A11yContract = {
   component: 'Button',

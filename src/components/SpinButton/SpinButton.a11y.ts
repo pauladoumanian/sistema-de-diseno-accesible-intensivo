@@ -4,7 +4,7 @@ import type { A11yContract } from '../docs/contract'
  * Contrato de accesibilidad del Spin button.
  * Fuente: https://www.w3.org/WAI/ARIA/apg/patterns/spinbutton/ y su ejemplo
  * https://www.w3.org/WAI/ARIA/apg/patterns/spinbutton/examples/quantity-spinbutton/
- * (leídos el 20/12/2026) y la ficha del Spin button en Figma (Accessibility & code).
+ * (leídos el 20/12/2026) y la ficha del Spin button en Figma (Accesibilidad y código).
  */
 export const contract: A11yContract = {
   component: 'Spin button',

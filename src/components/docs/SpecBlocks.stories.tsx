@@ -143,7 +143,7 @@ export const AnatomyParts = meta.story({
     <Anatomy
       parts={[
         { name: 'Label', description: 'Texto en body/md-strong.' },
-        { name: 'Focus ring', description: '2 px de border/focus separado 2 px.' },
+        { name: 'Anillo de focus', description: '2 px de border/focus separado 2 px.' },
       ]}
     >
       <DemoButton />
@@ -164,8 +164,8 @@ export const Usage = meta.story({
     />
   ),
   play: async ({ canvas }) => {
-    await expect(canvas.getByText('Do')).toBeVisible()
-    await expect(canvas.getByText("Don't")).toBeVisible()
+    await expect(canvas.getByText('Haz')).toBeVisible()
+    await expect(canvas.getByText('No hagas')).toBeVisible()
   },
 })
 

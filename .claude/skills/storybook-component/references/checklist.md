@@ -32,19 +32,19 @@ Pásala antes de abrir la PR. Si algo no se cumple, arréglalo o dilo en el resu
 - [ ] Una sola story `Teclado`, visible, con `play` solo con teclado que comprueba cada fila del contrato, y `parameters.screenReader.steps` para el panel «Lector de pantalla».
 - [ ] Las comprobaciones sin interés visual (`Disabled`, `AccessibleName`, medidas, casos de contenido) y las ilustraciones de la documentación llevan `tags: ['!dev']`; `AccessibleName` busca por rol y nombre.
 - [ ] Las ilustraciones de la documentación son stories propias con valores fijos: no cambian al tocar los controles.
-- [ ] axe no está desactivado en ningún sitio salvo, si acaso, una regla concreta en una story de Don't, con su comentario.
+- [ ] axe no está desactivado en ningún sitio salvo, si acaso, una regla concreta en una story de No hagas, con su comentario.
 
 ## Documentación
 
-- [ ] Orden: cabecera, botón con la tabla de props en una caja, Variantes, Tamaños, Estados, Anatomy, Usage, Accessibility & code. Sin sección API ni matriz.
+- [ ] Orden: cabecera, botón con la tabla de props en una caja, Variantes, Tamaños, Estados, Anatomía, (Comportamiento), Uso, Accesibilidad y código. Todos los títulos en castellano. Sin sección API ni matriz.
 - [ ] Tamaños: una sola fila, solo Primary, cada botón con su nombre. Estados: una fila por variante.
-- [ ] Anatomy con `markers` copiados del Lienzo de Figma (punto, palito y número en el mismo sitio).
+- [ ] Anatomía con `markers` copiados del Lienzo de Figma (punto, palito y número en el mismo sitio).
 - [ ] Enlaces a la ficha de Figma y al patrón APG.
 - [ ] Teclado y ARIA salen del contrato; los contrastes se calculan con `ContrastTable`.
 - [ ] Todos los contrastes cumplen, o el que no cumple está en el resumen.
-- [ ] Do y Don't con el componente real; el Don't muestra el error.
+- [ ] Haz y No hagas con el componente real; No hagas muestra el error.
 - [ ] La página usa solo tokens `--doc-*` (nada de `var(--space-…)` ni `var(--color-…)` de Figma fuera del componente) y todo el texto sale en Roboto (salvo el código y los componentes).
-- [ ] Pruebas manuales al final de Accessibility & code.
+- [ ] Pruebas manuales al final de Accesibilidad y código.
 
 ## Comprobaciones
 
