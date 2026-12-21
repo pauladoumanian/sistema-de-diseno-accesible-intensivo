@@ -20,14 +20,14 @@ Pasa esta lista antes de dar el componente por terminado. Una lectura con `use_f
 ## Ficha
 
 - [ ] El nombre es el del componente, mide 1600 de ancho, está en `y = 0` y no se solapa con otra columna.
-- [ ] Secciones en orden: Cabecera, Variants, (subsecciones), Anatomy, Usage, Accessibility & code.
+- [ ] Secciones en orden: Cabecera, Variantes, (subsecciones), Anatomía, (Comportamiento), Uso, Accesibilidad y código. Todos los títulos en castellano.
 - [ ] No queda ningún texto ni instancia del Button (salvo que el componente use Button de verdad).
 - [ ] La matriz cubre todas las combinaciones de variante y estado, con una instancia por celda.
 - [ ] Los números de la anatomía coinciden entre `Lienzo` y `Leyenda`, y las líneas no se cruzan ni tapan la instancia.
-- [ ] Do y Don't tienen escenario con instancias, y el Don't muestra el error.
-- [ ] Keyboard incluye todas las teclas que usa el componente.
-- [ ] States incluye contrastes calculados y ninguno está por debajo del mínimo sin avisar.
-- [ ] Code tiene el HTML mínimo y la nota sobre el elemento nativo.
+- [ ] Haz y No hagas tienen escenario con instancias, y No hagas muestra el error.
+- [ ] Teclado incluye todas las teclas que usa el componente.
+- [ ] Estados incluye contrastes calculados y ninguno está por debajo del mínimo sin avisar.
+- [ ] Código tiene el HTML mínimo y la nota sobre el elemento nativo.
 - [ ] Paddings y gaps enlazados a `space/*` según la tabla de [ficha.md](ficha.md#espaciado).
 - [ ] El badge `Estado` sigue oculto.
 - [ ] No queda ningún `placeholder = true`.

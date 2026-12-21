@@ -46,7 +46,7 @@ Lee antes `AGENTS.md`: Figma es la fuente de verdad, mismos nombres, solo tokens
 Sin escribir nada en Figma:
 
 - **Maestros**: `get_design_context` del `COMPONENT_SET` (con captura) y `get_variable_defs`. Apunta propiedades y valores, la matriz de estados, medidas, tokens de cada parte y estilos de texto.
-- **Ficha**: lee las secciones Variants, Anatomy, Usage y Accessibility & code (`get_metadata` y `get_design_context` de cada una). De Accessibility & code saca el nombre accesible, las teclas, los estados con sus contrastes y el HTML mínimo.
+- **Ficha**: lee las secciones Variantes, Anatomía, Uso y Accesibilidad y código (`get_metadata` y `get_design_context` de cada una). De Accesibilidad y código saca el nombre accesible, las teclas, los estados con sus contrastes y el HTML mínimo.
 - **Matriz de requisitos**: las filas que afectan al componente.
 - Si es compuesto, haz una lista de piezas, de la más pequeña a la más grande. Cada pieza con estados propios es un componente con sus stories; las piezas sin estados pueden ser partes internas.
 

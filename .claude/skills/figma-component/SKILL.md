@@ -1,6 +1,6 @@
 ---
 name: figma-component
-description: Crea un componente nuevo del sistema de diseño en Figma, con sus componentes maestros y su ficha de documentación (Cabecera, Variants, Anatomy, Usage, Accessibility & code), siguiendo el patrón de las fichas que ya existen. Úsala cuando se pida «crea el componente X en Figma», «añade un componente al sistema de diseño», «haz la ficha de X» o cualquier componente nuevo para la página Componentes.
+description: Crea un componente nuevo del sistema de diseño en Figma, con sus componentes maestros y su ficha de documentación (Cabecera, Variantes, Anatomía, Uso, Accesibilidad y código), siguiendo el patrón de las fichas que ya existen. Úsala cuando se pida «crea el componente X en Figma», «añade un componente al sistema de diseño», «haz la ficha de X» o cualquier componente nuevo para la página Componentes.
 ---
 
 # Crear un componente en Figma
@@ -38,7 +38,7 @@ Figma es la fuente de verdad. Lee antes `AGENTS.md`: mismos nombres que en Figma
 Con una o dos llamadas de lectura a `use_figma`, en la página Componentes:
 
 - **Hueco libre**: el borde derecho del nodo más a la derecha de la página (`x + width`). La ficha nueva irá en `xLibre + 400`, redondeado a una cifra limpia.
-- **Maestros que se pueden reutilizar**: todos los `COMPONENT_SET` y `COMPONENT` de la página (Button, Icon button, Stepper, Drawer slot…). Si el componente nuevo necesita una pieza que ya existe, se usa una instancia y no se redibuja.
+- **Maestros que se pueden reutilizar**: todos los `COMPONENT_SET` y `COMPONENT` de la página (Button, Icon button, Spin button, Drawer/slot…). Si el componente nuevo necesita una pieza que ya existe, se usa una instancia y no se redibuja.
 - **Variables**: los nombres de las colecciones «Color», «Espaciado» y «Radios y bordes» (solo nombres; nada de `valuesByMode` en masa).
 - **Estilos de texto**: los `doc/*` (para la ficha) y los de producto (`heading/*`, `body/*`, `caption*`) para el componente.
 - **Requisitos**: lee en la matriz de requisitos las filas que afectan a este componente.
@@ -73,7 +73,7 @@ Sigue [ficha.md](references/ficha.md) y [redaccion.md](references/redaccion.md).
 2. Pon `placeholder = true` en las secciones mientras las rellenas y quítalo al terminar cada una.
 3. Sustituye los textos (cargando las fuentes antes) y cambia las instancias de Button por instancias de los maestros nuevos (`swapComponent` o instancias nuevas).
 4. Añade o quita filas, celdas, marcadores, partes de la leyenda, teclas y escenarios según haga falta. Para añadir uno, duplica un hermano que ya exista, así conserva estilos y variables.
-5. Si el componente es compuesto, añade una subsección por pieza entre `Variants` y `Anatomy`.
+5. Si el componente es compuesto, añade una subsección por pieza entre `Variantes` y `Anatomía`.
 6. **Enlaza el espaciado de la ficha.** Recorre la ficha (sin entrar en las instancias) y enlaza cada padding e `itemSpacing` distinto de 0 con la tabla valor → `space/*` de [ficha.md](references/ficha.md#espaciado). Si un valor no está en la tabla, avisa.
 7. El badge `Estado` («Borrador · 0.1») sigue oculto.
 
