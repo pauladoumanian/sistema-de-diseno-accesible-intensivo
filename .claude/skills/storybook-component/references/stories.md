@@ -14,7 +14,7 @@ Las reglas generales de este Storybook salen de `npx storybook skills write-stor
 | Casos de contenido (`LongLabel`, `HiddenText`…) | No | Texto largo, sin texto opcional, valores en el límite | `args`. Solo los que tengan sentido para el componente. |
 | Medidas y área táctil (`SizeHeights`, `TargetSize…`) | No | Comprobar que cada tamaño mide lo que dice Figma | `play` con `getBoundingClientRect()` y `getComputedStyle(…, '::before')`. |
 | Ilustraciones de la documentación (`VariantPrimary`, `Sizes`, `StatesPrimary`…) | No | Lo que enseñan las secciones Variantes, Tamaños y Estados | `render` con valores **fijos** (ver «Ilustraciones fijas»). |
-| Ejemplos de Usage (`UsageDo…`, `UsageDont…`) | No | Los escenarios Do y Don't de la documentación | `render` con el escenario. |
+| Ejemplos de Uso (`UsageDo…`, `UsageDont…`) | No | Los escenarios Haz y No hagas de la documentación | `render` con el escenario. |
 
 Con `tags: ['!dev']` la story sale de la barra lateral pero el CI sigue ejecutándola y la documentación puede mostrarla con `<Canvas of={...} />`.
 
@@ -157,7 +157,7 @@ Busca siempre por rol y nombre (`getByRole`), nunca por clase ni por `data-testi
 ## Accesibilidad (axe)
 
 - `.storybook/preview.tsx` tiene `a11y.test: 'error'`: un fallo de axe hace fallar el test.
-- **Nunca** desactives axe en todo el componente. Si una story tiene que fallar a propósito (un Don't que enseña el error de accesibilidad), desactiva **esa regla** en **esa story**, con un comentario que diga por qué, y dilo en la PR:
+- **Nunca** desactives axe en todo el componente. Si una story tiene que fallar a propósito (un No hagas que enseña el error de accesibilidad), desactiva **esa regla** en **esa story**, con un comentario que diga por qué, y dilo en la PR:
 
   ```tsx
   export const UsageDontNoName = meta.story({

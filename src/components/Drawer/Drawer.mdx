@@ -62,7 +62,7 @@ estrechas que su tamaño, el drawer ocupa todo el ancho.
 
 <Canvas of={DrawerStories.Sizes} />
 
-## Anatomy
+## Anatomía
 
 Es un componente tipo módulo que incorpora otros componentes: el Scrim y el bloqueo del scroll de
 la página.
@@ -78,24 +78,24 @@ la página.
   ]}
   parts={[
     {
-      name: 'Header',
+      name: 'Cabecera',
       number: '1',
       description: 'Cabecera del drawer. Agrupa el title y el button de cerrar, con una línea de border/default debajo.',
     },
     {
-      name: 'Title',
+      name: 'Título',
       number: '1.1',
       description:
         'Es el nombre accesible del drawer (aria-labelledby) y un heading. Estilo heading/md.',
     },
     {
-      name: 'Close button',
+      name: 'Botón de cerrar',
       number: '1.2',
       description:
         'Icon button de 44 × 44 px con el texto oculto «Cerrar». Icono en icon/secondary. Siempre está: es la forma visible de cerrar el drawer. Recibe el focus al abrir.',
     },
     {
-      name: 'Content',
+      name: 'Contenido',
       number: '2',
       description:
         'El contenido del drawer. Hace scroll dentro del drawer, no la página. Si hay varios pasos, el title del paso (Step title, heading/lg) va encima.',
@@ -116,7 +116,7 @@ la página.
   </div>
 </Anatomy>
 
-## Behavior
+## Comportamiento
 
 La animación de entrada y salida solo admite una opción, según el breakpoint y sin importar el tamaño:
 
@@ -145,7 +145,7 @@ para verlo entrar y salir.
   direction="vertical"
 />
 
-## Usage
+## Uso
 
 <DoDont
   doExample={
@@ -162,21 +162,21 @@ para verlo entrar y salir.
   dontText="No uses un title genérico: es el nombre accesible del drawer y tiene que decir para qué sirve."
 />
 
-## Accessibility & code
+## Accesibilidad y código
 
 <PatternNote contract={contract} />
 
-### Accessible name
+### Nombre accesible
 
 <p>{contract.accessibleName}</p>
 
 <Canvas of={DrawerStories.StepTitle} />
 
-### Keyboard
+### Teclado
 
 <KeyboardTable contract={contract} />
 
-### States
+### Estados
 
 El drawer no tiene estados visuales propios: está cerrado o abierto. Al abrir, el focus va al button de cerrar y la página de detrás queda inerte y sin scroll. Al
 cerrar, el focus vuelve al button que lo abrió
@@ -184,10 +184,10 @@ cerrar, el focus vuelve al button que lo abrió
 
 <ContrastTable
   rows={[
-    { part: 'Title', foreground: 'text/primary', background: 'bg/surface', kind: 'text' },
+    { part: 'Título', foreground: 'text/primary', background: 'bg/surface', kind: 'text' },
     { part: 'Icono de cerrar · Enabled', foreground: 'icon/secondary', background: 'bg/surface', kind: 'non-text' },
     { part: 'Icono de cerrar · Hover', foreground: 'icon/secondary', background: 'bg/subtle', kind: 'non-text' },
-    { part: 'Focus ring', foreground: 'border/focus', background: 'bg/surface', kind: 'non-text' },
+    { part: 'Anillo de focus', foreground: 'border/focus', background: 'bg/surface', kind: 'non-text' },
   ]}
 />
 
@@ -207,7 +207,7 @@ cerrar, el focus vuelve al button que lo abrió
 
 <ContractList contract={contract} list="figmaDifferences" />
 
-### Code
+### Código
 
 Usa el elemento `<dialog>` y ábrelo con `showModal()`: el navegador da el role dialog, atrapa el
 focus, cierra con Esc y vuelve inerte el resto de la página, así que `aria-modal` no hace falta. Si

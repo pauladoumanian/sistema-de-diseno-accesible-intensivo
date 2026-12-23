@@ -8,7 +8,7 @@ Cada componente tiene una página `<Nombre>.mdx` con su especificación. Reprodu
 - **Todo lo que se ve es el componente de verdad**: `<Canvas of={…}>` o los bloques con instancias reales. Nada de capturas.
 - **Las tablas de teclado y de ARIA salen del contrato** (`<KeyboardTable contract={contract} />`). No las copies a mano: así la documentación y los tests no se separan.
 - **Los contrastes se calculan** con `<ContrastTable>` a partir de los tokens, no se escriben.
-- **Textos**: Anatomy, Usage y Accessibility & code llevan el título en inglés, como en la ficha; Variantes, Tamaños y Estados, en español; el resto del texto en español, con las reglas de [redaccion.md](../../figma-component/references/redaccion.md). Los textos salen de la ficha de Figma: no los reescribas si no hace falta.
+- **Textos**: todos los títulos en castellano, como en la ficha (Variantes, Tamaños, Estados, Anatomía, Comportamiento, Uso, Accesibilidad y código, Nombre accesible, Teclado, Código…), también las partes de la anatomía y las tarjetas Haz y No hagas; solo se quedan en inglés los nombres que existen igual en Figma y en código (componentes, propiedades y sus valores, teclas). El resto del texto en español, con las reglas de [redaccion.md](../../figma-component/references/redaccion.md). Los textos salen de la ficha de Figma: no los reescribas si no hace falta.
 - **Tipografía**: toda la página va en Roboto (la fija `--doc-font-family` en `.sbdocs-content`), también las etiquetas que pongas dentro de las stories de la documentación (`fontFamily: 'var(--doc-font-family)'`, nunca el token de Open Sans). Solo los componentes usan Open Sans, y el código, monoespaciada. Un texto suelto en la MDX sale en serifa: ponlo siempre dentro de un párrafo (`<p>{…}</p>`).
 - **Aspecto fijo de la página** (ya lo da `spec.css`, no lo repitas en la MDX): los `h2` sin línea divisoria y con 40 px de espacio por encima, siempre el mismo; los `h3` a 18 px (26 de interlineado); los recuadros de los `Canvas` sin sombra y con borde de 1 px; el botón y la tabla de props en una sola caja (`.cd-playground`). Si algo de esto no se ve así, el fallo está en `spec.css`, no en la página del componente.
 - **La página también tiene que ser accesible**: un solo `#`, niveles de título sin saltos, tablas con `caption` (los bloques ya lo llevan), enlaces que dicen adónde van.
@@ -19,15 +19,15 @@ Cada componente tiene una página `<Nombre>.mdx` con su especificación. Reprodu
 | Bloque | Sección | Qué enseña |
 |---|---|---|
 | `DocLinks` | Cabecera | Los dos enlaces de la cabecera como botoncitos: «Ficha en Figma» (con el logotipo de Figma en sus colores) y «Patrón APG» (con el logotipo W3C, el 3 en azul). Se abren en una pestaña nueva y lo dicen para lectores de pantalla. |
-| `Anatomy` | Anatomy | El componente en su estado más completo, con un marcador por parte (prop `markers`, como en el Lienzo de Figma) y la leyenda numerada. Marcadores: punto, palito y número (por defecto); `chip`, solo el número pegado a la parte; y `bracket`, un corchete a la derecha con el número y el nombre. Las partes pueden llevar `number` («1.1») y el bloque `stacked` pone la leyenda debajo. |
-| `MotionExample` | Behavior | Esquema de una animación de entrada y salida: un viewport simulado (`width` y `height` reales) con la story dentro, que se puede probar, y las flechas Slide-in y Slide-out encima. Uno por breakpoint (desktop y mobile). |
-| `DoDont` | Usage | La pareja de tarjetas Do y Don't, con el escenario real; el ejemplo va sobre blanco y el texto, sobre un fondo verde o rojo muy suave (`--doc-color-do-bg` y `--doc-color-dont-bg`). |
-| `PatternNote` | Accessibility & code | El patrón APG con su enlace, el elemento HTML y los avisos de la APG. |
-| `KeyboardTable` | Accessibility & code | Las teclas del contrato, con su acción y la story que las prueba. |
-| `AriaTable` | Accessibility & code | Roles, estados y propiedades ARIA del contrato. |
-| `ContrastTable` | Accessibility & code | Los contrastes de cada parte en cada estado, calculados con los tokens. |
-| `WcagTable` | Accessibility & code | Los criterios WCAG y cómo se cumplen. |
-| `ContractList` | Accessibility & code | Las listas del contrato: `focus`, `figmaDifferences` y `manualChecks` (estas, como casillas). |
+| `Anatomy` | Anatomía | El componente en su estado más completo, con un marcador por parte (prop `markers`, como en el Lienzo de Figma) y la leyenda numerada. Marcadores: punto, palito y número (por defecto); `chip`, solo el número pegado a la parte; y `bracket`, un corchete a la derecha con el número y el nombre. Las partes pueden llevar `number` («1.1») y el bloque `stacked` pone la leyenda debajo. |
+| `MotionExample` | Comportamiento | Esquema de una animación de entrada y salida: un viewport simulado (`width` y `height` reales) con la story dentro, que se puede probar, y las flechas Slide-in y Slide-out encima. Uno por breakpoint (desktop y mobile). |
+| `DoDont` | Uso | La pareja de tarjetas Haz y No hagas, con el escenario real; el ejemplo va sobre blanco y el texto, sobre un fondo verde o rojo muy suave (`--doc-color-do-bg` y `--doc-color-dont-bg`). |
+| `PatternNote` | Accesibilidad y código | El patrón APG con su enlace, el elemento HTML y los avisos de la APG. |
+| `KeyboardTable` | Accesibilidad y código | Las teclas del contrato, con su acción y la story que las prueba. |
+| `AriaTable` | Accesibilidad y código | Roles, estados y propiedades ARIA del contrato. |
+| `ContrastTable` | Accesibilidad y código | Los contrastes de cada parte en cada estado, calculados con los tokens. |
+| `WcagTable` | Accesibilidad y código | Los criterios WCAG y cómo se cumplen. |
+| `ContractList` | Accesibilidad y código | Las listas del contrato: `focus`, `figmaDifferences` y `manualChecks` (estas, como casillas). |
 
 De Storybook se usan `Meta`, `Canvas`, `Controls` y `Source` (`@storybook/addon-docs/blocks`). `StateMatrix` sigue en `SpecBlocks.tsx`, pero no se usa en la página de un componente: ni matriz ni `ArgTypes`.
 
@@ -38,9 +38,9 @@ De Storybook se usan `Meta`, `Canvas`, `Controls` y `Source` (`@storybook/addon-
 3. **Variantes**: una subsección `###` por variante, con su `Canvas`.
 4. **Tamaños**: una sola fila con los tamaños uno al lado de otro, solo con la variante Primary (si el componente tiene `size`).
 5. **Estados**: una subsección `###` por variante, con una fila de Enabled, Hover, Pressed, Focus y Disabled.
-6. **Anatomy**, con `markers`.
-7. **Usage**.
-8. **Accessibility & code**.
+6. **Anatomía**, con `markers`.
+7. **Uso**.
+8. **Accesibilidad y código**.
 
 Las secciones 3, 4 y 5 usan las stories ocultas «fijas» de [stories.md](stories.md#ilustraciones-fijas-para-la-documentación), no las de los controles.
 
@@ -106,7 +106,7 @@ Enabled, Hover, Pressed, Focus y Disabled de cada variante.
 
 <Canvas of={ButtonStories.StatesSecondary} />
 
-## Anatomy
+## Anatomía
 
 {/* markers: un punto (x, y en % del componente), el lado hacia el que sale el palito y su largo, con tokens.
     Se copian del Lienzo de la ficha de Figma, en el mismo orden que las partes. */}
@@ -125,7 +125,7 @@ Enabled, Hover, Pressed, Focus y Disabled de cada variante.
   <Button label="Continuar" className="pseudo-focus-visible" />
 </Anatomy>
 
-## Usage
+## Uso
 
 <DoDont
   doExample={<Button label="Continuar" />}
@@ -134,19 +134,19 @@ Enabled, Hover, Pressed, Focus y Disabled de cada variante.
   dontText="No escribas el label en mayúsculas: se lee peor, sobre todo con dislexia o baja visión."
 />
 
-## Accessibility & code
+## Accesibilidad y código
 
 <PatternNote contract={contract} />
 
-### Accessible name
+### Nombre accesible
 
 <p>{contract.accessibleName}</p>
 
-### Keyboard
+### Teclado
 
 <KeyboardTable contract={contract} />
 
-### States
+### Estados
 
 <ContrastTable rows={[
   { part: 'Label · Enabled', foreground: 'text/inverse', background: 'bg/action', kind: 'text' },
@@ -166,7 +166,7 @@ Enabled, Hover, Pressed, Focus y Disabled de cada variante.
 
 <WcagTable contract={contract} />
 
-### Code
+### Código
 
 <Source language="html" code={`<button type="button">Continuar</button>`} />
 
@@ -180,7 +180,7 @@ Lo que axe y los tests no comprueban. Repásalo antes de dar el componente por b
 <ContractList contract={contract} list="manualChecks" />
 ```
 
-- Si hay diferencias con Figma ya decididas, añade `### Decisiones` en Accessibility & code con `<ContractList contract={contract} list="figmaDifferences" />`.
-- En un componente compuesto, añade entre Estados y Anatomy una subsección `###` por pieza, como en la ficha.
+- Si hay diferencias con Figma ya decididas, añade `### Decisiones` en Accesibilidad y código con `<ContractList contract={contract} list="figmaDifferences" />`.
+- En un componente compuesto, añade entre Estados y Anatomía una subsección `###` por pieza, como en la ficha.
 - Si el componente no tiene `size`, quita la sección Tamaños; si no tiene variantes, deja una sola subsección en Variantes.
 - Los nombres de los tokens se escriben como en Figma, sin el prefijo `color/`: «bg/action».

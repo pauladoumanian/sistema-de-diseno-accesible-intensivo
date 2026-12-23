@@ -66,7 +66,7 @@ Enabled, Hover, Pressed, Focus y Disabled de cada variante.
 
 <Canvas of={ButtonStories.StatesSecondary} />
 
-## Anatomy
+## Anatomía
 
 <Anatomy
   markers={[
@@ -81,12 +81,12 @@ Enabled, Hover, Pressed, Focus y Disabled de cada variante.
         'Un verbo que dice qué pasa al pulsar: «Continuar», «Ver fechas disponibles». Mayúscula inicial, nunca todo en mayúsculas. Estilo body/md-strong, en text/inverse (Primary) o text/action (Secondary).',
     },
     {
-      name: 'Container',
+      name: 'Contenedor',
       description:
         'Alto mínimo según Size: size/control/md (48 px) en Large, size/control/sm (40 px) en Medium y size/control/xs (32 px) en Small; crece si el texto lo necesita. Medium y Small tienen un área táctil invisible de 44 px de alto. Primary: fondo bg/action. Secondary: fondo bg/action-secondary con borde de 1 px en border/action. El fondo cambia en Hover, Pressed y Disabled.',
     },
     {
-      name: 'Focus ring',
+      name: 'Anillo de focus',
       description:
         '2 px de border/focus separados 2 px del button. Solo aparece cuando se llega con teclado y tiene 4.5:1 con el fondo blanco.',
     },
@@ -95,7 +95,7 @@ Enabled, Hover, Pressed, Focus y Disabled de cada variante.
   <Button label="Continuar" className="pseudo-focus-visible" />
 </Anatomy>
 
-## Usage
+## Uso
 
 <DoDont
   doExample={<Button label="Ver fechas disponibles" />}
@@ -104,21 +104,21 @@ Enabled, Hover, Pressed, Focus y Disabled de cada variante.
   dontText="No escribas el label en mayúsculas: se lee peor, sobre todo con dislexia o baja visión, y algunos lectores de pantalla la deletrean."
 />
 
-## Accessibility & code
+## Accesibilidad y código
 
 <PatternNote contract={contract} />
 
-### Accessible name
+### Nombre accesible
 
 <p>{contract.accessibleName}</p>
 
 <Canvas of={ButtonStories.HiddenText} />
 
-### Keyboard
+### Teclado
 
 <KeyboardTable contract={contract} />
 
-### States
+### Estados
 
 Enabled, Hover, Pressed, Focus y Disabled. El desactivado no recibe el focus ni explica por qué:
 si puedes, deja el button activo y explica qué falta al pulsar. Su texto (text/disabled) está
@@ -132,11 +132,11 @@ exento del mínimo de contraste, por eso no aparece en la tabla.
     { part: 'Label · Secondary · Enabled y Focus', foreground: 'text/action', background: 'bg/action-secondary', kind: 'text' },
     { part: 'Label · Secondary · Hover y Pressed', foreground: 'text/action', background: 'bg/action-secondary-hover', kind: 'text' },
     { part: 'Borde · Secondary', foreground: 'border/action', background: 'bg/surface', kind: 'non-text' },
-    { part: 'Focus ring', foreground: 'border/focus', background: 'bg/surface', kind: 'non-text' },
+    { part: 'Anillo de focus', foreground: 'border/focus', background: 'bg/surface', kind: 'non-text' },
   ]}
 />
 
-#### Target size
+#### Área táctil
 
 Large mide 48 px y cumple size/target-min (44 × 44). Medium (40 px) y Small (32 px) se ven más
 bajos, pero su área clicable se amplía hasta 44 × 44 sin cambiar el aspecto. Deja espacio alrededor
@@ -157,7 +157,7 @@ nunca como acción principal de la vista.
 
 <WcagTable contract={contract} />
 
-### Code
+### Código
 
 <Source language="html" code={`<button type="button" class="btn btn--primary">Continuar</button>`} />
 
