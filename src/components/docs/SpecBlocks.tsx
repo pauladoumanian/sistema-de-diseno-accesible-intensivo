@@ -17,6 +17,8 @@ export type DocLinksProps = {
   figma: string
   /** URL de la página del patrón en la APG (la misma de `contract.pattern.url`). Sin patrón, no se pone. */
   apg?: string
+  /** Texto del enlace a Figma, si no lleva a una ficha. */
+  figmaLabel?: string
   /** Nombre del patrón, para el texto del enlace: «Button». */
   pattern?: string
 }
@@ -50,11 +52,11 @@ const W3cIcon = () => (
 )
 
 /** Los dos enlaces de la cabecera, como botoncitos con el icono de Figma y la marca W3C. */
-export const DocLinks = ({ figma, apg, pattern }: DocLinksProps) => (
+export const DocLinks = ({ figma, figmaLabel = 'Ficha en Figma', apg, pattern }: DocLinksProps) => (
   <nav className="cd-links" aria-label="Referencias">
     <a className="cd-link-button" href={figma} target="_blank" rel="noreferrer">
       <FigmaIcon />
-      Ficha en Figma
+      {figmaLabel}
       <span className="cd-visually-hidden"> (se abre en una pestaña nueva)</span>
     </a>
     {apg && (

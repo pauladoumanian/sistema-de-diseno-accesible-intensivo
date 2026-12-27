@@ -14,11 +14,12 @@ export default defineMain({
       "files": "**/*.@(mdx|stories.@(js|jsx|mjs|ts|tsx))"
     }
   ],
-  // Orden de la barra lateral: primero los fundamentos, en el orden de los frames de la página
+  // Orden de la barra lateral: primero la portada, luego los fundamentos, en el orden de los frames de la página
   // «Foundations» de Figma, y después los componentes. Desde Storybook 11 va aquí, no en preview.tsx.
   "storySorts": [
     {
       "order": [
+        "Inicio",
         "Fundamentos",
         [
           "Introducción",
@@ -45,7 +46,7 @@ export default defineMain({
     "storybook-addon-pseudo-states"
   ],
   "framework": "@storybook/react-vite",
-  // public/ aporta el favicon; static/ las dos fuentes Roboto de la interfaz de Storybook.
+  // public/ aporta el favicon y el logo; static/ las dos fuentes Roboto de la interfaz de Storybook.
   "staticDirs": ["../public", "./static"],
   "core": {
     // Sin avisos de novedades de Storybook.

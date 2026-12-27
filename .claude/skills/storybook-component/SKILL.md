@@ -75,6 +75,8 @@ Sigue [stories.md](references/stories.md): una story visible por valor de `Varia
 
 Sigue [docs.md](references/docs.md): `<Nombre>.mdx` con el botón y la tabla de props arriba (una sola caja), y después Variantes, Tamaños, Estados, Anatomía, Uso y Accesibilidad y código. No hay sección API ni matriz de variantes × estados. La tabla de teclado y la de ARIA salen del contrato, así la documentación y los tests no se separan.
 
+Añade también su tarjeta a la portada: `ComponentCards`, en `src/components/docs/Cover.tsx` (y su nombre en la story `Components` de `Cover.stories.tsx`).
+
 ### 7. Comprueba
 
 Pasa [checklist.md](references/checklist.md):
