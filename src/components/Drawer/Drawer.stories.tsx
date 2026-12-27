@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import preview from '../../../.storybook/preview'
 import { expect, fn, waitFor } from 'storybook/test'
+import { virtual } from '@guidepup/virtual-screen-reader'
 import { Button } from '../Button'
 import { Drawer, type DrawerProps } from './Drawer'
 // Las ilustraciones se ven en su propio marco (iframe), que no carga los tokens de la documentación.
@@ -214,4 +215,32 @@ export const Animation = meta.story({
       <DemoContent label="" />
     </DrawerDemo>
   ),
+})
+
+// Lo que anuncia un lector de pantalla, con el lector virtual de Guidepup (roles y estados en inglés).
+// No sustituye a las pruebas con lectores reales: están en manualChecks del contrato.
+// Va al final del fichero: el lector instala su propio user-event en la página y, después, los
+// tests que escriben en un campo con el de Storybook fallan.
+export const ScreenReader = meta.story({
+  tags: ['!dev'],
+  play: async ({ canvas, canvasElement }) => {
+    await virtual.start({ container: canvasElement })
+    try {
+      await expect(await virtual.lastSpokenPhrase()).toBe('button, Abrir drawer')
+
+      // Al abrir se anuncian el diálogo, con su title, y el button de cerrar, que recibe el focus.
+      await virtual.clearSpokenPhraseLog()
+      await virtual.act()
+      await waitFor(() => expect(canvas.getByRole('button', { name: 'Cerrar' })).toHaveFocus())
+      await waitFor(async () => expect(await virtual.lastSpokenPhrase()).toBe('button, Cerrar'))
+      await expect(await virtual.spokenPhraseLog()).toContain('dialog, Disponibilidad')
+
+      // Al cerrar con Esc se anuncia el button que lo abrió.
+      await virtual.clearSpokenPhraseLog()
+      await virtual.press('Escape')
+      await waitFor(async () => expect(await virtual.lastSpokenPhrase()).toBe('button, Abrir drawer'))
+    } finally {
+      await virtual.stop()
+    }
+  },
 })

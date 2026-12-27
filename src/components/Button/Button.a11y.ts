@@ -38,7 +38,11 @@ export const contract: A11yContract = {
   apgWarnings: [],
   figmaDifferences: [],
   manualChecks: [
-    'VoiceOver (macOS e iOS) y NVDA anuncian «Continuar, button» y, en Disabled, «atenuado» o «no disponible».',
+    'Imprescindible · NVDA + Chrome y VoiceOver + Safari (macOS) · Tab hasta el button: se anuncian «Continuar» y que es un botón, una sola vez.',
+    'Imprescindible · NVDA + Chrome, modo lectura, y VoiceOver + Safari (macOS) · Leer con las flechas (VO + flechas en VoiceOver) hasta un button Disabled: se anuncian su nombre y que no está disponible.',
+    'Imprescindible · VoiceOver + Safari (iOS) y TalkBack + Chrome · Deslizar hasta el button y doble toque: se anuncian «Continuar» y que es un botón, y se activa.',
+    'Recomendable · NVDA + Chrome y VoiceOver + Safari (macOS) · Con texto oculto: el nombre se oye seguido, «Continuar con la reserva», sin cortes ni repeticiones.',
+    'Imprescindible · JAWS + Chrome, si hay licencia · Tab hasta el button y Enter: se anuncian «Continuar» y que es un botón, y se activa.',
     'Con zoom al 200 % y al 400 % el label no se corta ni se sale del button.',
     'En Windows con alto contraste (forced-colors) se ve el borde del button y el anillo de focus.',
     'Con espaciado de texto aumentado (WCAG 1.4.12) el label sigue entero.',
