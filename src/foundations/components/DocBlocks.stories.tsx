@@ -4,6 +4,7 @@ import { expect } from 'storybook/test'
 import {
   ColorPrimitives,
   ContrastBadge,
+  ContrastPairs,
   FocusRingExample,
   MeasureScale,
   MotionScale,
@@ -13,7 +14,7 @@ import {
   TypeStyles,
 } from './DocBlocks'
 
-// Bloques con los que se construye la página «Fundamentos».
+// Bloques con los que se construye las páginas de «Fundamentos».
 // No se muestran en la barra lateral (`!dev`), pero sus tests se siguen ejecutando.
 const meta = preview.meta({
   component: Swatch,
@@ -24,7 +25,7 @@ export const ColorSwatch = meta.story({
   args: { name: 'red/600' },
   play: async ({ canvas }) => {
     await expect(canvas.getByText('#E6002C')).toBeVisible()
-    await expect(canvas.getByText('--color-red-600')).toBeVisible()
+    await expect(canvas.getByText('var(--color-red-600)')).toBeVisible()
   },
 })
 
@@ -64,7 +65,7 @@ export const TextTokens = meta.story({
   render: () => <SemanticColors group="text" />,
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('table', { name: 'Texto' })).toBeVisible()
-    await expect(canvas.getByText('--color-text-primary')).toBeVisible()
+    await expect(canvas.getByText('var(--color-text-primary)')).toBeVisible()
   },
 })
 
@@ -72,13 +73,41 @@ export const FeedbackTokens = meta.story({
   render: () => <SemanticColors group="feedback" />,
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('table', { name: 'Feedback' })).toBeVisible()
-    await expect(canvas.getByText('--color-feedback-info-bg')).toBeVisible()
-    await expect(canvas.queryAllByText(/No cumple/)).toHaveLength(0)
+    await expect(canvas.getByText('var(--color-feedback-info-bg)')).toBeVisible()
   },
 })
 
 export const BadgeTokens = meta.story({
   render: () => <SemanticColors group="badge" />,
+})
+
+export const IconTokens = meta.story({
+  render: () => <SemanticColors group="icon" />,
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('rowheader', { name: 'icon/action-primary' })).toBeVisible()
+    await expect(canvas.getByRole('rowheader', { name: 'icon/action-secondary' })).toBeVisible()
+  },
+})
+
+export const TextContrast = meta.story({
+  render: () => <ContrastPairs kind="text" />,
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('table', { name: 'Texto' })).toBeVisible()
+    await expect(canvas.getAllByText('Cumple AA')).toHaveLength(23)
+    await expect(canvas.getByText('Exento')).toBeVisible()
+    await expect(canvas.queryByText('No cumple')).toBeNull()
+  },
+  // Las muestras «Aa» enseñan también text/disabled, que está exento del contraste mínimo
+  // (WCAG 1.4.3). El contraste de cada pareja se comprueba arriba, en la columna «Resultado».
+  parameters: { a11y: { config: { rules: [{ id: 'color-contrast', selector: '*:not(.fd-pair)' }] } } },
+})
+
+export const NonTextContrast = meta.story({
+  render: () => <ContrastPairs kind="non-text" />,
+  play: async ({ canvas }) => {
+    await expect(canvas.getAllByText('Cumple AA')).toHaveLength(11)
+    await expect(canvas.queryByText('No cumple')).toBeNull()
+  },
 })
 
 export const FocusRing = meta.story({
@@ -97,17 +126,29 @@ export const RadiusScale = meta.story({
   render: () => <MeasureScale group="radius" />,
 })
 
-export const SizeScale = meta.story({
-  render: () => <MeasureScale group="size" />,
+export const BorderWidthScale = meta.story({
+  render: () => <MeasureScale group="border-width" />,
+})
+
+export const TargetScale = meta.story({
+  render: () => <MeasureScale group="target" />,
   play: async ({ canvas }) => {
-    await expect(canvas.getByText('--size-control-md')).toBeVisible()
+    await expect(canvas.getByRole('table', { name: 'Área táctil' })).toBeVisible()
+    await expect(canvas.getByText('44 px')).toBeVisible()
+  },
+})
+
+export const SizeScale = meta.story({
+  render: () => <MeasureScale group="control" />,
+  play: async ({ canvas }) => {
+    await expect(canvas.getByText('var(--size-control-md)')).toBeVisible()
   },
 })
 
 export const MotionDurations = meta.story({
   render: () => <MotionScale group="duration" />,
   play: async ({ canvas }) => {
-    await expect(canvas.getByText('--motion-duration-enter')).toBeVisible()
+    await expect(canvas.getByText('var(--motion-duration-enter)')).toBeVisible()
     await expect(canvas.getByText('300 ms')).toBeVisible()
   },
 })
@@ -115,21 +156,21 @@ export const MotionDurations = meta.story({
 export const MotionEasing = meta.story({
   render: () => <MotionScale group="easing" />,
   play: async ({ canvas }) => {
-    await expect(canvas.getByText('--motion-easing-standard')).toBeVisible()
+    await expect(canvas.getByText('var(--motion-easing-standard)')).toBeVisible()
   },
 })
 
 export const TypographyPrimitives = meta.story({
   render: () => <TypePrimitives />,
   play: async ({ canvas }) => {
-    await expect(canvas.getByText('--font-letter-spacing-neg-150')).toBeVisible()
+    await expect(canvas.getByText('var(--font-letter-spacing-neg-150)')).toBeVisible()
   },
 })
 
 export const TypographyStyles = meta.story({
   render: () => <TypeStyles />,
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole('table', { name: 'Estilos de texto' })).toBeVisible()
+    await expect(canvas.getByRole('table', { name: 'heading/md' })).toBeVisible()
     await expect(canvas.getByText('Open Sans SemiBold · 20/28 · -0.15px')).toBeVisible()
   },
 })

@@ -2,7 +2,7 @@ import { defineMain } from '@storybook/react-vite/node';
 
 export default defineMain({
   "stories": [
-    // Fundamentos: rutas desde src/, así los títulos y los ids no cambian.
+    // Fundamentos: rutas desde src/. Cada página fija su título y su id en <Meta>.
     {
       "directory": "../src",
       "files": "foundations/**/*.@(mdx|stories.@(js|jsx|mjs|ts|tsx))"
@@ -12,6 +12,29 @@ export default defineMain({
       "directory": "../src/components",
       "titlePrefix": "Componentes",
       "files": "**/*.@(mdx|stories.@(js|jsx|mjs|ts|tsx))"
+    }
+  ],
+  // Orden de la barra lateral: primero los fundamentos, en el orden de los frames de la página
+  // «Foundations» de Figma, y después los componentes. Desde Storybook 11 va aquí, no en preview.tsx.
+  "storySorts": [
+    {
+      "order": [
+        "Fundamentos",
+        [
+          "Introducción",
+          "Color · Primitivos",
+          "Color · Semánticos",
+          "Color · Accesibilidad",
+          "Tipografía · Primitivos",
+          "Tipografía · Semánticos",
+          "Radios y bordes",
+          "Espaciado",
+          "Tamaños",
+          "Movimiento"
+        ],
+        "Componentes",
+        "*"
+      ]
     }
   ],
   "addons": [

@@ -1,0 +1,24 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { SemanticColors } from './components/DocBlocks'
+import { getCollection } from './components/tokens'
+
+<Meta title="Fundamentos/Color · Semánticos" id="fundamentos-color-semanticos" />
+
+# Color · Semánticos
+
+<p>{getCollection('color-semantic').description}</p>
+
+[Ver el frame en Figma](https://www.figma.com/design/iQsVtsnywiehO4ZO0g0xSk/?node-id=2346-2)
+
+<SemanticColors group="text" />
+<SemanticColors group="bg" />
+<SemanticColors group="border" />
+<SemanticColors group="icon" />
+<SemanticColors group="feedback" />
+<SemanticColors group="badge" />
+
+## Badges
+
+Los badges se definen **por color, no por función**: cada color es una variante del componente
+(`Color = Neutral | Red | Purple | Yellow`) con su pareja `bg` y `text`. Qué color lleva
+cada mensaje («Top ventas», «Promo»…) se decide al diseñar la pantalla.

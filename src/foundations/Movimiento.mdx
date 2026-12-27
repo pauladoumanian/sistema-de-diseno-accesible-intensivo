@@ -1,0 +1,28 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { MotionScale } from './components/DocBlocks'
+import { getCollection } from './components/tokens'
+
+<Meta title="Fundamentos/Movimiento" id="fundamentos-movimiento" />
+
+# Movimiento
+
+<p>{getCollection('motion').description}</p>
+
+[Ver el frame en Figma](https://www.figma.com/design/iQsVtsnywiehO4ZO0g0xSk/?node-id=2346-3438)
+
+<MotionScale group="duration" />
+<MotionScale group="easing" />
+
+## En código
+
+```css
+.drawer[open] {
+  animation: drawer-in-right var(--motion-duration-enter) var(--motion-easing-standard);
+}
+```
+
+## Movimiento accesible
+
+- **Respeta «Reducir movimiento»** (WCAG 2.3.3): con `prefers-reduced-motion: reduce`, sustituye el desplazamiento por un fundido de `motion/duration/reduced`.
+- **La salida es más corta que la entrada**, para no hacer esperar a quien ya ha decidido cerrar.
+- **Nada se mueve solo**: las animaciones responden a una acción de la persona (abrir, cerrar), no se repiten en bucle.

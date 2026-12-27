@@ -26,10 +26,6 @@ export default definePreview({
     a11y: {
       test: 'error',
     },
-    options: {
-      // Orden de la barra lateral: primero los fundamentos, después los componentes.
-      storySort: { order: ['Fundamentos', 'Componentes', '*'] },
-    },
     docs: {
       theme: docsTheme,
     },

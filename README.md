@@ -19,7 +19,7 @@ npm install
 npm run storybook
 ```
 
-Storybook se abre en http://localhost:6006. La página **Fundamentos** documenta los colores, el contraste, la tipografía y las medidas del sistema.
+Storybook se abre en http://localhost:6006. La sección **Fundamentos**, con una página por cada frame de la página «Foundations» de Figma, documenta los colores, el contraste, la tipografía y las medidas del sistema.
 
 ## Tokens
 

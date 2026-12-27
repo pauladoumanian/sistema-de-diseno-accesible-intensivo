@@ -1,0 +1,32 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { ContrastPairs, FocusRingExample } from './components/DocBlocks'
+
+<Meta title="Fundamentos/Color · Accesibilidad" id="fundamentos-color-accesibilidad" />
+
+# Color · Accesibilidad
+
+Contraste de las combinaciones de color que usa el sistema, según WCAG 2.2.
+
+[Ver el frame en Figma](https://www.figma.com/design/iQsVtsnywiehO4ZO0g0xSk/?node-id=2359-12401)
+
+- Texto: contraste mínimo 4,5:1, o 3:1 si es texto grande (WCAG 1.4.3).
+- Bordes de controles, iconos informativos y anillo de focus: mínimo 3:1 (WCAG 1.4.11).
+- El color nunca es la única señal: los errores llevan texto e icono y los enlaces van subrayados (WCAG 1.4.1).
+- Los componentes deshabilitados están exentos del contraste mínimo.
+
+<ContrastPairs kind="text" />
+<ContrastPairs kind="non-text" />
+
+## Anillo de focus
+
+`border/focus` se usa como **anillo de 2px por fuera** del elemento, con un contraste de al menos 3:1
+con el fondo. Se muestra con `:focus-visible`, es decir, al navegar con teclado.
+
+<FocusRingExample />
+
+```css
+.control:focus-visible {
+  outline: var(--border-width-2) solid var(--color-border-focus);
+  outline-offset: var(--border-width-2);
+}
+```

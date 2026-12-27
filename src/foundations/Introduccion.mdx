@@ -1,0 +1,40 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Fundamentos/Introducción" id="fundamentos-introduccion" />
+
+# Introducción
+
+Los fundamentos reflejan la página **Foundations** de Figma: cada frame de Figma tiene aquí su
+página, con el mismo nombre.
+**Figma es la fuente de verdad**: si algo de aquí no coincide con Figma, manda Figma
+([abrir el archivo](https://www.figma.com/design/iQsVtsnywiehO4ZO0g0xSk/Curso-intensivo-de-dise%C3%B1o-accesible---weAAAre--Copy-?node-id=2083-37415)).
+
+## Cómo funciona el sistema
+
+Los valores del sistema se organizan en tres capas:
+
+1. **Primitivos**: la paleta base (por ejemplo, `red/600`). Describen *qué* es un valor, no *para qué* sirve.
+2. **Semánticos**: tokens con intención de uso (por ejemplo, `bg/action`). Cada uno apunta a un primitivo.
+3. **Componentes**: usan solo tokens semánticos.
+
+Así, si cambia el rojo de marca, se cambia un primitivo en Figma y todos los componentes se actualizan.
+
+### Reglas
+
+- **Mismos nombres que en Figma.** El token `text/primary` de Figma es la variable CSS `--color-text-primary`: es la sintaxis de código que Figma da a cada variable.
+- **Solo tokens.** Nada de colores ni medidas escritas a mano en los componentes.
+- **Los primitivos no se usan directamente** en los componentes. Si te falta un semántico, se crea primero en Figma.
+- **Si el código y Figma no coinciden, se pregunta** antes de cambiar nada.
+
+### Cómo usarlos en código
+
+```css
+.card {
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  border: var(--border-width-1) solid var(--color-border-default);
+}
+```
+
+Los tokens están en `src/tokens/tokens.json`. Al ejecutar `npm run tokens` se genera
+`src/tokens/tokens.css`, que se carga en la app y en Storybook.
