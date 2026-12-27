@@ -26,14 +26,10 @@
 
 .cv-hero.cv-hero .cv-hero__lead {
   max-inline-size: var(--doc-measure);
-  margin: var(--doc-space-0) var(--doc-space-0) var(--doc-space-6);
+  margin: var(--doc-space-0);
   color: var(--doc-color-text-muted);
   font-size: var(--doc-lead-size);
   line-height: var(--doc-lead-line-height);
-}
-
-.cv-hero .cd-links {
-  margin-block: var(--doc-space-0);
 }
 
 /* Tarjetas */

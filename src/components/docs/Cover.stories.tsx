@@ -13,12 +13,10 @@ export const Hero = meta.story({
   args: {
     title: 'Sistema de Diseño Accesible',
     lead: 'Los fundamentos y los componentes de Escapalia.',
-    figma: 'https://www.figma.com/design/iQsVtsnywiehO4ZO0g0xSk/',
   },
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('heading', { level: 1, name: 'Sistema de Diseño Accesible' })).toBeVisible()
     await expect(canvas.getByRole('img', { name: 'Escapalia' })).toBeVisible()
-    await expect(canvas.getByRole('link', { name: /Archivo de Figma/ })).toBeVisible()
   },
 })
 

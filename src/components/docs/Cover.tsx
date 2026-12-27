@@ -6,7 +6,6 @@ import { DrawerPreview } from '../Drawer/Drawer'
 import { OccupancySelector } from '../OccupancySelector'
 import { Select } from '../Select'
 import { SpinButton } from '../SpinButton'
-import { DocLinks } from './SpecBlocks'
 import './doc-tokens.css'
 import './cover.css'
 
@@ -15,17 +14,14 @@ export type CoverHeroProps = {
   title: string
   /** Qué es el sistema, en una o dos frases. */
   lead: string
-  /** Enlace al archivo de Figma. */
-  figma: string
 }
 
-/** Cabecera de la portada: logo de Escapalia, título, descripción y enlace a Figma. */
-export const CoverHero = ({ title, lead, figma }: CoverHeroProps) => (
+/** Cabecera de la portada: logo de Escapalia, título y descripción. */
+export const CoverHero = ({ title, lead }: CoverHeroProps) => (
   <div className="cv-hero">
     <img className="cv-hero__logo" src="./escapalia.svg" alt="Escapalia" />
     <h1 className="cv-hero__title">{title}</h1>
     <p className="cv-hero__lead">{lead}</p>
-    <DocLinks figma={figma} figmaLabel="Archivo de Figma" />
   </div>
 )
 
