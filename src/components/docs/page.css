@@ -70,8 +70,3 @@
   border-radius: var(--doc-radius-12);
   box-shadow: none;
 }
-
-/* Índice lateral «En esta página»: no sale en las páginas sin apartados. */
-.sbdocs-wrapper nav:has(> .toc-wrapper:not(:has(li))) {
-  display: none;
-}

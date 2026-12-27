@@ -30,8 +30,6 @@ export default definePreview({
     },
     docs: {
       theme: docsTheme,
-      // Índice lateral de cada página Docs, con sus apartados y subapartados.
-      toc: { title: 'En esta página', headingSelector: 'h2, h3' },
     },
     controls: {
       matchers: {
