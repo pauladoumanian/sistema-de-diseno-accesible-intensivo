@@ -1,8 +1,9 @@
-// Paneles de Storybook del sistema de diseño: «Tokens» y «Lector de pantalla».
+// Paneles de Storybook del sistema de diseño: «Tokens», «Teclado» y «Lector de pantalla».
 import React, { useEffect, useState } from 'react'
 import { addons, types, useChannel, useParameter } from 'storybook/manager-api'
 import { AddonPanel } from 'storybook/internal/components'
 import { styled } from 'storybook/theming'
+import type { KeyBinding } from '../../src/components/docs/contract'
 import type { SpeechPlan, SpeechStep } from './preview'
 import type { TokensData, TokenSection } from './token-uses'
 
@@ -176,25 +177,44 @@ const SpeechPanel = ({ active }: { active: boolean }) => {
   )
 }
 
-addons.register('ds/panels', (api) => {
-  // Las stories que declaran pasos de lector de pantalla (`parameters.screenReader.steps`, como
-  // «Teclado») abren este panel solas: es donde se oye lo que anuncia la prueba. Al pasar a otra
-  // story se vuelve a la pestaña que había (por defecto, Controls).
-  const CONTROLS = 'storybook/controls/panel'
-  const SPEECH = 'ds/speech'
-  let before: string | undefined
-  api.on('storyPrepared', ({ parameters }: { parameters?: { screenReader?: { steps?: unknown[] } } }) => {
-    if (parameters?.screenReader?.steps?.length) {
-      const current = api.getSelectedPanel()
-      if (current !== SPEECH) before = current
-      api.togglePanel(true)
-      api.setSelectedPanel(SPEECH)
-    } else if (api.getSelectedPanel() === SPEECH) {
-      api.setSelectedPanel(before ?? CONTROLS)
-      before = undefined
-    }
-  })
+const KeyboardPanel = ({ active }: { active: boolean }) => {
+  const keys = useParameter<KeyBinding[] | undefined>('keyboard', undefined)
+  return (
+    <AddonPanel active={active}>
+      <Body>
+        {!keys?.length ? (
+          <p>Esta story no tiene interacción con teclado.</p>
+        ) : (
+          <>
+            <p>Las teclas del componente. Para probarlas, haz clic en el lienzo y usa el teclado.</p>
+            <TableScroll tabIndex={0} role="region" aria-label="Teclado del componente">
+              <Table>
+                <thead>
+                  <tr>
+                    <th scope="col">Tecla</th>
+                    <th scope="col">Acción</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {keys.map((k) => (
+                    <tr key={k.keys}>
+                      <th scope="row"><code>{k.keys}</code></th>
+                      <td>{k.action}{k.optional ? ' (Opcional en la APG)' : null}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </Table>
+            </TableScroll>
+          </>
+        )}
+      </Body>
+    </AddonPanel>
+  )
+}
+
+addons.register('ds/panels', () => {
   addons.add('ds/tokens', { type: types.PANEL, title: 'Tokens', render: ({ active }) => <TokensPanel active={!!active} /> })
+  addons.add('ds/keyboard', { type: types.PANEL, title: 'Teclado', render: ({ active }) => <KeyboardPanel active={!!active} /> })
   addons.add('ds/speech', {
     type: types.PANEL,
     title: 'Lector de pantalla',

@@ -4,6 +4,7 @@ import { expect, fn, waitFor } from 'storybook/test'
 import { virtual } from '@guidepup/virtual-screen-reader'
 import { Button } from '../Button'
 import { SpinButton, type SpinButtonProps } from './SpinButton'
+import { contract } from './SpinButton.a11y'
 // Las ilustraciones se ven en su propio marco (iframe), que no carga los tokens de la documentación.
 import '../docs/doc-tokens.css'
 
@@ -70,6 +71,16 @@ const meta = preview.meta({
       },
       states: { Error: '.spin-button--error' },
     },
+    // Pestaña «Teclado»: las teclas del contrato.
+    keyboard: contract.keyboard,
+    // Pestaña «Lector de pantalla»: pasos que se ejecutan con «Ejecutar la prueba».
+    screenReader: {
+      steps: [
+        { label: 'Inicio', command: 'start' },
+        { label: 'Siguiente', command: 'next' },
+        { label: 'Siguiente', command: 'next' },
+      ],
+    },
     controls: { include: ['label', 'value', 'min', 'max', 'step', 'largeStep', 'state', 'error', 'disabled', 'readOnly'] },
   },
   // Al cambiar el valor desde los controles se vuelve a montar con ese valor inicial.
@@ -79,9 +90,11 @@ const meta = preview.meta({
 // El Spin button no tiene variantes visuales: una sola story con todos los controles.
 export const Default = meta.story({})
 
-// Panel «Lector de pantalla»: pasos que se ejecutan con «Ejecutar la prueba».
+// Todas las filas de teclado del contrato (SpinButton.a11y.ts). Es un test: no sale en la barra lateral,
+// las teclas se ven en la pestaña «Teclado».
 export const Teclado = meta.story({
   name: 'Teclado',
+  tags: ['!dev'],
   render: (args) => (
     <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--doc-space-4)' }}>
       <Button variant="secondary" label="Volver" />
@@ -89,15 +102,6 @@ export const Teclado = meta.story({
       <Button variant="secondary" label="Siguiente" />
     </div>
   ),
-  parameters: {
-    screenReader: {
-      steps: [
-        { label: 'Inicio', command: 'start' },
-        { label: 'Siguiente', command: 'next' },
-        { label: 'Siguiente', command: 'next' },
-      ],
-    },
-  },
   play: async ({ canvas, userEvent }) => {
     const back = canvas.getByRole('button', { name: 'Volver' })
     const next = canvas.getByRole('button', { name: 'Siguiente' })
