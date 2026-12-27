@@ -81,7 +81,7 @@ export const ScreenReader = meta.story({
 - Comprueba frases enteras con `toBe` al llegar a un elemento, así salta cualquier texto de más. Usa `toContain` cuando la frase incluya cosas que no se están probando.
 - Si hay avisos, vacía el registro con `clearSpokenPhraseLog()` antes de la acción y espera con `waitFor`.
 - Las frases esperadas salen del contrato. Si una no coincide, primero mira si falla el componente: **nunca copies lo que diga el lector virtual solo para que el test pase.**
-- Los `screenReader.steps` de `Teclado` siguen: son la demostración del panel, no comprueban nada.
+- Los `screenReader.steps` del `meta` son aparte: son la demostración del panel, no comprueban nada.
 
 **Lo que el lector virtual no ve** y tiene que ir siempre a `manualChecks`:
 
@@ -139,7 +139,7 @@ NVDA es Insert (o Bloq Mayús) y VO, Ctrl + Option. En NVDA, Herramientas › Vi
 
 ### Cómo se apunta el resultado
 
-Se prueba en el Storybook de la versión de prueba de Vercel, en `Teclado` o en la story de la variante. **Claude no da por hecha ninguna prueba con un lector real**: en la PR deja esta tabla con todo en «Pendiente», y la rellena quien prueba.
+Se prueba en el Storybook de la versión de prueba de Vercel, en la story de la variante. **Claude no da por hecha ninguna prueba con un lector real**: en la PR deja esta tabla con todo en «Pendiente», y la rellena quien prueba.
 
 ```md
 | Prueba | Lector y navegador (versiones) | Resultado | Qué se ha oído |

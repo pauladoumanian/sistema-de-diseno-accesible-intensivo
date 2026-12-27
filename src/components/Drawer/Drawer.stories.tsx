@@ -75,6 +75,13 @@ const meta = preview.meta({
       always: ['Animación'],
       ignore: ['.drawer--preview'],
     },
+    // Pestaña «Lector de pantalla»: pasos que se ejecutan con «Ejecutar la prueba».
+    screenReader: {
+      steps: [
+        { label: 'Inicio', command: 'start' },
+        { label: 'Activar', command: 'act' },
+      ],
+    },
     controls: { include: ['size', 'title', 'stepTitle'] },
   },
   render: (args) => <DrawerDemo {...args} />,
@@ -85,25 +92,15 @@ const meta = preview.meta({
 // controles de la tabla de props no llegan a un marco y tienen que poder cambiar el tamaño.
 const inFrame = { docs: { story: { inline: false, height: '520px' } } }
 
-// --- Visibles en la barra lateral: el drawer con controles y el teclado ---
+// --- Visibles en la barra lateral: el drawer con controles ---
 // Pulsa «Abrir drawer» para abrirlo y ver cómo entra; ciérralo para ver cómo sale.
 
 export const Default = meta.story({})
 
-// --- Teclado: una sola story con todas las filas del contrato (Drawer.a11y.ts) ---
-
+// Todas las filas de teclado del contrato (Drawer.a11y.ts). Es un test: no sale en la barra lateral.
 export const Teclado = meta.story({
   name: 'Teclado',
-  // Panel «Lector de pantalla»: pasos que se pueden ejecutar para oír lo que anuncia.
-  parameters: {
-    screenReader: {
-      steps: [
-        { label: 'Inicio', command: 'start' },
-        { label: 'Siguiente', command: 'next' },
-        { label: 'Activar', command: 'act' },
-      ],
-    },
-  },
+  tags: ['!dev'],
   play: async ({ canvas, userEvent }) => {
     const trigger = canvas.getByRole('button', { name: TRIGGER })
     const closed = () => expect(canvas.queryByRole('dialog')).not.toBeInTheDocument()

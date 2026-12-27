@@ -9,7 +9,7 @@ El camino contrario a `/figma-component`: de la ficha y los maestros de Figma a 
 
 1. **Contrato de accesibilidad** (`<Nombre>.a11y.ts`): el patrón APG, el teclado, los roles, estados y propiedades ARIA, el focus y el **plan de pruebas de lector de pantalla**. Se escribe **antes** que el código.
 2. **Componente** en `src/components/<Nombre>/`, con los nombres de Figma y solo tokens.
-3. **Stories**: una visible por cada valor de `Variant` (`Primary`, `Secondary`…), cada una con controles para jugar con las props, y una sola story `Teclado` con todas las filas del contrato. Además, una story oculta `ScreenReader` que comprueba lo que se anuncia. Sin fallos de axe. Nada de una story por estado ni por tamaño: esos se ven con los controles y en la documentación.
+3. **Stories**: una visible por cada valor de `Variant` (`Primary`, `Secondary`…), cada una con controles para jugar con las props, y nada más en la barra lateral. Además, dos stories ocultas: `Teclado`, que prueba todas las filas del contrato, y `ScreenReader`, que comprueba lo que se anuncia. Sin fallos de axe. Nada de una story por estado ni por tamaño: esos se ven con los controles y en la documentación.
 4. **Documentación**: una página MDX con la especificación del componente: botón con la tabla de props arriba, Variantes, Tamaños, Estados, Anatomía, Uso y Accesibilidad y código.
 5. **Una PR**, como dice `AGENTS.md`.
 
@@ -69,7 +69,7 @@ Sigue [componente.md](references/componente.md): estructura de carpetas, nombres
 
 ### 5. Escribe las stories
 
-Sigue [stories.md](references/stories.md): una story visible por valor de `Variant`, con controles (`variant`, `size`, `state`, `disabled`, `label`…); una sola story `Teclado`, visible, con todas las filas de `keyboard` del contrato y los pasos del panel «Lector de pantalla»; una story oculta `ScreenReader` con la parte automática del plan de lector de pantalla; y todo lo demás (`Disabled`, `AccessibleName`, ilustraciones de la documentación) oculto con `tags: ['!dev']`. axe ya falla de verdad (`a11y.test: 'error'` en `.storybook/preview.tsx`).
+Sigue [stories.md](references/stories.md): una story visible por valor de `Variant`, con controles (`variant`, `size`, `state`, `disabled`, `label`…); en el `meta`, los pasos del lector, que salen en la pestaña «Lector de pantalla»; una sola story `Teclado`, oculta, que prueba todas las filas de `keyboard` del contrato; una story oculta `ScreenReader` con la parte automática del plan de lector de pantalla; y todo lo demás (`Disabled`, `AccessibleName`, ilustraciones de la documentación) oculto con `tags: ['!dev']`. axe ya falla de verdad (`a11y.test: 'error'` en `.storybook/preview.tsx`).
 
 ### 6. Escribe la documentación
 
@@ -82,7 +82,7 @@ Pasa [checklist.md](references/checklist.md):
 - `npm run lint` y `npm run build` sin errores.
 - `npx storybook tools test run <ficheros>`: todas las stories pasan, sin fallos de axe.
 - Abre Storybook (`preview_start` con `storybook`) y compara cada story con la captura de Figma: tamaños, colores, tipografía, focus.
-- Mira los paneles de abajo: **Tokens** (la tabla dice en qué parte, variante y estado sale cada token: tiene que coincidir con la ficha, sin tokens de más) y **Lector de pantalla** (el recorrido completo y la prueba de `Teclado` anuncian lo que dice el contrato). Los paneles forman parte del manager: tras tocar `.storybook/ds-panels/` hay que reiniciar Storybook.
+- Mira los paneles de abajo: **Tokens** (la tabla dice en qué parte, variante y estado sale cada token: tiene que coincidir con la ficha, sin tokens de más) y **Lector de pantalla** (el recorrido completo y «Ejecutar la prueba» anuncian lo que dice el contrato). Los paneles forman parte del manager: tras tocar `.storybook/ds-panels/` hay que reiniciar Storybook.
 - Repasa el contrato fila por fila contra el código y las stories, y el plan de lector de pantalla: cada prueba está en `ScreenReader` o en `manualChecks`.
 
 Arregla lo que falle y repite solo lo que haya cambiado.

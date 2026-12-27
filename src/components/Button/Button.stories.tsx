@@ -31,6 +31,13 @@ const meta = preview.meta({
         Size: { Large: '', Medium: '.btn--medium', Small: '.btn--small' },
       },
     },
+    // Pestaña «Lector de pantalla»: pasos que se ejecutan con «Ejecutar la prueba».
+    screenReader: {
+      steps: [
+        { label: 'Inicio', command: 'start' },
+        { label: 'Activar', command: 'act' },
+      ],
+    },
     controls: { include: ['variant', 'size', 'state', 'label', 'hiddenText', 'disabled'] },
   },
   render: (args) => {
@@ -40,7 +47,7 @@ const meta = preview.meta({
   },
 })
 
-// --- Visibles en la barra lateral: una story por variante (con controles) y el teclado ---
+// --- Visibles en la barra lateral: una story por variante, con controles ---
 // Los controles (variant, state, label, disabled…) permiten jugar con las propiedades de Figma.
 
 export const Primary = meta.story({
@@ -159,26 +166,16 @@ export const TargetSizeSmall = meta.story({
   },
 })
 
-// --- Teclado: una sola story con todas las filas del contrato (Button.a11y.ts) ---
-
+// Todas las filas de teclado del contrato (Button.a11y.ts). Es un test: no sale en la barra lateral.
 export const Teclado = meta.story({
   name: 'Teclado',
+  tags: ['!dev'],
   render: (args) => (
     <div style={{ display: 'flex', gap: 'var(--doc-space-4)' }}>
       <Button variant="secondary" label="Volver" />
       <Button {...args} />
     </div>
   ),
-  // Panel «Lector de pantalla»: pasos que se pueden ejecutar para oír lo que anuncia.
-  parameters: {
-    screenReader: {
-      steps: [
-        { label: 'Inicio', command: 'start' },
-        { label: 'Siguiente', command: 'next' },
-        { label: 'Activar', command: 'act' },
-      ],
-    },
-  },
   play: async ({ args, canvas, userEvent }) => {
     const back = canvas.getByRole('button', { name: 'Volver' })
     const next = canvas.getByRole('button', { name: 'Continuar' })

@@ -70,6 +70,13 @@ const meta = preview.meta({
         Contenedor: '.select',
       },
     },
+    // Pestaña «Lector de pantalla»: pasos que se ejecutan con «Ejecutar la prueba».
+    screenReader: {
+      steps: [
+        { label: 'Inicio', command: 'start' },
+        { label: 'Siguiente', command: 'next' },
+      ],
+    },
     controls: { include: ['label', 'helperText', 'state', 'disabled'] },
   },
   render: (args) => <Demo {...(args as SelectProps & { state?: State })} />,
@@ -78,22 +85,16 @@ const meta = preview.meta({
 // El Select no tiene variantes visuales: una sola story con todos los controles.
 export const Default = meta.story({})
 
+// Todas las filas de teclado del contrato (Select.a11y.ts). Es un test: no sale en la barra lateral.
 export const Teclado = meta.story({
   name: 'Teclado',
+  tags: ['!dev'],
   render: (args) => (
     <div style={{ display: 'flex', alignItems: 'flex-start', gap: 'var(--doc-space-4)' }}>
       <Button variant="secondary" label="Volver" />
       <Demo {...(args as SelectProps)} />
     </div>
   ),
-  parameters: {
-    screenReader: {
-      steps: [
-        { label: 'Inicio', command: 'start' },
-        { label: 'Siguiente', command: 'next' },
-      ],
-    },
-  },
   play: async ({ args, canvas, userEvent }) => {
     const back = canvas.getByRole('button', { name: 'Volver' })
     const select = canvas.getByRole('combobox', { name: 'Añadir menor (de 0 a 17 años)' })

@@ -76,6 +76,17 @@ const meta = preview.meta({
       },
       variants: { Panel: { Closed: '', Open: '[aria-expanded="true"]' } },
     },
+    // Pestaña «Lector de pantalla»: pasos que se ejecutan con «Ejecutar la prueba».
+    screenReader: {
+      steps: [
+        { label: 'Inicio', command: 'start' },
+        { label: 'Activar', command: 'act' },
+        { label: 'Siguiente', command: 'next' },
+        { label: 'Siguiente', command: 'next' },
+        { label: 'Siguiente', command: 'next' },
+        { label: 'Siguiente', command: 'next' },
+      ],
+    },
     controls: { include: ['label', 'showLabel', 'state', 'open (Panel=Open)', 'disabled', 'maxPeople'] },
   },
   // Al abrir o cerrar desde los controles se vuelve a montar con ese estado inicial.
@@ -89,10 +100,10 @@ const meta = preview.meta({
 // El Occupancy selector no tiene variantes visuales: una sola story con todos los controles.
 export const Default = meta.story({})
 
-// --- Teclado: una sola story con todas las filas del contrato (OccupancySelector.a11y.ts) ---
-
+// Todas las filas de teclado del contrato (OccupancySelector.a11y.ts). Es un test: no sale en la barra lateral.
 export const Teclado = meta.story({
   name: 'Teclado',
+  tags: ['!dev'],
   render: (args) => (
     <div style={{ display: 'flex', alignItems: 'flex-start', gap: 'var(--doc-space-4)' }}>
       <Button variant="secondary" label="Antes" />
@@ -102,16 +113,6 @@ export const Teclado = meta.story({
       <Button variant="secondary" label="Después" />
     </div>
   ),
-  parameters: {
-    screenReader: {
-      steps: [
-        { label: 'Inicio', command: 'start' },
-        { label: 'Siguiente', command: 'next' },
-        { label: 'Activar', command: 'act' },
-        { label: 'Siguiente', command: 'next' },
-      ],
-    },
-  },
   play: async ({ args, canvas, userEvent }) => {
     const before = canvas.getByRole('button', { name: 'Antes' })
     const after = canvas.getByRole('button', { name: 'Después' })
