@@ -75,6 +75,7 @@ export const ScreenReader = meta.story({
 })
 ```
 
+- **Va al final del fichero de stories.** El lector virtual instala su propio `user-event` en la página y `stop()` no lo quita: después, los tests que escriben en un campo con el `userEvent` de Storybook fallan.
 - `next()` y `previous()` leen; `press('Tab')` y `press('ArrowUp')` pulsan teclas; `act()` activa. `lastSpokenPhrase()` es lo último que se ha dicho y `spokenPhraseLog()`, todo.
 - Los roles y estados salen en inglés (`button`, `not expanded`, `disabled`) y los avisos, con su prioridad delante (`polite: 3 adultos`).
 - Comprueba frases enteras con `toBe` al llegar a un elemento, así salta cualquier texto de más. Usa `toContain` cuando la frase incluya cosas que no se están probando.
