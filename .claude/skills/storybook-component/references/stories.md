@@ -38,7 +38,8 @@ const meta = preview.meta({
   argTypes: {
     variant: { control: 'radio', options: ['primary', 'secondary'] },
     size: { control: 'radio', options: ['large', 'medium', 'small'] },
-    state: { control: 'radio', options: ['enabled', 'hover', 'pressed', 'focus'] },
+    // Desactivado no recibe el focus ni responde al ratón: con disabled, state no sale ni se aplica.
+    state: { control: 'radio', options: ['enabled', 'hover', 'pressed', 'focus'], if: { arg: 'disabled', truthy: false } },
     disabled: { control: 'boolean' },
   } as object,
   parameters: {
@@ -57,6 +58,7 @@ export const Secondary = meta.story({ args: { variant: 'secondary' } })
 ```
 
 - Un control por cada propiedad de Figma que sea una prop, más `state` si el componente tiene estados de interacción. No pongas controles de props que no están en Figma (`onClick`, `type`…): `controls.include` los deja fuera.
+- Los controles no dejan combinar estados que no existen: `state` lleva `if: { arg: 'disabled', truthy: false }`, así no se puede ver un Disabled con Focus, Hover o Pressed.
 - Cada story visible fija solo `variant`; el resto lo cambia quien juega.
 
 ## Ilustraciones fijas para la documentación
