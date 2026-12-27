@@ -58,8 +58,23 @@ const meta = preview.meta({
   } as object,
   parameters: {
     layout: 'centered',
-    // Panel «Tokens»: solo los del Drawer, no los del Button que lo abre.
-    tokens: { scope: '.drawer' },
+    // Panel «Tokens»: el nombre en Figma de cada selector del CSS.
+    tokens: {
+      scope: '.drawer',
+      parts: {
+        Scrim: '::backdrop',
+        Cabecera: '.drawer__header',
+        Título: '.drawer__title',
+        'Botón de cerrar': '.drawer__close',
+        'Texto oculto': '.drawer__hidden-text',
+        Contenido: '.drawer__body',
+        'Título del paso': '.drawer__step-title',
+        Contenedor: '.drawer',
+      },
+      variants: { Animación: { Entrada: '', Salida: '[data-closing]' } },
+      always: ['Animación'],
+      ignore: ['.drawer--preview'],
+    },
     controls: { include: ['size', 'title', 'stepTitle'] },
   },
   render: (args) => <DrawerDemo {...args} />,

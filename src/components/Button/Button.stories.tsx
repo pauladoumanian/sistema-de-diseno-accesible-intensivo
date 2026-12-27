@@ -20,6 +20,16 @@ const meta = preview.meta({
   parameters: {
     // El componente, centrado en el espacio blanco de su página.
     layout: 'centered',
+    // Panel «Tokens»: el nombre en Figma de cada selector del CSS.
+    tokens: {
+      scope: '.btn',
+      parts: { 'Área táctil': '::before', 'Texto oculto': '.btn__hidden-text', Contenedor: '.btn' },
+      textPart: 'Label',
+      variants: {
+        Variant: { Primary: '.btn--primary', Secondary: '.btn--secondary' },
+        Size: { Large: '', Medium: '.btn--medium', Small: '.btn--small' },
+      },
+    },
     controls: { include: ['variant', 'size', 'state', 'label', 'hiddenText', 'disabled'] },
   },
   render: (args) => {

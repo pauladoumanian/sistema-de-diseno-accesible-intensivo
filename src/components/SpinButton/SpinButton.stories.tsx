@@ -54,6 +54,21 @@ const meta = preview.meta({
   } as object,
   parameters: {
     layout: 'centered', // el componente, centrado en el espacio blanco de su página
+    // Panel «Tokens»: el nombre en Figma de cada selector del CSS.
+    tokens: {
+      scope: '.spin-button',
+      parts: {
+        Control: '.spin-button__control',
+        Valor: '.spin-button__input',
+        'Botones − y +': '.spin-button__button',
+        'Círculo de los botones': '.spin-button__circle',
+        'Icono de los botones': '.spin-button__icon',
+        'Mensaje de error': '.spin-button__error',
+        'Texto oculto': '.spin-button__status',
+        Contenedor: '.spin-button',
+      },
+      states: { Error: '.spin-button--error' },
+    },
     controls: { include: ['label', 'value', 'min', 'max', 'step', 'largeStep', 'state', 'error', 'disabled', 'readOnly'] },
   },
   // Al cambiar el valor desde los controles se vuelve a montar con ese valor inicial.

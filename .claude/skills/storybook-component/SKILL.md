@@ -82,7 +82,7 @@ Pasa [checklist.md](references/checklist.md):
 - `npm run lint` y `npm run build` sin errores.
 - `npx storybook tools test run <ficheros>`: todas las stories pasan, sin fallos de axe.
 - Abre Storybook (`preview_start` con `storybook`) y compara cada story con la captura de Figma: tamaños, colores, tipografía, focus.
-- Mira los paneles de abajo: **Tokens** (colores por estado con su contraste, tipografía, medidas y forma: tiene que salir lo que dice la ficha, sin tokens de más) y **Lector de pantalla** (el recorrido completo y la prueba de `Teclado` anuncian lo que dice el contrato). Los paneles forman parte del manager: tras tocar `.storybook/ds-panels/` hay que reiniciar Storybook.
+- Mira los paneles de abajo: **Tokens** (la tabla dice en qué parte, variante y estado sale cada token: tiene que coincidir con la ficha, sin tokens de más) y **Lector de pantalla** (el recorrido completo y la prueba de `Teclado` anuncian lo que dice el contrato). Los paneles forman parte del manager: tras tocar `.storybook/ds-panels/` hay que reiniciar Storybook.
 - Repasa el contrato fila por fila contra el código y las stories, y el plan de lector de pantalla: cada prueba está en `ScreenReader` o en `manualChecks`.
 
 Arregla lo que falle y repite solo lo que haya cambiado.
