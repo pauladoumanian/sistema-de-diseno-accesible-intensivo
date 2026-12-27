@@ -16,7 +16,6 @@ export const Hero = meta.story({
   },
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('heading', { level: 1, name: 'Sistema de Diseño Accesible' })).toBeVisible()
-    await expect(canvas.getByRole('img', { name: 'Escapalia' })).toBeVisible()
   },
 })
 

@@ -8,13 +8,6 @@
   font-family: var(--doc-font-family);
 }
 
-.cv-hero__logo {
-  display: block;
-  block-size: var(--doc-space-8);
-  inline-size: auto;
-  margin-block-end: var(--doc-space-7);
-}
-
 .cv-hero.cv-hero .cv-hero__title {
   margin: var(--doc-space-0) var(--doc-space-0) var(--doc-space-3);
   color: var(--doc-color-text);

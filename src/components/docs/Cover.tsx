@@ -16,10 +16,9 @@ export type CoverHeroProps = {
   lead: string
 }
 
-/** Cabecera de la portada: logo de Escapalia, título y descripción. */
+/** Cabecera de la portada: título y descripción. El logo está en la barra lateral (.storybook/manager.ts). */
 export const CoverHero = ({ title, lead }: CoverHeroProps) => (
   <div className="cv-hero">
-    <img className="cv-hero__logo" src="./escapalia.svg" alt="Escapalia" />
     <h1 className="cv-hero__title">{title}</h1>
     <p className="cv-hero__lead">{lead}</p>
   </div>
