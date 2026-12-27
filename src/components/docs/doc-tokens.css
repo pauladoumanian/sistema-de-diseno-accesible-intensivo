@@ -1,7 +1,7 @@
 /* Tokens propios de la documentación de Storybook (--doc-*).
  *
  * NO son los tokens del sistema de diseño: no están en Figma, ni en tokens.json, ni salen en
- * la página de Fundamentos ni en el panel «Tokens». Los usa solo el aspecto de las páginas de
+ * las páginas de Fundamentos ni en el panel «Tokens». Los usa solo el aspecto de las páginas de
  * documentación (spec.css, SpecBlocks y las ilustraciones de las stories). Los componentes del
  * sistema se pintan siempre con los tokens de src/tokens/tokens.css.
  *

@@ -1,16 +1,22 @@
 /* Estilos de la documentación de Fundamentos. Solo tokens de la documentación (--doc-*, en
    doc-tokens.css): no usan los tokens de Figma, que son del sistema de diseño.
-   Los tamaños de letra los hereda de Storybook hasta que existan los tokens
-   de tipografía. */
+   Repiten el aspecto de las fichas de la página «Foundations» de Figma. */
 
 .fd-stack {
   display: grid;
   gap: var(--doc-space-7);
 }
 
-.fd-group-title {
-  margin: var(--doc-space-0) var(--doc-space-0) var(--doc-space-3);
+/* Con .fd-section gana a los títulos h2 de Storybook, que llevan una línea debajo */
+.fd-section .fd-group-title {
+  margin: var(--doc-space-0) var(--doc-space-0) var(--doc-space-4);
+  padding: var(--doc-space-0);
+  border: var(--doc-space-0);
   color: var(--doc-color-text);
+  font-weight: var(--doc-heading-weight);
+  font-size: var(--doc-heading-size);
+  line-height: var(--doc-heading-line-height);
+  letter-spacing: var(--doc-heading-letter-spacing);
   text-align: start;
 }
 
@@ -61,7 +67,7 @@
   block-size: var(--doc-space-8);
 }
 
-/* Tabla de semánticos */
+/* Tablas */
 .fd-table-wrap {
   overflow-x: auto;
   margin-block-end: var(--doc-space-7);
@@ -70,10 +76,6 @@
 .fd-table {
   inline-size: 100%;
   border-collapse: collapse;
-}
-
-.fd-table caption {
-  text-align: start;
 }
 
 .fd-table th,
@@ -100,23 +102,70 @@
   justify-items: start;
 }
 
-.fd-note {
+/* Fichas de Figma: cabecera con fondo y nombre del token en negrita. */
+.fd-table--sheet,
+.fd-swatch figcaption,
+.fd-card,
+.fd-role .fd-muted {
+  font-family: var(--doc-font-family);
+  font-size: var(--doc-label-size);
+  line-height: var(--doc-label-line-height);
+}
+
+.fd-table--sheet code,
+.fd-swatch code {
+  overflow-wrap: anywhere;
+}
+
+.fd-table--sheet thead th {
+  background: var(--doc-color-bg-subtle);
+  color: var(--doc-color-text);
+}
+
+.fd-table--sheet tbody tr th,
+.fd-result {
+  font-weight: var(--doc-label-weight);
+}
+
+.fd-table--sheet tbody td,
+.fd-table--sheet tbody th {
+  vertical-align: middle;
+}
+
+.fd-table--sheet tbody td:not(.fd-result) {
   color: var(--doc-color-text-muted);
 }
 
-.fd-checks {
-  display: grid;
-  gap: var(--doc-space-1);
-  margin: var(--doc-space-0);
-  padding: var(--doc-space-0);
-  list-style: none;
+.fd-nowrap {
+  white-space: nowrap;
 }
 
-/* Storybook pone viñetas a las listas de la documentación */
-.fd-checks li,
-.fd-measures li {
-  margin: var(--doc-space-0);
-  list-style: none;
+/* Parejas de color: «Aa» sobre su fondo, un borde o un icono */
+.fd-pair {
+  display: grid;
+  place-items: center;
+  inline-size: var(--doc-space-8);
+  block-size: var(--doc-space-8);
+  background: var(--fd-bg);
+}
+
+.fd-pair--text {
+  color: var(--fd-fg);
+  font-weight: var(--doc-label-weight);
+}
+
+.fd-pair--border::before,
+.fd-pair--icon::before {
+  content: '';
+  box-sizing: border-box;
+  inline-size: var(--doc-space-5);
+  block-size: var(--doc-space-5);
+  border: var(--doc-border-width-2) solid var(--fd-fg);
+  border-radius: var(--doc-radius-4);
+}
+
+.fd-pair--icon::before {
+  background: var(--fd-fg);
 }
 
 /* Contraste */
@@ -174,55 +223,36 @@
 }
 
 /* Medidas */
-.fd-measures {
-  display: grid;
-  gap: var(--doc-space-3);
-  margin: var(--doc-space-0) var(--doc-space-0) var(--doc-space-7);
-  padding: var(--doc-space-0);
-  list-style: none;
-}
-
-.fd-measure {
-  display: grid;
-  grid-template-columns: calc(var(--doc-space-10) * 2) repeat(3, minmax(0, 1fr));
-  align-items: center;
-  gap: var(--doc-space-4);
-  color: var(--doc-color-text-muted);
-}
-
-.fd-measure strong {
-  color: var(--doc-color-text);
+.fd-sample-cell {
+  inline-size: calc(var(--doc-space-10) + var(--doc-space-6));
 }
 
 .fd-measure__sample {
   display: block;
+  box-sizing: border-box;
+  inline-size: var(--doc-space-9);
+  block-size: var(--doc-space-9);
+  border: var(--doc-border-width-1) solid var(--doc-color-border-strong);
+  background: var(--doc-color-bg-subtle);
 }
 
 .fd-measure__sample--space {
   inline-size: var(--fd-measure);
   block-size: var(--doc-space-4);
-  background: var(--doc-color-accent);
 }
 
 .fd-measure__sample--radius {
-  inline-size: var(--doc-space-9);
-  block-size: var(--doc-space-9);
-  border: var(--doc-border-width-2) solid var(--doc-color-border-strong);
   border-radius: var(--fd-measure);
-  background: var(--doc-color-bg-subtle);
 }
 
-.fd-measure__sample--size {
-  inline-size: var(--doc-space-9);
+.fd-measure__sample--control,
+.fd-measure__sample--target {
+  inline-size: var(--fd-measure);
   block-size: var(--fd-measure);
-  border-radius: var(--doc-radius-4);
-  background: var(--doc-color-accent);
 }
 
 .fd-measure__sample--border-width {
-  inline-size: var(--doc-space-9);
-  block-size: var(--doc-space-9);
-  border: var(--fd-measure) solid var(--doc-color-border-strong);
+  border-width: var(--fd-measure);
 }
 
 /* Movimiento: la duración como barra proporcional y la curva dibujada, dentro de una caja. */
@@ -255,39 +285,37 @@
 }
 
 /* Tipografía */
-.fd-type-primitives {
-  display: grid;
+.fd-cards {
+  display: flex;
+  flex-wrap: wrap;
   gap: var(--doc-space-3);
   margin: var(--doc-space-0);
   padding: var(--doc-space-0);
   list-style: none;
 }
 
-.fd-type-primitive {
+.fd-card {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
-  align-items: center;
-  gap: var(--doc-space-4);
+  gap: var(--doc-space-1);
+  justify-items: start;
   margin: var(--doc-space-0);
+  padding: var(--doc-space-4);
+  border: var(--doc-border-width-1) solid var(--doc-color-border);
+  border-radius: var(--doc-radius-8);
+  background: var(--doc-color-bg-subtle);
   color: var(--doc-color-text-muted);
-  list-style: none;
 }
 
-.fd-type-primitive strong {
-  grid-column: 2;
+.fd-card strong {
   color: var(--doc-color-text);
 }
 
-.fd-type-primitive__sample {
-  grid-column: 1;
-  color: var(--doc-color-text);
+.fd-role {
+  display: grid;
+  gap: var(--doc-space-2);
+  margin-block-end: var(--doc-space-4);
 }
 
-.fd-type-style__meta {
-  inline-size: 40%;
-}
-
-.fd-type-style__sample {
-  display: block;
+.fd-role__sample {
   color: var(--doc-color-text);
 }

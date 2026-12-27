@@ -1,0 +1,34 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { TypeStyles } from './components/DocBlocks'
+import { getCollection } from './components/tokens'
+
+<Meta title="Fundamentos/Tipografía · Semánticos" id="fundamentos-tipografia-semanticos" />
+
+# Tipografía · Semánticos
+
+<p>{getCollection('typography-semantic').description}</p>
+
+<TypeStyles />
+
+## En código
+
+Cada estilo son cinco variables: `font-family`, `font-weight`, `font-size`,
+`line-height` y `letter-spacing`. Aplícalas siempre juntas:
+
+```css
+.card-title {
+  font-family: var(--typography-heading-sm-font-family);
+  font-weight: var(--typography-heading-sm-font-weight);
+  font-size: var(--typography-heading-sm-font-size);
+  line-height: var(--typography-heading-sm-line-height);
+  letter-spacing: var(--typography-heading-sm-letter-spacing);
+}
+```
+
+## Tipografía accesible
+
+- **El estilo no sustituye a la etiqueta HTML.** `heading/lg` es un aspecto visual; el nivel del título (`h1`, `h2`…) lo marca la estructura de la página, sin saltarse niveles.
+- **Texto grande** (WCAG 1.4.3): solo `heading/xl` y `heading/lg` cuentan como texto grande, así que solo con ellos basta un contraste de 3:1. El SemiBold (600) no cuenta como negrita para WCAG.
+- **`caption` y `caption-strong`** miden 10px y tienen espaciado negativo: úsalos poco y nunca para información imprescindible.
+- **Espaciado de texto** (WCAG 1.4.12): no fijes la altura de los contenedores de texto; el contenido tiene que seguir leyéndose si el usuario aumenta el interlineado o el espaciado.
+- **Zoom** (WCAG 1.4.4): los tamaños están en px, como en Figma; los navegadores los escalan con el zoom, pero comprueba los componentes al 200 %.

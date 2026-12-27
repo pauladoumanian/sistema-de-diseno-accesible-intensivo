@@ -76,6 +76,8 @@
   --color-icon-accent: var(--color-blue-500);
   --color-icon-included: var(--color-green-700);
   --color-icon-excluded: var(--color-red-600);
+  --color-icon-action-primary: var(--color-neutral-white);
+  --color-icon-action-secondary: var(--color-red-700);
   --color-feedback-success-content: var(--color-green-700);
   --color-feedback-success-bg: var(--color-green-50);
   --color-feedback-info-content: var(--color-blue-600);

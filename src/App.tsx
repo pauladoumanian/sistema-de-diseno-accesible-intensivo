@@ -1,7 +1,7 @@
 import './App.css'
 
 // Página mínima de la app. El sistema de diseño se documenta en Storybook
-// (`npm run storybook`), en la página «Fundamentos».
+// (`npm run storybook`), en la sección «Fundamentos».
 function App() {
   return (
     <main className="app">

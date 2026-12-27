@@ -1,6 +1,6 @@
 // Lectura de src/tokens/tokens.json para la documentación.
-// La página de Fundamentos se construye a partir de estos datos, así que
-// siempre muestra lo mismo que genera tokens.css.
+// Las páginas de Fundamentos se construyen a partir de estos datos, así que
+// siempre muestran lo mismo que genera tokens.css.
 import data from '../../tokens/tokens.json'
 
 export type Token = {
@@ -55,6 +55,10 @@ const REF = /^\{(.+)\}$/
 /** Primitivo al que apunta un token semántico ("neutral/900"), si apunta a uno. */
 export const referenceOf = (token: Token): string | undefined =>
   token.value.match(REF)?.[1]
+
+/** Nombre completo de la variable en Figma, con su colección: "family/sans" -> "font/family/sans" */
+export const figmaName = (name: string): string =>
+  [prefixOf.get(name), name].filter(Boolean).join('/')
 
 /** Valor final de un token, siguiendo sus referencias. */
 export const resolveValue = (token: Token): string => {
@@ -115,39 +119,51 @@ export const nonTextLevel = (ratio: number): 'AA' | 'No cumple' =>
   ratio >= 3 ? 'AA' : 'No cumple'
 
 export type ContrastCheck = {
+  /** Token de texto, borde o icono. */
+  token: string
+  /** Fondo contra el que se mide. */
   against: string
-  ratio: number
-  kind: 'text' | 'non-text'
 }
 
-/**
- * Con qué fondos se comprueba el contraste de cada token semántico.
- * Los textos e iconos, sobre las superficies; los pares de un mismo componente
- * (badge), entre sí.
- */
-export const contrastChecksFor = (token: Token): ContrastCheck[] => {
-  const [group, ...rest] = token.name.split('/')
-  const last = rest[rest.length - 1]
-  const parent = token.name.slice(0, token.name.lastIndexOf('/'))
-  const check = (against: string, kind: ContrastCheck['kind']): ContrastCheck => ({
-    against,
-    kind,
-    ratio: contrastRatio(resolveValue(token), resolveValue(findToken(against))),
-  })
+/** Combinaciones de texto del frame «Color · Accesibilidad» de Figma, en su mismo orden. */
+export const textChecks: ContrastCheck[] = [
+  { token: 'text/primary', against: 'bg/surface' },
+  { token: 'text/primary', against: 'bg/page' },
+  { token: 'text/secondary', against: 'bg/surface' },
+  { token: 'text/secondary', against: 'bg/page' },
+  { token: 'text/secondary', against: 'bg/subtle' },
+  { token: 'text/inverse', against: 'bg/action' },
+  { token: 'text/inverse', against: 'bg/action-hover' },
+  { token: 'text/inverse', against: 'bg/action-pressed' },
+  { token: 'text/inverse', against: 'bg/inverse' },
+  { token: 'text/inverse', against: 'bg/accent' },
+  { token: 'text/action', against: 'bg/surface' },
+  { token: 'text/action', against: 'bg/action-secondary-hover' },
+  { token: 'text/accent', against: 'bg/surface' },
+  { token: 'text/link', against: 'bg/surface' },
+  { token: 'text/link', against: 'bg/page' },
+  { token: 'feedback/success/content', against: 'feedback/success/bg' },
+  { token: 'feedback/info/content', against: 'feedback/info/bg' },
+  { token: 'feedback/warning/content', against: 'feedback/warning/bg' },
+  { token: 'feedback/error/content', against: 'feedback/error/bg' },
+  { token: 'badge/yellow/text', against: 'badge/yellow/bg' },
+  { token: 'badge/red/text', against: 'badge/red/bg' },
+  { token: 'badge/purple/text', against: 'badge/purple/bg' },
+  { token: 'badge/neutral/text', against: 'badge/neutral/bg' },
+  { token: 'text/disabled', against: 'bg/disabled' },
+]
 
-  if (group === 'text') {
-    if (last === 'inverse')
-      return ['bg/inverse', 'bg/action', 'bg/action-hover', 'bg/action-pressed', 'bg/accent'].map(
-        (bg) => check(bg, 'text'),
-      )
-    if (last === 'action')
-      return [check('bg/action-secondary', 'text'), check('bg/action-secondary-hover', 'text')]
-    return [check('bg/surface', 'text'), check('bg/page', 'text')]
-  }
-  if (group === 'icon') return [check('bg/surface', 'non-text'), check('bg/page', 'non-text')]
-  if (group === 'border') return [check('bg/surface', 'non-text')]
-  if (group === 'feedback' && last === 'content')
-    return [check(`${parent}/bg`, 'text'), check('bg/surface', 'text')]
-  if (last === 'text') return [check(`${parent}/bg`, 'text')]
-  return []
-}
+/** Bordes e iconos del mismo frame. */
+export const nonTextChecks: ContrastCheck[] = [
+  { token: 'border/focus', against: 'bg/surface' },
+  { token: 'border/focus', against: 'bg/page' },
+  { token: 'border/strong', against: 'bg/surface' },
+  { token: 'border/accent', against: 'bg/surface' },
+  { token: 'border/action', against: 'bg/surface' },
+  { token: 'icon/primary', against: 'bg/surface' },
+  { token: 'icon/secondary', against: 'bg/surface' },
+  { token: 'icon/accent', against: 'bg/surface' },
+  { token: 'icon/brand', against: 'bg/surface' },
+  { token: 'icon/included', against: 'bg/surface' },
+  { token: 'icon/excluded', against: 'bg/surface' },
+]

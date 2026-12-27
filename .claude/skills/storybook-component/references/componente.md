@@ -80,9 +80,9 @@ export const Button = ({ variant = 'primary', label, type = 'button', className,
 - **Solo tokens** (`var(--color-…)`, `var(--space-…)`, `var(--radius-…)`, `var(--border-width-…)`, `var(--typography-…)`). Lo comprueban el hook al editar y `npm run lint`. Si no hay token para algo, **para y pregunta**: no escribas el valor.
   - Alturas y touch target: `var(--size-control-md)` (48), `var(--size-control-lg)` (56) y `var(--size-target-min)` (44), de la colección «Tamaños» de Figma. Siempre como mínimo (`min-block-size`, `min-inline-size`), nunca como `height` fijo, y con un padding que quepa dentro: así el control crece si el texto lo necesita. Si el maestro tiene un alto sin variable, pregunta.
   - Radios y bordes: `var(--radius-*)` y `var(--border-width-*)`, los de la colección «Radios y bordes» de Figma. Pills y círculos, `var(--radius-full)`. Si el maestro tiene un radio sin enlazar a una variable, usa el token del mismo valor y avísalo; si no hay ninguno, pregunta.
-- Tipografía: las cinco variables del estilo de texto de Figma, siempre juntas (ver la página Fundamentos).
+- Tipografía: las cinco variables del estilo de texto de Figma, siempre juntas (ver Fundamentos/Tipografía · Semánticos).
 - Estados con pseudoclases, en este orden: `:hover`, `:active` (Pressed), `:focus-visible`, `:disabled` (o `[aria-disabled='true']` si el contrato lo pide).
-- Focus: el anillo estándar de Fundamentos, con `outline`, que sigue viéndose en `forced-colors`. Nada de `outline: none` sin otro indicador.
+- Focus: el anillo estándar de Fundamentos/Color · Accesibilidad, con `outline`, que sigue viéndose en `forced-colors`. Nada de `outline: none` sin otro indicador.
 
   ```css
   .btn:focus-visible {
