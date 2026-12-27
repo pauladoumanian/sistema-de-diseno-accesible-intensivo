@@ -65,10 +65,25 @@ const runPlan = async (plan: SpeechPlan): Promise<SpeechStep[]> => {
 
 const sendTokens = () => {
   const root = getRoot()
-  channel.emit('ds/tokens', root ? collectTokens(root, tokensConfig) : [])
+  channel.emit('ds/tokens', root ? collectTokens(root, tokensConfig) : { shown: [], sections: [] })
 }
 
-channel.on('storyRendered', () => setTimeout(sendTokens, 50))
+// Algunas variantes cambian al usar el componente, sin tocar los controles (abrir el panel del
+// Occupancy selector): la tabla se actualiza también entonces.
+let pending: ReturnType<typeof setTimeout> | undefined
+const observer = new MutationObserver(() => {
+  clearTimeout(pending)
+  pending = setTimeout(sendTokens, 100)
+})
+const observeStory = () => {
+  const root = getRoot()
+  if (root) observer.observe(root, { subtree: true, childList: true, attributeFilter: ['class', 'aria-expanded'] })
+}
+
+channel.on('storyRendered', () => {
+  observeStory()
+  setTimeout(sendTokens, 50)
+})
 channel.on('ds/tokens/request', sendTokens)
 channel.on('ds/speech/walk', async () => channel.emit('ds/speech/walked', await fullWalk()))
 channel.on('ds/speech/run', async (plan: SpeechPlan) => channel.emit('ds/speech/ran', await runPlan(plan)))

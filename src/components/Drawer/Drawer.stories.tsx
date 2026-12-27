@@ -72,6 +72,7 @@ const meta = preview.meta({
         Contenedor: '.drawer',
       },
       variants: { Animación: { Entrada: '', Salida: '[data-closing]' } },
+      always: ['Animación'],
       ignore: ['.drawer--preview'],
     },
     controls: { include: ['size', 'title', 'stepTitle'] },

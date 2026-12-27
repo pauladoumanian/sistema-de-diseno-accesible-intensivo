@@ -4,7 +4,7 @@ import { addons, types, useChannel, useParameter } from 'storybook/manager-api'
 import { AddonPanel } from 'storybook/internal/components'
 import { styled } from 'storybook/theming'
 import type { SpeechPlan, SpeechStep } from './preview'
-import type { TokenSection } from './token-uses'
+import type { TokensData, TokenSection } from './token-uses'
 
 const Body = styled.div(({ theme }) => ({
   padding: theme.layoutMargin * 2,
@@ -102,16 +102,19 @@ const TokensTable = ({ sections }: { sections: TokenSection[] }) => (
 )
 
 const TokensPanel = ({ active }: { active: boolean }) => {
-  const [sections, setSections] = useState<TokenSection[] | null>(null)
-  const emit = useChannel({ 'ds/tokens': (data: TokenSection[]) => setSections(data) })
+  const [data, setData] = useState<TokensData | null>(null)
+  const emit = useChannel({ 'ds/tokens': (next: TokensData) => setData(next) })
   useEffect(() => {
     if (active) emit('ds/tokens/request')
   }, [active, emit])
   return (
     <AddonPanel active={active}>
       <Body>
-        <p>Todos los tokens del componente y dónde sale cada uno: en qué parte, en qué variante y en qué estado.</p>
-        {!sections ? null : sections.length === 0 ? <p>Esta story no usa ningún token.</p> : <TokensTable sections={sections} />}
+        <p>
+          Los tokens de la variante que se está viendo y dónde sale cada uno. Cambian con los controles.
+          {data?.shown.length ? <> Ahora: <strong>{data.shown.join(' · ')}</strong>.</> : null}
+        </p>
+        {!data ? null : data.sections.length === 0 ? <p>Esta story no usa ningún token.</p> : <TokensTable sections={data.sections} />}
       </Body>
     </AddonPanel>
   )

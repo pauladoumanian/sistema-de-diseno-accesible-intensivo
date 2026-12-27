@@ -1,5 +1,5 @@
 // Datos de la tabla del panel «Tokens»: qué tokens usa el CSS de un componente y dónde sale cada uno
-// (parte, variante, estado y propiedad). Todo se lee del CSS; la story solo aporta los nombres de Figma.
+// (parte, variante, estado y propiedad). Solo cuenta la variante que se está viendo. Todo se lee del CSS; la story solo aporta los nombres de Figma.
 import { collections, cssVar, resolveValue } from '../../src/foundations/components/tokens'
 
 /** `parameters.tokens` de las stories: cómo se llama en Figma cada selector del CSS. */
@@ -12,6 +12,8 @@ export type TokensParameter = {
   textPart?: string
   /** Propiedades de Figma con sus valores y su selector. El valor por defecto, sin clase, lleva ''. */
   variants?: Record<string, Record<string, string>>
+  /** Propiedades de `variants` que no dependen de lo que se ve: salen siempre todos sus valores. */
+  always?: string[]
   /** Estados propios del componente, además de los que salen de las pseudoclases. */
   states?: Record<string, string>
   /** Selectores que no son del componente (p. ej. los que solo usa la documentación). */
@@ -22,6 +24,8 @@ export type TokensParameter = {
 export type TokenPlace = { part: string; variants: string[]; states: string[]; uses: string[] }
 export type TokenRow = { name: string; value: string; places: TokenPlace[] }
 export type TokenSection = { title: string; rows: TokenRow[] }
+/** `shown`: la variante que se está viendo, p. ej. ['Variant: Primary', 'Size: Large']. */
+export type TokensData = { shown: string[]; sections: TokenSection[] }
 
 type Rule = { part: string; root: boolean; variants: Record<string, string>; states: string[]; declarations: [property: string, value: string][] }
 
@@ -185,6 +189,23 @@ const sets = (rule: Rule, wanted: string[]) => {
 }
 const within = (a: Rule['variants'], b: Rule['variants']) => Object.entries(a).every(([k, v]) => b[k] === v)
 
+/** Los valores de cada propiedad que se ven en la story. Sin el componente en el lienzo, todos. */
+const visibleVariants = (root: HTMLElement, config: TokensParameter): Record<string, string[]> => {
+  const instances = config.scope ? Array.from(root.querySelectorAll(config.scope)) : []
+  return Object.fromEntries(
+    Object.entries(config.variants ?? {}).map(([prop, values]) => {
+      if (!instances.length || config.always?.includes(prop)) return [prop, Object.keys(values)]
+      const seen = new Set(
+        instances.flatMap((el) => {
+          const found = Object.keys(values).filter((v) => values[v] && (el.matches(values[v]) || el.querySelector(values[v])))
+          return found.length ? found : Object.keys(values).filter((v) => !values[v])
+        }),
+      )
+      return [prop, Object.keys(values).filter((v) => seen.has(v))]
+    }),
+  )
+}
+
 /** Dónde vale una declaración, sin las variantes y los estados en los que otra regla la cambia. */
 const whereApplies = (rule: Rule, property: string, rules: Rule[], config: TokensParameter) => {
   const wanted = longhands(property)
@@ -229,7 +250,9 @@ const merge = (places: TokenPlace[]): TokenPlace[] => {
 
 const TYPOGRAPHY = /^--typography-.+-(font-family|font-weight|font-size|line-height|letter-spacing)$/
 
-export const collectTokens = (root: HTMLElement, config: TokensParameter = {}): TokenSection[] => {
+export const collectTokens = (root: HTMLElement, config: TokensParameter = {}): TokensData => {
+  const visible = visibleVariants(root, config)
+  const isVisible = (label: string) => Object.entries(visible).some(([prop, values]) => values.some((v) => label === `${prop}: ${v}`))
   const rules = readRules(root, config)
   const computed = getComputedStyle(root)
   const valueOf = (variable: string) => computed.getPropertyValue(variable).trim()
@@ -238,6 +261,12 @@ export const collectTokens = (root: HTMLElement, config: TokensParameter = {}): 
   for (const rule of rules)
     for (const [declared, value] of rule.declarations.flatMap(splitSides))
       for (const [, variable] of value.matchAll(/var\((--[\w-]+)/g)) {
+        const property = propertyFor(declared, variable)
+        const where = whereApplies(rule, property, rules, config)
+        const variants = where.variants.filter(isVisible)
+        // Si depende de una propiedad y ninguno de sus valores se ve, este sitio no sale.
+        const props = (list: string[]) => new Set(list.map((v) => v.split(': ')[0]))
+        if (props(variants).size < props(where.variants).size) continue
         const section = SECTIONS.find(([, test]) => test.test(variable))?.[0]
         if (!section) continue
         const token = figma.get(variable)
@@ -256,11 +285,11 @@ export const collectTokens = (root: HTMLElement, config: TokensParameter = {}): 
             places: [],
           })
         }
-        const property = propertyFor(declared, variable)
         const isText = !!style || property === 'color'
         rows.get(key)?.places.push({
           part: isText && rule.root && config.textPart ? config.textPart : rule.part,
-          ...whereApplies(rule, property, rules, config),
+          variants,
+          states: where.states,
           uses: [usageOf(property, variable)],
         })
       }
@@ -274,7 +303,8 @@ export const collectTokens = (root: HTMLElement, config: TokensParameter = {}): 
   const variantOrder = Object.entries(config.variants ?? {}).flatMap(([p, values]) => Object.keys(values).map((v) => `${p}: ${v}`))
   const sorted = (list: string[], order: string[]) =>
     [...list].sort((a, b) => (order.indexOf(a) + 1 || order.length + 1) - (order.indexOf(b) + 1 || order.length + 1))
-  return SECTIONS.map(([title]) => ({
+  const shown = byProperty(Object.entries(visible).filter(([prop]) => !config.always?.includes(prop)).flatMap(([prop, values]) => values.map((v) => `${prop}: ${v}`)))
+  const sections = SECTIONS.map(([title]) => ({
     title,
     rows: [...rows.values()]
       .filter((r) => r.section === title)
@@ -285,4 +315,5 @@ export const collectTokens = (root: HTMLElement, config: TokensParameter = {}): 
         places: merge(places).map((p) => ({ ...p, variants: byProperty(sorted(p.variants, variantOrder)), states: sorted(p.states, STATE_ORDER) })),
       })),
   })).filter((s) => s.rows.length)
+  return { shown, sections }
 }

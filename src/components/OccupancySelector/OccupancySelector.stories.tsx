@@ -73,7 +73,7 @@ const meta = preview.meta({
         'Lista de menores': '.occupancy-selector__minors',
         'Texto oculto': '.occupancy-selector__hidden',
       },
-      variants: { Panel: { Closed: '', Open: '[aria-expanded' } },
+      variants: { Panel: { Closed: '', Open: '[aria-expanded="true"]' } },
     },
     controls: { include: ['label', 'showLabel', 'state', 'open (Panel=Open)', 'disabled', 'maxPeople'] },
   },
