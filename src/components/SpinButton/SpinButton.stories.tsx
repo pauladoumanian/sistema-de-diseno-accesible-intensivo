@@ -47,7 +47,8 @@ const meta = preview.meta({
     max: { control: 'number' },
     step: { control: 'number' },
     largeStep: { control: 'number' },
-    state: { control: 'radio', options: ['enabled', 'hover', 'focus'] },
+    // Desactivado no recibe el focus ni responde al ratón: con disabled, state no sale ni se aplica.
+    state: { control: 'radio', options: ['enabled', 'hover', 'focus'], if: { arg: 'disabled', truthy: false } },
     error: { control: 'text' },
     disabled: { control: 'boolean' },
     readOnly: { control: 'boolean' },

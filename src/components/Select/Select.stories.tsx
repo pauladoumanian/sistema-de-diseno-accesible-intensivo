@@ -52,7 +52,8 @@ const meta = preview.meta({
   argTypes: {
     label: { control: 'text' },
     helperText: { control: 'text' },
-    state: { control: 'radio', options: ['enabled', 'focus'] },
+    // Desactivado no recibe el focus ni responde al ratón: con disabled, state no sale ni se aplica.
+    state: { control: 'radio', options: ['enabled', 'focus'], if: { arg: 'disabled', truthy: false } },
     disabled: { control: 'boolean' },
   } as object,
   parameters: {
