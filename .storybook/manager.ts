@@ -48,4 +48,10 @@ const theme = create({
   inputBorderRadius: px('radius/4'),
 });
 
-addons.setConfig({ theme });
+addons.setConfig({
+  theme,
+  layoutCustomisations: {
+    // En las páginas Docs no hay nada que medir ni un fondo que cambiar: se leen sin barra de herramientas.
+    showToolbar: (state, defaultValue) => (state.viewMode === 'docs' ? false : defaultValue),
+  },
+});

@@ -342,6 +342,7 @@ span.cd-marker {
 .cd-playground .sbdocs-preview.sbdocs-preview {
   margin-block: var(--doc-space-0);
   border: none;
+  border-block-end: var(--doc-border-width-1) solid var(--doc-color-border);
   border-radius: var(--doc-radius-0);
   box-shadow: none;
 }
@@ -358,13 +359,6 @@ span.cd-marker {
 /* El botón de muestra, centrado en su zona. */
 .cd-playground .sb-story {
   text-align: center;
-}
-
-/* Sin sombra: el sistema no tiene token de sombra, así que los recuadros de la documentación
-   llevan solo borde, no la sombra por defecto de Storybook. */
-.sbdocs-content .sbdocs-preview {
-  box-shadow: none;
-  border: var(--doc-border-width-1) solid var(--doc-color-border);
 }
 
 /* Cabecera: enlaces como botoncitos */
@@ -406,25 +400,6 @@ span.cd-marker {
   inline-size: auto;
 }
 
-/* Títulos de la documentación: los h2 van sin la línea divisoria de Storybook y todos con el mismo
-   espacio por encima (40 px, el más generoso que había). */
-.sbdocs-content .sbdocs-h2.sbdocs-h2,
-.sbdocs-content h2:where(.sbdocs-h2, [id]) {
-  margin-block-start: var(--doc-space-8);
-  border-block-end: none;
-  padding-block-end: var(--doc-space-0);
-}
-
-/* Los h3 de la documentación: 18 px, en la fuente de la documentación (Roboto). */
-.sbdocs-content h3.sbdocs-h3,
-.sbdocs-content h3:where([id]) {
-  font-family: inherit;
-  font-weight: var(--doc-heading-weight);
-  font-size: var(--doc-heading-size);
-  line-height: var(--doc-heading-line-height);
-  letter-spacing: var(--doc-heading-letter-spacing);
-}
-
 /* Do y Don't: el ejemplo va sobre blanco y el texto, sobre un verde o un rojo muy suaves. */
 .cd-usage__card--do,
 .cd-usage__card--dont {
@@ -448,17 +423,6 @@ span.cd-marker {
 
 .cd-usage__card--dont .cd-usage__text {
   background: var(--doc-color-dont-bg);
-}
-
-/* Toda la documentación va en Roboto, igual que los estilos «doc/*» de Figma (la misma fuente que
-   el tema de Storybook en .storybook/preview.tsx). Roboto no es un token del sistema, que usa
-   Open Sans en los componentes. Los botones y campos de Storybook no heredan la fuente. */
-.sbdocs-content {
-  font-family: var(--doc-font-family);
-}
-
-.sbdocs-content :is(button, input, textarea, select):not(.btn) {
-  font-family: inherit;
 }
 
 /* Behavior: viewport simulado con la story dentro y las flechas Slide-in y Slide-out encima. */

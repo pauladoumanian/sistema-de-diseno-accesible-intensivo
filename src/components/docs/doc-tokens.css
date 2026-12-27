@@ -68,6 +68,15 @@
   --doc-micro-size: 9px;
   --doc-micro-weight: 400;
   --doc-micro-line-height: 12px;
+  /* Título de la página y entradilla (el primer párrafo) */
+  --doc-title-size: 36px;
+  --doc-title-weight: 500;
+  --doc-title-line-height: 44px;
+  --doc-title-letter-spacing: -0.5px;
+  --doc-lead-size: 18px;
+  --doc-lead-line-height: 28px;
+  /* Largo máximo de las líneas de texto */
+  --doc-measure: 600px;
   /* Títulos h3 de la documentación */
   --doc-heading-size: 18px;
   --doc-heading-weight: 600;
