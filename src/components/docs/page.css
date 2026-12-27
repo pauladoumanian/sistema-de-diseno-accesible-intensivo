@@ -1,0 +1,77 @@
+/* Aspecto común de todas las páginas Docs: Fundamentos y componentes. Lo carga .storybook/preview.tsx.
+   Solo tokens de la documentación (--doc-*, en doc-tokens.css). Los bloques propios (SpecBlocks) tienen
+   sus estilos en spec.css. */
+
+/* Toda la documentación va en Roboto, igual que los estilos «doc/*» de Figma (la misma fuente que
+   el tema de Storybook en .storybook/preview.tsx). Roboto no es un token del sistema, que usa
+   Open Sans en los componentes. Los botones y campos de Storybook no heredan la fuente. */
+.sbdocs-content {
+  font-family: var(--doc-font-family);
+}
+
+.sbdocs-content :is(button, input, textarea, select):not(.btn) {
+  font-family: inherit;
+}
+
+/* Cabecera de la página: título grande y el primer párrafo como entradilla. La clase doble
+   (.sbdocs.sbdocs-content) hace falta para ganar a los estilos de Storybook. */
+.sbdocs.sbdocs-content > h1 {
+  margin-block-end: var(--doc-space-3);
+  color: var(--doc-color-text);
+  font-weight: var(--doc-title-weight);
+  font-size: var(--doc-title-size);
+  line-height: var(--doc-title-line-height);
+  letter-spacing: var(--doc-title-letter-spacing);
+}
+
+.sbdocs.sbdocs-content > h1 + p {
+  margin-block: var(--doc-space-0) var(--doc-space-5);
+  color: var(--doc-color-text-muted);
+  font-size: var(--doc-lead-size);
+  line-height: var(--doc-lead-line-height);
+}
+
+/* Líneas de texto cortas, para leer mejor; las tablas y los ejemplos usan todo el ancho. */
+.sbdocs-content > :is(p, ul, ol) {
+  max-inline-size: var(--doc-measure);
+}
+
+/* Títulos de la documentación: los h2 van sin la línea divisoria de Storybook y todos con el mismo
+   espacio por encima (40 px, el más generoso que había). */
+.sbdocs.sbdocs-content > h2,
+.sbdocs-content h2:where(.sbdocs-h2, [id]) {
+  margin-block-start: var(--doc-space-8);
+  border-block-end: none;
+  padding-block-end: var(--doc-space-0);
+}
+
+/* Los h3 de la documentación: 18 px, en la fuente de la documentación (Roboto). */
+.sbdocs-content h3.sbdocs-h3,
+.sbdocs-content h3:where([id]) {
+  font-family: inherit;
+  font-weight: var(--doc-heading-weight);
+  font-size: var(--doc-heading-size);
+  line-height: var(--doc-heading-line-height);
+  letter-spacing: var(--doc-heading-letter-spacing);
+}
+
+/* Recuadros de los ejemplos: borde fino y sin la sombra de Storybook. El fondo es blanco, no gris:
+   sobre gris, los estados Disabled casi no se ven. */
+.sbdocs-content .sbdocs-preview {
+  border: var(--doc-border-width-1) solid var(--doc-color-border);
+  border-radius: var(--doc-radius-12);
+  background: var(--doc-color-bg);
+  box-shadow: none;
+}
+
+/* Bloques de código: igual que los recuadros, con borde y sin sombra. */
+.sbdocs.sbdocs-content .docblock-source {
+  border: var(--doc-border-width-1) solid var(--doc-color-border);
+  border-radius: var(--doc-radius-12);
+  box-shadow: none;
+}
+
+/* Índice lateral «En esta página»: no sale en las páginas sin apartados. */
+.sbdocs-wrapper nav:has(> .toc-wrapper:not(:has(li))) {
+  display: none;
+}

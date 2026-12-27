@@ -5,6 +5,8 @@ import '@fontsource/roboto/500.css';
 import '@fontsource/open-sans/400.css';
 import '@fontsource/open-sans/600.css';
 import '../src/tokens/tokens.css';
+import '../src/components/docs/doc-tokens.css';
+import '../src/components/docs/page.css';
 import './ds-panels/preview';
 import addonA11y from '@storybook/addon-a11y';
 import addonDocs from '@storybook/addon-docs';
@@ -28,6 +30,8 @@ export default definePreview({
     },
     docs: {
       theme: docsTheme,
+      // Índice lateral de cada página Docs, con sus apartados y subapartados.
+      toc: { title: 'En esta página', headingSelector: 'h2, h3' },
     },
     controls: {
       matchers: {
