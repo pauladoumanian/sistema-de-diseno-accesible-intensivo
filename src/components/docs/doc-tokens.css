@@ -75,6 +75,11 @@
   --doc-title-letter-spacing: -0.5px;
   --doc-lead-size: 18px;
   --doc-lead-line-height: 28px;
+  /* Tarjetas de la portada: ancho mínimo, alto de la muestra y tamaño al que se enseña el componente */
+  --doc-card-width: 240px;
+  --doc-card-preview-height: 160px;
+  --doc-card-sample-width: 300px;
+  --doc-card-sample-scale: 0.75;
   /* Largo máximo de las líneas de texto */
   --doc-measure: 600px;
   /* Títulos h3 de la documentación */

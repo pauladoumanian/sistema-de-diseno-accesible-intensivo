@@ -1,0 +1,132 @@
+/* Portada de Storybook. Solo tokens de la documentación (--doc-*, en doc-tokens.css).
+   Se ve dentro de una página Docs: la clase doble (.cv-hero.cv-hero) gana a los estilos de Storybook. */
+
+.cv-hero {
+  padding: var(--doc-space-9) var(--doc-space-8);
+  border-radius: var(--doc-radius-12);
+  background: var(--doc-color-bg-subtle);
+  font-family: var(--doc-font-family);
+}
+
+.cv-hero__logo {
+  display: block;
+  block-size: var(--doc-space-8);
+  inline-size: auto;
+  margin-block-end: var(--doc-space-7);
+}
+
+.cv-hero.cv-hero .cv-hero__title {
+  margin: var(--doc-space-0) var(--doc-space-0) var(--doc-space-3);
+  color: var(--doc-color-text);
+  font-weight: var(--doc-title-weight);
+  font-size: var(--doc-title-size);
+  line-height: var(--doc-title-line-height);
+  letter-spacing: var(--doc-title-letter-spacing);
+}
+
+.cv-hero.cv-hero .cv-hero__lead {
+  max-inline-size: var(--doc-measure);
+  margin: var(--doc-space-0) var(--doc-space-0) var(--doc-space-6);
+  color: var(--doc-color-text-muted);
+  font-size: var(--doc-lead-size);
+  line-height: var(--doc-lead-line-height);
+}
+
+.cv-hero .cd-links {
+  margin-block: var(--doc-space-0);
+}
+
+/* Tarjetas */
+.cv-cards.cv-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--doc-card-width)), 1fr));
+  gap: var(--doc-space-5);
+  max-inline-size: none;
+  margin: var(--doc-space-5) var(--doc-space-0);
+  padding: var(--doc-space-0);
+  list-style: none;
+  font-family: var(--doc-font-family);
+}
+
+.cv-cards.cv-cards > .cv-card {
+  position: relative;
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  overflow: hidden;
+  margin: var(--doc-space-0);
+  border: var(--doc-border-width-1) solid var(--doc-color-border);
+  border-radius: var(--doc-radius-12);
+  background: var(--doc-color-bg);
+}
+
+.cv-cards .cv-card:hover {
+  border-color: var(--doc-color-border-strong);
+}
+
+.cv-card__preview {
+  display: grid;
+  place-items: center;
+  block-size: var(--doc-card-preview-height);
+  overflow: hidden;
+  border-block-end: var(--doc-border-width-1) solid var(--doc-color-border);
+}
+
+.cv-card__sample {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  inline-size: var(--doc-card-sample-width);
+  zoom: var(--doc-card-sample-scale);
+}
+
+/* El Drawer cabe en su tarjeta y no se desliza al abrir la portada. */
+.cv-card__sample .drawer--preview[open] {
+  max-inline-size: 100%;
+  animation: none;
+}
+
+.cv-card__text {
+  padding: var(--doc-space-4) var(--doc-space-5) var(--doc-space-5);
+}
+
+.cv-cards.cv-cards .cv-card__title {
+  /* Storybook la pone relativa, y el enlace dejaría de ocupar toda la tarjeta. */
+  position: static;
+  margin: var(--doc-space-0) var(--doc-space-0) var(--doc-space-1);
+  font-weight: var(--doc-title-weight);
+  font-size: var(--doc-heading-size);
+  line-height: var(--doc-heading-line-height);
+}
+
+.cv-cards.cv-cards .cv-card__link {
+  color: var(--doc-color-text);
+  text-decoration: none;
+}
+
+/* El enlace ocupa toda la tarjeta, menos el borde donde se dibuja el focus. */
+.cv-card__link::after {
+  position: absolute;
+  inset: var(--doc-border-width-2);
+  border-radius: var(--doc-radius-12);
+  content: '';
+}
+
+.cv-cards .cv-card:hover .cv-card__link {
+  text-decoration: underline;
+}
+
+.cv-cards.cv-cards .cv-card__link:focus-visible {
+  outline: none;
+}
+
+.cv-card__link:focus-visible::after {
+  outline: var(--doc-border-width-2) solid var(--doc-color-focus);
+}
+
+.cv-cards.cv-cards .cv-card__description {
+  margin: var(--doc-space-0);
+  color: var(--doc-color-text-muted);
+  font-size: var(--doc-body-size);
+  line-height: var(--doc-body-line-height);
+}

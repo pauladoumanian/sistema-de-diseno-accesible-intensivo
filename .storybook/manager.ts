@@ -12,7 +12,10 @@ const px = (name: string) => parseFloat(token(name));
 const theme = create({
   base: 'light',
 
-  brandTitle: 'Sistema de Diseño Accesible',
+  // El logo de Figma (Header) y el nombre del sistema. Storybook admite HTML aquí; con `brandImage` solo
+  // saldría el logo. Los estilos están en manager-head.html.
+  brandTitle:
+    '<span class="ds-brand"><img class="ds-brand__logo" src="./escapalia.svg" alt="Escapalia" /><span class="ds-brand__name">Sistema de Diseño Accesible</span></span>',
   brandUrl: './',
   brandTarget: '_self',
 
