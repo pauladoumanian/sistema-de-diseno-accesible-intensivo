@@ -175,7 +175,8 @@ elemento habría que programarlos a mano.
 
 ### Pruebas manuales
 
-Lo que axe y los tests no comprueban. Repásalo antes de dar el componente por bueno.
+Lo que axe y los tests no comprueban, con lectores de pantalla reales, zoom y alto contraste. Repásalo
+antes de dar el componente por bueno.
 
 <ContractList contract={contract} list="manualChecks" />
 ```

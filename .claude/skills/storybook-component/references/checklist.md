@@ -10,6 +10,8 @@ Pásala antes de abrir la PR. Si algo no se cumple, arréglalo o dilo en el resu
 - [ ] Tiene cada rol, estado y propiedad ARIA, con su elemento y sus valores.
 - [ ] Dice a dónde va el focus en cada cambio (abrir, cerrar, borrar, deshabilitar).
 - [ ] Los avisos de la APG están en `apgWarnings` y en `manualChecks`.
+- [ ] El [plan de lector de pantalla](lector-pantalla.md) se escribió con el contrato: cada rol, estado, valor, cambio de focus y aviso tiene su prueba, con su prioridad.
+- [ ] Has mirado la tabla Assistive Technology Support del ejemplo, o el resumen dice que no hay o no carga.
 - [ ] Las diferencias con Figma se preguntaron y están en `figmaDifferences`.
 
 ## Componente
@@ -30,6 +32,7 @@ Pásala antes de abrir la PR. Si algo no se cumple, arréglalo o dilo en el resu
 - [ ] Una story visible por cada valor de `Variant` (`Primary`, `Secondary`…), con controles: `variant`, `size`, `state` (si hay estados de interacción), `disabled`, `label`… en una sola lista, sin apartados. Ninguna story por estado ni por tamaño.
 - [ ] `layout: 'centered'` en el `meta`.
 - [ ] Una sola story `Teclado`, visible, con `play` solo con teclado que comprueba cada fila del contrato, y `parameters.screenReader.steps` para el panel «Lector de pantalla».
+- [ ] Story oculta `ScreenReader`: comprueba con el lector virtual las pruebas imprescindibles que se pueden automatizar, y llama a `virtual.stop()` en un `finally`.
 - [ ] Las comprobaciones sin interés visual (`Disabled`, `AccessibleName`, medidas, casos de contenido) y las ilustraciones de la documentación llevan `tags: ['!dev']`; `AccessibleName` busca por rol y nombre.
 - [ ] Las ilustraciones de la documentación son stories propias con valores fijos: no cambian al tocar los controles.
 - [ ] axe no está desactivado en ningún sitio salvo, si acaso, una regla concreta en una story de No hagas, con su comentario.
@@ -63,5 +66,5 @@ Pásala antes de abrir la PR. Si algo no se cumple, arréglalo o dilo en el resu
 - Props y su relación con Figma.
 - Decisiones: nombres, piezas, teclas opcionales.
 - Avisos: contrastes justos, tokens que faltaban, diferencias con Figma, avisos de la APG.
-- Pruebas manuales pendientes.
+- Pruebas manuales pendientes. Las de lector de pantalla, con su combinación de lector y navegador, y la tabla de resultados en la PR.
 - «Usa la skill /ui-review para ver los componentes cambiados en Storybook».

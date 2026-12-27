@@ -9,7 +9,7 @@ La APG (WAI-ARIA Authoring Practices Guide, del W3C) dice, para cada tipo de wid
    - **About This Pattern**: qué es el patrón y sus **avisos** (bloques «Warning» o «Note»). Por ejemplo, la página del Slider avisa de que algunos lectores de pantalla táctiles no pueden cambiar el valor. Cada aviso va a `apgWarnings` y a `manualChecks`.
    - **Keyboard Interaction**: cada tecla, con su acción. Algunas están marcadas como opcionales («Optional»).
    - **WAI-ARIA Roles, States, and Properties**: el rol, el nombre accesible y cada `aria-*`, con el elemento en el que va.
-   - **Examples**: abre el ejemplo más parecido al componente. Ahí se ve el manejo del focus (a dónde va al abrir, al cerrar, al borrar) mejor que en el texto.
+   - **Examples**: abre el ejemplo más parecido al componente. Ahí se ve el manejo del focus (a dónde va al abrir, al cerrar, al borrar) mejor que en el texto. Su sección **Assistive Technology Support**, si la tiene, dice qué lectores lo anuncian bien: se usa en el [plan de pruebas](lector-pantalla.md).
 3. Si el componente usa una técnica de teclado o de nombres, lee también la práctica correspondiente:
    - roving tabindex o `aria-activedescendant`: `https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/`;
    - nombre y descripción accesibles: `https://www.w3.org/WAI/ARIA/apg/practices/names-and-descriptions/`.
@@ -103,7 +103,7 @@ export const contract: A11yContract = {
   ],
   apgWarnings: [],
   figmaDifferences: [],
-  manualChecks: ['VoiceOver y NVDA anuncian «Continuar, button».', 'Con zoom al 200 % el label no se corta.'],
+  manualChecks: ['Imprescindible · NVDA + Chrome y VoiceOver + Safari (macOS) · Tab hasta el button: se anuncia «Continuar», botón.', 'Con zoom al 200 % el label no se corta.'],
 }
 ```
 
@@ -128,7 +128,7 @@ Reglas del formato (el lint las lee como texto, así que no las cambies):
   - 4.1.2 Name, Role, Value · 4.1.3 Status Messages, si el componente anuncia cambios;
   - 2.3.3 Animation from Interactions, si hay animaciones: respeta `prefers-reduced-motion`.
 - **Avisos de la APG** (`apgWarnings`).
-- **Pruebas manuales** (`manualChecks`): lo que axe y los tests no comprueban. Como mínimo, qué anuncia un lector de pantalla en cada estado, zoom al 200 % y al 400 % (reflow), Windows en alto contraste (`forced-colors`) y, si hay arrastre o gestos, el móvil táctil.
+- **Pruebas manuales** (`manualChecks`): lo que axe y los tests no comprueban. Como mínimo, el plan de pruebas con lectores reales (combinación, orden y qué se anuncia en cada estado, con el formato de [lector-pantalla.md](lector-pantalla.md#cómo-se-escribe-cada-prueba)), zoom al 200 % y al 400 % (reflow), Windows en alto contraste (`forced-colors`) y, si hay arrastre o gestos, el móvil táctil.
 
 ## Figma y la APG
 
