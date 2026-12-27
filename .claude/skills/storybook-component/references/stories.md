@@ -10,6 +10,7 @@ Las reglas generales de este Storybook salen de `npx storybook skills write-stor
 |---|---|---|---|
 | Una por valor de `Variant` (`Primary`, `Secondary`…) | Sí | Jugar con las props de esa variante | `args: { variant }` y los controles del `meta` (ver abajo). El nombre exportado es el valor de Figma. |
 | `Teclado` | Sí | Probar todas las filas de `keyboard` del contrato | Un solo `play` con solo teclado (ver «Tests de teclado») y los pasos del panel «Lector de pantalla». |
+| `ScreenReader` | No (`tags: ['!dev']`) | Comprobar lo que anuncia el lector virtual: la parte automática del plan | `play` con `virtual`; ver [lector-pantalla.md](lector-pantalla.md#2-parte-automática-la-story-screenreader). |
 | `Disabled`, `AccessibleName` | No (`tags: ['!dev']`) | Probar el estado desactivado y el nombre accesible | `play` que busca el elemento por rol y nombre. |
 | Casos de contenido (`LongLabel`, `HiddenText`…) | No | Texto largo, sin texto opcional, valores en el límite | `args`. Solo los que tengan sentido para el componente. |
 | Medidas y área táctil (`SizeHeights`, `TargetSize…`) | No | Comprobar que cada tamaño mide lo que dice Figma | `play` con `getBoundingClientRect()` y `getComputedStyle(…, '::before')`. |
@@ -139,7 +140,7 @@ export const Teclado = meta.story({
 Los dos están en `.storybook/ds-panels/` y funcionan con cualquier story, sin escribir nada más salvo los pasos del lector:
 
 - **Tokens**: lee el CSS de lo que se ve y lo dibuja: colores por estado con su contraste, tipografía, medidas y forma y borde. Cambia con los controles. No cuenta los bloques `@media` que no están activos (`forced-colors`…).
-- **Lector de pantalla**: usa el lector virtual de Guidepup. «Recorrido completo» lista lo que anuncia de principio a fin; «Ejecutar la prueba» ejecuta los `parameters.screenReader.steps` de la story (`start`, `next`, `act`) y enseña lo que anuncia en cada paso. Solo aparece la prueba en las stories que declaran pasos (`Teclado`). No sustituye a probar con un lector real.
+- **Lector de pantalla**: usa el lector virtual de Guidepup. «Recorrido completo» lista lo que anuncia de principio a fin; «Ejecutar la prueba» ejecuta los `parameters.screenReader.steps` de la story (`start`, `next`, `act`) y enseña lo que anuncia en cada paso. Solo aparece la prueba en las stories que declaran pasos (`Teclado`). No comprueba nada: eso lo hace la story `ScreenReader`. Ninguna de las dos sustituye a probar con un lector real.
 - Son parte del manager de Storybook: tras tocar `.storybook/ds-panels/` hay que reiniciar Storybook.
 
 ## Nombre accesible
