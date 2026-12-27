@@ -2,76 +2,17 @@
 // Lee la story que se está viendo y manda los datos al panel por el canal de Storybook.
 import { addons } from 'storybook/preview-api'
 import { virtual } from '@guidepup/virtual-screen-reader'
-import { collections, cssVar } from '../../src/foundations/components/tokens'
+import { collectTokens, type TokensParameter } from './token-uses'
 
 const channel = addons.getChannel()
 const getRoot = () => document.getElementById('storybook-root')
 
-// --- Tokens que consume el componente ---
+// --- Tokens que usa el componente (ver token-uses.ts) ---
 
-export type TokenUse = { variable: string; figma?: string; value: string; properties: string[] }
-
-const figmaNames = new Map<string, string>()
-for (const c of collections) for (const g of c.groups) for (const t of g.tokens) figmaNames.set(cssVar(t.name), t.name)
-
-/** Quita las pseudoclases y pseudoelementos para que `.btn:hover` cuente aunque no esté en Hover. */
-const withoutPseudo = (selector: string) => selector.replace(/::?[\w-]+(\([^)]*\))?/g, '')
-
-// Los bloques para modos del usuario que no están activos (alto contraste, etc.) no cuentan:
-// si no, el Primary parecería tener un borde que solo existe en forced-colors.
-const rulesOf = (rules: CSSRuleList): CSSStyleRule[] =>
-  Array.from(rules).flatMap((rule) => {
-    if ('selectorText' in rule) return [rule as CSSStyleRule]
-    if ('cssRules' in rule) {
-      if (rule instanceof CSSMediaRule && !window.matchMedia(rule.conditionText).matches) return []
-      return rulesOf((rule as CSSGroupingRule).cssRules)
-    }
-    return []
-  })
-
-// Algunas stories enseñan otros componentes de apoyo (el Button que abre el Drawer). Con
-// `parameters.tokens.scope` (p. ej. '.drawer') solo cuentan las reglas CSS de ese componente.
-let scope: string | undefined
-channel.on('storyPrepared', ({ parameters }: { parameters?: { tokens?: { scope?: string } } }) => {
-  scope = parameters?.tokens?.scope
+let tokensConfig: TokensParameter | undefined
+channel.on('storyPrepared', ({ parameters }: { parameters?: { tokens?: TokensParameter } }) => {
+  tokensConfig = parameters?.tokens
 })
-
-const collectTokens = (): TokenUse[] => {
-  const root = getRoot()
-  if (!root) return []
-  const nodes = [root, ...Array.from(root.querySelectorAll('*'))]
-  const used = new Map<string, Set<string>>()
-  for (const sheet of Array.from(document.styleSheets)) {
-    let rules: CSSStyleRule[]
-    try {
-      rules = rulesOf(sheet.cssRules)
-    } catch {
-      continue
-    }
-    for (const rule of rules) {
-      if (scope && !rule.selectorText.includes(scope)) continue
-      const selector = rule.selectorText
-        .split(',')
-        .map((s) => withoutPseudo(s.trim()))
-        .filter(Boolean)
-        .join(',')
-      if (!selector || selector.includes(':root') || !nodes.some((n) => { try { return n.matches(selector) } catch { return false } })) continue
-      for (const [, property, value] of rule.style.cssText.matchAll(/([\w-]+):\s*([^;]+);/g)) {
-        for (const [, variable] of value.matchAll(/var\((--[\w-]+)/g)) {
-          if (!used.has(variable)) used.set(variable, new Set())
-          used.get(variable)?.add(property)
-        }
-      }
-    }
-  }
-  const computed = getComputedStyle(root)
-  return [...used].map(([variable, properties]) => ({
-    variable,
-    figma: figmaNames.get(variable),
-    value: computed.getPropertyValue(variable).trim(),
-    properties: [...properties],
-  }))
-}
 
 // --- Lector de pantalla (lector virtual de Guidepup) ---
 
@@ -122,7 +63,10 @@ const runPlan = async (plan: SpeechPlan): Promise<SpeechStep[]> => {
   }
 }
 
-const sendTokens = () => channel.emit('ds/tokens', collectTokens())
+const sendTokens = () => {
+  const root = getRoot()
+  channel.emit('ds/tokens', root ? collectTokens(root, tokensConfig) : [])
+}
 
 channel.on('storyRendered', () => setTimeout(sendTokens, 50))
 channel.on('ds/tokens/request', sendTokens)

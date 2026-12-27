@@ -53,7 +53,28 @@ const meta = preview.meta({
   } as object,
   parameters: {
     layout: 'centered',
-    tokens: { scope: '.occupancy-selector' },
+    // Panel «Tokens»: el nombre en Figma de cada selector del CSS.
+    tokens: {
+      scope: '.occupancy-selector',
+      parts: {
+        Trigger: '.occupancy-selector__trigger',
+        Icono: '.occupancy-selector__icon',
+        Chevron: '.occupancy-selector__chevron',
+        'Label y value': '.occupancy-selector__text',
+        Label: '.occupancy-selector__label',
+        Value: '.occupancy-selector__value',
+        Panel: '.occupancy-selector__panel',
+        'Contenido del panel': '.occupancy-selector__content',
+        Mensaje: '.occupancy-selector__message',
+        Fila: '.occupancy-selector__row',
+        'Textos de la fila': '.occupancy-selector__label-group',
+        'Label de la fila': '.occupancy-selector__row-label',
+        'Descripción de la fila': '.occupancy-selector__row-description',
+        'Lista de menores': '.occupancy-selector__minors',
+        'Texto oculto': '.occupancy-selector__hidden',
+      },
+      variants: { Panel: { Closed: '', Open: '[aria-expanded' } },
+    },
     controls: { include: ['label', 'showLabel', 'state', 'open (Panel=Open)', 'disabled', 'maxPeople'] },
   },
   // Al abrir o cerrar desde los controles se vuelve a montar con ese estado inicial.

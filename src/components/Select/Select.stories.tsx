@@ -57,6 +57,18 @@ const meta = preview.meta({
   } as object,
   parameters: {
     layout: 'centered',
+    // Panel «Tokens»: el nombre en Figma de cada selector del CSS.
+    tokens: {
+      scope: '.select',
+      parts: {
+        Opciones: 'option',
+        'Grupos de opciones': 'optgroup',
+        Campo: '.select__control',
+        Chevron: '.select__chevron',
+        'Helper text': '.select__helper',
+        Contenedor: '.select',
+      },
+    },
     controls: { include: ['label', 'helperText', 'state', 'disabled'] },
   },
   render: (args) => <Demo {...(args as SelectProps & { state?: State })} />,

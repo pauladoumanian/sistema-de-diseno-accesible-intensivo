@@ -56,7 +56,7 @@ Pásala antes de abrir la PR. Si algo no se cumple, arréglalo o dilo en el resu
 - [ ] `npx storybook tools test run <ficheros>`: todo pasa, sin fallos de axe.
 - [ ] En Storybook, cada story se parece a la captura de Figma: tamaños, colores, tipografía, radios y focus.
 - [ ] La página de documentación se ve bien, sin textos cortados ni tablas desbordadas.
-- [ ] Panel **Tokens**: salen los tokens de la ficha, sin ninguno de más (ni de modos no activos).
+- [ ] Panel **Tokens**: salen los tokens de la ficha, con los nombres de Figma en partes, variantes y estados (`parameters.tokens`), sin ninguno de más (ni de modos no activos).
 - [ ] Panel **Lector de pantalla**: el recorrido completo y la prueba de `Teclado` anuncian lo que dice el contrato.
 
 ## Resumen para Paula
