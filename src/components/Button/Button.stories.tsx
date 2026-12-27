@@ -2,7 +2,6 @@ import preview from '../../../.storybook/preview'
 import { expect, fn } from 'storybook/test'
 import { virtual } from '@guidepup/virtual-screen-reader'
 import { Button, type ButtonProps } from './Button'
-import { contract } from './Button.a11y'
 
 // Estado forzado desde los controles. State no es una prop de Button (los estados los da el
 // navegador): el addon pseudo-states reescribe el CSS y estas clases activan Hover, Pressed y Focus.
@@ -32,8 +31,6 @@ const meta = preview.meta({
         Size: { Large: '', Medium: '.btn--medium', Small: '.btn--small' },
       },
     },
-    // Pestaña «Teclado»: las teclas del contrato.
-    keyboard: contract.keyboard,
     // Pestaña «Lector de pantalla»: pasos que se ejecutan con «Ejecutar la prueba».
     screenReader: {
       steps: [
@@ -169,8 +166,7 @@ export const TargetSizeSmall = meta.story({
   },
 })
 
-// Todas las filas de teclado del contrato (Button.a11y.ts). Es un test: no sale en la barra lateral,
-// las teclas se ven en la pestaña «Teclado».
+// Todas las filas de teclado del contrato (Button.a11y.ts). Es un test: no sale en la barra lateral.
 export const Teclado = meta.story({
   name: 'Teclado',
   tags: ['!dev'],

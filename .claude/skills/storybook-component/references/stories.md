@@ -4,7 +4,7 @@ Las reglas generales de este Storybook salen de `npx storybook skills write-stor
 
 ## Qué stories hay que escribir
 
-**Pocas stories visibles.** La barra lateral enseña, por componente: una story por cada valor de `Variant` (`Primary`, `Secondary`… y más adelante `Link`) y nada más. El teclado y el lector de pantalla se ven en sus pestañas. No hagas una story por estado ni por tamaño (`PrimaryHover`, `SecondaryDisabled`, `PrimaryMedium`…): se ven con los controles y en la documentación.
+**Pocas stories visibles.** La barra lateral enseña, por componente: una story por cada valor de `Variant` (`Primary`, `Secondary`… y más adelante `Link`) y nada más. El teclado se prueba en una story oculta y se explica en la página Docs; el lector de pantalla tiene su pestaña. No hagas una story por estado ni por tamaño (`PrimaryHover`, `SecondaryDisabled`, `PrimaryMedium`…): se ven con los controles y en la documentación.
 
 | Story | Visible | Para qué | Cómo |
 |---|---|---|---|
@@ -44,8 +44,6 @@ const meta = preview.meta({
   } as object,
   parameters: {
     layout: 'centered', // el componente, centrado en el espacio blanco de su página
-    // Pestaña «Teclado»: las teclas del contrato (import { contract } from './Button.a11y').
-    keyboard: contract.keyboard,
     // Pestaña «Lector de pantalla»: pasos que se ejecutan con «Ejecutar la prueba».
     screenReader: {
       steps: [
@@ -137,12 +135,11 @@ export const Teclado = meta.story({
 - En los modales, prueba que Tab y Shift + Tab no salen del diálogo.
 - En Disabled, comprueba `toBeDisabled()` y que Tab se lo salta; no hagas clic.
 
-## Paneles de abajo: Tokens, Teclado y Lector de pantalla
+## Paneles de abajo: Tokens y Lector de pantalla
 
-Los tres están en `.storybook/ds-panels/`. El `meta` les da los nombres de Figma (`parameters.tokens`), las teclas (`parameters.keyboard`) y los pasos del lector (`parameters.screenReader`), así salen en todas las stories del componente:
+Los dos están en `.storybook/ds-panels/`. El `meta` les da los nombres de Figma (`parameters.tokens`) y los pasos del lector (`parameters.screenReader`), así salen en todas las stories del componente:
 
 - **Tokens**: una tabla con los tokens de la variante que se está viendo (cambia con los controles) y dónde sale cada uno (parte, variante, estado y para qué se usa). Lo lee del CSS; la story solo aporta los nombres de Figma en `parameters.tokens` del `meta`: `scope` (la clase raíz), `parts` (partes de la anatomía y su selector; la raíz, la última), `variants` (propiedades con sus valores; el valor por defecto sin clase lleva `''`), y si hace falta `textPart`, `states`, `always` e `ignore`. Mira `Button.stories.tsx`. No cuenta los bloques `@media` que no están activos (`forced-colors`…).
-- **Teclado**: la tabla de teclas del contrato (`keyboard: contract.keyboard`). Las teclas las prueba la story oculta `Teclado`.
 - **Lector de pantalla**: usa el lector virtual de Guidepup. «Recorrido completo» lista lo que anuncia de principio a fin; «Ejecutar la prueba» ejecuta los `parameters.screenReader.steps` de la story (`start`, `next`, `act`) y enseña lo que anuncia en cada paso. `start` ya se coloca en el primer elemento de la story: no hace falta un `next` para llegar a él. No comprueba nada: eso lo hace la story `ScreenReader`. Ninguna de las dos sustituye a probar con un lector real.
 - Son parte del manager de Storybook: tras tocar `.storybook/ds-panels/` hay que reiniciar Storybook.
 

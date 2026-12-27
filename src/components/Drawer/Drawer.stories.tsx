@@ -4,7 +4,6 @@ import { expect, fn, waitFor } from 'storybook/test'
 import { virtual } from '@guidepup/virtual-screen-reader'
 import { Button } from '../Button'
 import { Drawer, type DrawerProps } from './Drawer'
-import { contract } from './Drawer.a11y'
 // Las ilustraciones se ven en su propio marco (iframe), que no carga los tokens de la documentación.
 import '../docs/doc-tokens.css'
 
@@ -76,8 +75,6 @@ const meta = preview.meta({
       always: ['Animación'],
       ignore: ['.drawer--preview'],
     },
-    // Pestaña «Teclado»: las teclas del contrato.
-    keyboard: contract.keyboard,
     // Pestaña «Lector de pantalla»: pasos que se ejecutan con «Ejecutar la prueba».
     screenReader: {
       steps: [
@@ -100,8 +97,7 @@ const inFrame = { docs: { story: { inline: false, height: '520px' } } }
 
 export const Default = meta.story({})
 
-// Todas las filas de teclado del contrato (Drawer.a11y.ts). Es un test: no sale en la barra lateral,
-// las teclas se ven en la pestaña «Teclado».
+// Todas las filas de teclado del contrato (Drawer.a11y.ts). Es un test: no sale en la barra lateral.
 export const Teclado = meta.story({
   name: 'Teclado',
   tags: ['!dev'],

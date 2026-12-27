@@ -32,7 +32,7 @@ Pásala antes de abrir la PR. Si algo no se cumple, arréglalo o dilo en el resu
 - [ ] Una story visible por cada valor de `Variant` (`Primary`, `Secondary`…), con controles: `variant`, `size`, `state` (si hay estados de interacción), `disabled`, `label`… en una sola lista, sin apartados. Ninguna story por estado ni por tamaño.
 - [ ] `layout: 'centered'` en el `meta`.
 - [ ] Una sola story `Teclado`, oculta (`tags: ['!dev']`), con `play` solo con teclado que comprueba cada fila del contrato.
-- [ ] En el `meta`, `parameters.keyboard` (`contract.keyboard`) para la pestaña «Teclado» y `parameters.screenReader.steps` para la pestaña «Lector de pantalla».
+- [ ] En el `meta`, `parameters.screenReader.steps` para la pestaña «Lector de pantalla».
 - [ ] Story oculta `ScreenReader`: comprueba con el lector virtual las pruebas imprescindibles que se pueden automatizar, y llama a `virtual.stop()` en un `finally`.
 - [ ] Las comprobaciones sin interés visual (`Disabled`, `AccessibleName`, medidas, casos de contenido) y las ilustraciones de la documentación llevan `tags: ['!dev']`; `AccessibleName` busca por rol y nombre.
 - [ ] Las ilustraciones de la documentación son stories propias con valores fijos: no cambian al tocar los controles.
@@ -58,7 +58,6 @@ Pásala antes de abrir la PR. Si algo no se cumple, arréglalo o dilo en el resu
 - [ ] En Storybook, cada story se parece a la captura de Figma: tamaños, colores, tipografía, radios y focus.
 - [ ] La página de documentación se ve bien, sin textos cortados ni tablas desbordadas.
 - [ ] Panel **Tokens**: salen los tokens de la ficha, con los nombres de Figma en partes, variantes y estados (`parameters.tokens`), sin ninguno de más (ni de modos no activos).
-- [ ] Panel **Teclado**: salen todas las teclas del contrato.
 - [ ] Panel **Lector de pantalla**: el recorrido completo y «Ejecutar la prueba» anuncian lo que dice el contrato.
 
 ## Resumen para Paula

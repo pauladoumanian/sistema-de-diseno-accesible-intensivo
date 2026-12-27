@@ -4,7 +4,6 @@ import { expect, fn, waitFor } from 'storybook/test'
 import { virtual } from '@guidepup/virtual-screen-reader'
 import { Button } from '../Button'
 import { SpinButton, type SpinButtonProps } from './SpinButton'
-import { contract } from './SpinButton.a11y'
 // Las ilustraciones se ven en su propio marco (iframe), que no carga los tokens de la documentación.
 import '../docs/doc-tokens.css'
 
@@ -71,8 +70,6 @@ const meta = preview.meta({
       },
       states: { Error: '.spin-button--error' },
     },
-    // Pestaña «Teclado»: las teclas del contrato.
-    keyboard: contract.keyboard,
     // Pestaña «Lector de pantalla»: pasos que se ejecutan con «Ejecutar la prueba».
     screenReader: {
       steps: [
@@ -90,8 +87,7 @@ const meta = preview.meta({
 // El Spin button no tiene variantes visuales: una sola story con todos los controles.
 export const Default = meta.story({})
 
-// Todas las filas de teclado del contrato (SpinButton.a11y.ts). Es un test: no sale en la barra lateral,
-// las teclas se ven en la pestaña «Teclado».
+// Todas las filas de teclado del contrato (SpinButton.a11y.ts). Es un test: no sale en la barra lateral.
 export const Teclado = meta.story({
   name: 'Teclado',
   tags: ['!dev'],

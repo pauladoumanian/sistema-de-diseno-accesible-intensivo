@@ -69,7 +69,7 @@ Sigue [componente.md](references/componente.md): estructura de carpetas, nombres
 
 ### 5. Escribe las stories
 
-Sigue [stories.md](references/stories.md): una story visible por valor de `Variant`, con controles (`variant`, `size`, `state`, `disabled`, `label`…); en el `meta`, las teclas del contrato y los pasos del lector, que salen en las pestañas «Teclado» y «Lector de pantalla»; una sola story `Teclado`, oculta, que prueba todas las filas de `keyboard` del contrato; una story oculta `ScreenReader` con la parte automática del plan de lector de pantalla; y todo lo demás (`Disabled`, `AccessibleName`, ilustraciones de la documentación) oculto con `tags: ['!dev']`. axe ya falla de verdad (`a11y.test: 'error'` en `.storybook/preview.tsx`).
+Sigue [stories.md](references/stories.md): una story visible por valor de `Variant`, con controles (`variant`, `size`, `state`, `disabled`, `label`…); en el `meta`, los pasos del lector, que salen en la pestaña «Lector de pantalla»; una sola story `Teclado`, oculta, que prueba todas las filas de `keyboard` del contrato; una story oculta `ScreenReader` con la parte automática del plan de lector de pantalla; y todo lo demás (`Disabled`, `AccessibleName`, ilustraciones de la documentación) oculto con `tags: ['!dev']`. axe ya falla de verdad (`a11y.test: 'error'` en `.storybook/preview.tsx`).
 
 ### 6. Escribe la documentación
 
@@ -82,7 +82,7 @@ Pasa [checklist.md](references/checklist.md):
 - `npm run lint` y `npm run build` sin errores.
 - `npx storybook tools test run <ficheros>`: todas las stories pasan, sin fallos de axe.
 - Abre Storybook (`preview_start` con `storybook`) y compara cada story con la captura de Figma: tamaños, colores, tipografía, focus.
-- Mira los paneles de abajo: **Tokens** (la tabla dice en qué parte, variante y estado sale cada token: tiene que coincidir con la ficha, sin tokens de más), **Teclado** (las teclas del contrato) y **Lector de pantalla** (el recorrido completo y «Ejecutar la prueba» anuncian lo que dice el contrato). Los paneles forman parte del manager: tras tocar `.storybook/ds-panels/` hay que reiniciar Storybook.
+- Mira los paneles de abajo: **Tokens** (la tabla dice en qué parte, variante y estado sale cada token: tiene que coincidir con la ficha, sin tokens de más) y **Lector de pantalla** (el recorrido completo y «Ejecutar la prueba» anuncian lo que dice el contrato). Los paneles forman parte del manager: tras tocar `.storybook/ds-panels/` hay que reiniciar Storybook.
 - Repasa el contrato fila por fila contra el código y las stories, y el plan de lector de pantalla: cada prueba está en `ScreenReader` o en `manualChecks`.
 
 Arregla lo que falle y repite solo lo que haya cambiado.
