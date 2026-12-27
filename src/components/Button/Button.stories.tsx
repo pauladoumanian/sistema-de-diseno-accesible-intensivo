@@ -1,5 +1,6 @@
 import preview from '../../../.storybook/preview'
 import { expect, fn } from 'storybook/test'
+import { virtual } from '@guidepup/virtual-screen-reader'
 import { Button, type ButtonProps } from './Button'
 
 // Estado forzado desde los controles. State no es una prop de Button (los estados los da el
@@ -223,4 +224,34 @@ export const UsageDo = meta.story({
 export const UsageDont = meta.story({
   tags: ['!dev'],
   args: { label: 'CONTINUAR' },
+})
+
+// Lo que anuncia un lector de pantalla, con el lector virtual de Guidepup (roles y estados en inglés).
+// No sustituye a las pruebas con lectores reales: están en manualChecks del contrato.
+// Va al final del fichero: el lector instala su propio user-event en la página y, después, los
+// tests que escriben en un campo con el de Storybook fallan.
+export const ScreenReader = meta.story({
+  tags: ['!dev'],
+  render: (args) => (
+    <>
+      <Button {...args} hiddenText="con la reserva" />
+      <Button label="Guardar" disabled />
+    </>
+  ),
+  play: async ({ args, canvasElement }) => {
+    await virtual.start({ container: canvasElement })
+    try {
+      // Llegar: rol y nombre, con el texto oculto detrás del label.
+      await expect(await virtual.lastSpokenPhrase()).toBe('button, Continuar con la reserva')
+      await virtual.act()
+      await expect(args.onClick).toHaveBeenCalledTimes(1)
+
+      // Disabled se encuentra leyendo y se anuncia como no disponible.
+      const disabled = 'button, Guardar, disabled'
+      for (let i = 0; i < 6 && (await virtual.lastSpokenPhrase()) !== disabled; i++) await virtual.next()
+      await expect(await virtual.lastSpokenPhrase()).toBe(disabled)
+    } finally {
+      await virtual.stop()
+    }
+  },
 })

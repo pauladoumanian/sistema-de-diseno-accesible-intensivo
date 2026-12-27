@@ -1,6 +1,7 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 import preview from '../../../.storybook/preview'
 import { expect, fn, waitFor } from 'storybook/test'
+import { virtual } from '@guidepup/virtual-screen-reader'
 import { Button } from '../Button'
 import {
   OccupancyPanelContent,
@@ -416,4 +417,46 @@ export const UsageDont = meta.story({
       <OccupancySelector showLabel={false} />
     </Frame>
   ),
+})
+
+// Lo que anuncia un lector de pantalla, con el lector virtual de Guidepup (roles y estados en inglés).
+// No sustituye a las pruebas con lectores reales: están en manualChecks del contrato.
+// Va al final del fichero: el lector instala su propio user-event en la página y, después, los
+// tests que escriben en un campo con el de Storybook fallan.
+export const ScreenReader = meta.story({
+  tags: ['!dev'],
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const said = async () => (await virtual.spokenPhraseLog()).map((s) => s.replace(/\u00a0/g, ''))
+    await virtual.start({ container: canvasElement })
+    try {
+      // El trigger: rol, nombre y estado, cerrado y abierto.
+      await expect(await virtual.lastSpokenPhrase()).toBe('button, Viajeros 2 personas, 1 habitación, not expanded')
+      await virtual.act()
+      await virtual.press('Tab')
+      await expect(await virtual.lastSpokenPhrase()).toBe(
+        'spinbutton, Adultos, A partir de 18 años, max value 8, min value 1, current value 2 adultos',
+      )
+      await virtual.press('Shift+Tab')
+      await expect(await virtual.lastSpokenPhrase()).toMatch(/^button, Viajeros 2 personas, 1 habitación.*, expanded$/)
+
+      // Cambiar el valor: se anuncia con su unidad.
+      await virtual.press('Tab')
+      await virtual.press('ArrowUp')
+      await waitFor(async () => expect(await virtual.lastSpokenPhrase()).toContain('current value 3 adultos'))
+
+      // Añadir y eliminar un menor: se anuncia con el total, sin mover el focus.
+      await userEvent.selectOptions(canvas.getByRole('combobox', { name: 'Añadir menor (de 0 a 17 años)' }), '10')
+      await waitFor(async () => expect(await said()).toContain('polite: Niño/a de 10 años, añadido. 4 personas en total.'))
+      await userEvent.click(canvas.getByRole('button', { name: 'Eliminar niño/a de 10 años' }))
+      await waitFor(async () => expect(await said()).toContain('polite: Niño/a de 10 años, eliminado. 3 personas en total.'))
+
+      // Esc cierra y se vuelve a anunciar el trigger, cerrado.
+      await virtual.press('Escape')
+      await waitFor(async () =>
+        expect(await virtual.lastSpokenPhrase()).toBe('button, Viajeros 2 personas, 1 habitación, not expanded'),
+      )
+    } finally {
+      await virtual.stop()
+    }
+  },
 })

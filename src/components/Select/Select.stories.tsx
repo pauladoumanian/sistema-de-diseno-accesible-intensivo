@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import preview from '../../../.storybook/preview'
 import { expect, fn } from 'storybook/test'
+import { virtual } from '@guidepup/virtual-screen-reader'
 import { Button } from '../Button'
 import { Select, type SelectProps } from './Select'
 // Las ilustraciones se ven en su propio marco (iframe), que no carga los tokens de la documentación.
@@ -171,4 +172,39 @@ export const States = meta.story({
       ))}
     </div>
   ),
+})
+
+// Lo que anuncia un lector de pantalla, con el lector virtual de Guidepup (roles y estados en inglés).
+// No sustituye a las pruebas con lectores reales: están en manualChecks del contrato.
+// Va al final del fichero: el lector instala su propio user-event en la página y, después, los
+// tests que escriben en un campo con el de Storybook fallan.
+export const ScreenReader = meta.story({
+  tags: ['!dev'],
+  render: (args) => (
+    <>
+      <Demo {...(args as SelectProps)} label="Añadir mascota" helperText={undefined} disabled />
+      <Demo {...(args as SelectProps)} />
+    </>
+  ),
+  play: async ({ canvasElement }) => {
+    await virtual.start({ container: canvasElement })
+    try {
+      // El select desactivado se encuentra leyendo; Tab se lo salta.
+      await expect(await virtual.lastSpokenPhrase()).toBe('combobox, Añadir mascota, has popup listbox, not expanded, disabled')
+
+      // Llegar con Tab: rol, nombre y ayuda. El chevron no se anuncia.
+      await virtual.press('Tab')
+      await expect(await virtual.lastSpokenPhrase()).toBe(
+        'combobox, Añadir menor (de 0 a 17 años), Selecciona la edad que tendrá al final de la estancia., has popup listbox, not expanded',
+      )
+
+      // Las opciones van en grupos con nombre.
+      const lastGroup = 'group, Niños (de 2 a 17 años)'
+      for (let i = 0; i < 20 && (await virtual.lastSpokenPhrase()) !== lastGroup; i++) await virtual.next()
+      await expect(await virtual.lastSpokenPhrase()).toBe(lastGroup)
+      await expect(await virtual.spokenPhraseLog()).toContain('group, Bebés (de 0 a 23 meses)')
+    } finally {
+      await virtual.stop()
+    }
+  },
 })

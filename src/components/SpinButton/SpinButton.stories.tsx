@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import preview from '../../../.storybook/preview'
-import { expect, fn } from 'storybook/test'
+import { expect, fn, waitFor } from 'storybook/test'
+import { virtual } from '@guidepup/virtual-screen-reader'
 import { Button } from '../Button'
 import { SpinButton, type SpinButtonProps } from './SpinButton'
 // Las ilustraciones se ven en su propio marco (iframe), que no carga los tokens de la documentación.
@@ -297,4 +298,59 @@ export const UsageDont = meta.story({
   tags: ['!dev'],
   // Ejemplo de lo que no se hace: un rango muy amplio, donde conviene un campo de texto o un slider.
   render: () => <Demo label="Año de nacimiento" value={1990} min={1900} max={2026} />,
+})
+
+// Lo que anuncia un lector de pantalla, con el lector virtual de Guidepup (roles y estados en inglés).
+// No sustituye a las pruebas con lectores reales: están en manualChecks del contrato.
+// Va al final del fichero: el lector instala su propio user-event en la página y, después, los
+// tests que escriben en un campo con el de Storybook fallan.
+export const ScreenReader = meta.story({
+  tags: ['!dev'],
+  args: { value: 7 },
+  play: async ({ canvas, canvasElement }) => {
+    await virtual.start({ container: canvasElement })
+    try {
+      // Llegar con Tab: rol, nombre, límites y valor.
+      await virtual.press('Tab')
+      await expect(await virtual.lastSpokenPhrase()).toBe('spinbutton, Adultos, max value 8, min value 0, 7')
+
+      // Arrow Down: se anuncia el valor nuevo en el campo.
+      await virtual.press('ArrowDown')
+      await waitFor(async () => expect(await virtual.lastSpokenPhrase()).toBe('spinbutton, Adultos, max value 8, min value 0, 6'))
+      await virtual.press('ArrowUp')
+      await waitFor(async () => expect(await virtual.lastSpokenPhrase()).toBe('spinbutton, Adultos, max value 8, min value 0, 7'))
+
+      // Button +: el valor se anuncia sin mover el cursor y, en el máximo, el button no está disponible.
+      await virtual.next()
+      await expect(await virtual.lastSpokenPhrase()).toContain('button, Aumentar Adultos')
+      await virtual.clearSpokenPhraseLog()
+      await virtual.act()
+      await waitFor(async () => expect(await virtual.spokenPhraseLog()).toContain('polite: 8'))
+      await expect(canvas.getByRole('spinbutton', { name: 'Adultos' })).toHaveAttribute('aria-valuenow', '8')
+      await virtual.previous()
+      await virtual.next()
+      await expect(await virtual.lastSpokenPhrase()).toMatch(/^button, Aumentar Adultos.*disabled$/)
+    } finally {
+      await virtual.stop()
+    }
+  },
+})
+
+// El error: el campo se anuncia como no válido y el mensaje se lee como aviso.
+export const ScreenReaderError = meta.story({
+  tags: ['!dev'],
+  args: { value: 0, error: 'Mínimo 1 adulto.' },
+  play: async ({ canvasElement }) => {
+    await virtual.start({ container: canvasElement })
+    try {
+      await virtual.press('Tab')
+      await expect(await virtual.lastSpokenPhrase()).toMatch(/^spinbutton, Adultos.*invalid/)
+      for (let i = 0; i < 4; i++) await virtual.next()
+      const log = await virtual.spokenPhraseLog()
+      await expect(log).toContain('alert')
+      await expect(log).toContain('Mínimo 1 adulto.')
+    } finally {
+      await virtual.stop()
+    }
+  },
 })
